@@ -1,0 +1,35 @@
+{
+ "edges": [],
+ "granularity": "wdi_nv_fallback",
+ "io_available": false,
+ "iso3": "EGY",
+ "label": "Egypt, Arab Rep.",
+ "lod": 2,
+ "nodes": [
+  {
+   "id": "industry:EGY:AGR",
+   "isic_section": "AGR",
+   "label": "Agriculture",
+   "pid": "wdi:NV.AGR.TOTL.CD:2023",
+   "share": 0.106003,
+   "va_usd": 41969395554.84
+  },
+  {
+   "id": "industry:EGY:IND",
+   "isic_section": "IND",
+   "label": "Industry",
+   "pid": "wdi:NV.IND.TOTL.CD:2023",
+   "share": 0.327345,
+   "va_usd": 129604321884.3
+  },
+  {
+   "id": "industry:EGY:SRV",
+   "isic_section": "SRV",
+   "label": "Services",
+   "pid": "wdi:NV.SRV.TOTL.CD:2023",
+   "share": 0.516488,
+   "va_usd": 204490954254.58
+  }
+ ],
+ "year": 2023
+}

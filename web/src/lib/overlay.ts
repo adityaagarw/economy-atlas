@@ -1,0 +1,420 @@
+// 2D canvas overlay renderer — the "ribbons/rings/labels" layer.
+//
+// Renderer decision (documented in the final summary): sigma v2 stays the node
+// renderer (WebGL), but trade ribbons, sector rings, IO edges, import stubs and
+// ALL labels are drawn on two 2D overlay canvases stacked around sigma's
+// canvas — below it (ribbons/rings/IO) and above it (labels). Rationale:
+// sigma v2 edges are straight, undashed, single-width lines; the contract
+// needs curved ribbons (width ∝ √value), dashed estimated edges, donut sector
+// rings and collision-avoided semantic-zoom labels. The overlay is synced to
+// the sigma camera via sigma.graphToViewport()/scaleSize() every redraw.
+
+import type Sigma from "sigma";
+import { sectionColor, THEME, regionColor } from "../palette";
+import type { RegionCode } from "../types";
+import { clamp, hexToRgba } from "./format";
+import { graphY, WORLD } from "./geo";
+import { LOD_ENTER_ZOOM, type RenderState } from "./renderState";
+
+type Pt = { x: number; y: number };
+
+// ---------------------------------------------------------------------------
+// shared helpers
+// ---------------------------------------------------------------------------
+
+function nodeScreenRadius(sigma: Sigma, id: string): number {
+  const dd = sigma.getNodeDisplayData(id);
+  if (!dd || dd.hidden) return 0;
+  return sigma.scaleSize(dd.size);
+}
+
+function regionAlpha(rs: RenderState, region: RegionCode | string): number {
+  return rs.regions[region as RegionCode] === false ? 0.12 : 1;
+}
+
+/** Quadratic-curve ribbon path between two screen points (consistent bow side). */
+function ribbonPath(ctx: CanvasRenderingContext2D, p1: Pt, p2: Pt, bow: number): void {
+  const dx = p2.x - p1.x;
+  const dy = p2.y - p1.y;
+  const dist = Math.hypot(dx, dy);
+  if (dist < 1) return;
+  const off = Math.min(56, dist * bow);
+  const cx = (p1.x + p2.x) / 2 - (dy / dist) * off;
+  const cy = (p1.y + p2.y) / 2 + (dx / dist) * off;
+  ctx.moveTo(p1.x, p1.y);
+  ctx.quadraticCurveTo(cx, cy, p2.x, p2.y);
+}
+
+function offScreen(p: Pt, w: number, h: number, margin: number): boolean {
+  return p.x < -margin || p.x > w + margin || p.y < -margin || p.y > h + margin;
+}
+
+// ---------------------------------------------------------------------------
+// UNDER layer: graticule, trade ribbons, sector rings, IO edges, stubs
+// ---------------------------------------------------------------------------
+
+function drawGraticule(ctx: CanvasRenderingContext2D, sigma: Sigma): void {
+  ctx.save();
+  ctx.lineWidth = 1;
+  // meridians every 30° (12 across the world box), parallels every 30°.
+  for (let i = 0; i <= 12; i++) {
+    const x = (WORLD.x0 + ((WORLD.x1 - WORLD.x0) * i) / 12);
+    const a = sigma.graphToViewport({ x, y: graphY(WORLD.y0) });
+    const b = sigma.graphToViewport({ x, y: graphY(WORLD.y1) });
+    ctx.strokeStyle = hexToRgba(THEME.faint, i === 6 ? 0.4 : 0.22);
+    ctx.beginPath();
+    ctx.moveTo(a.x, a.y);
+    ctx.lineTo(b.x, b.y);
+    ctx.stroke();
+  }
+  for (let i = 0; i <= 6; i++) {
+    const y = (WORLD.y0 + ((WORLD.y1 - WORLD.y0) * i) / 6);
+    const a = sigma.graphToViewport({ x: WORLD.x0, y: graphY(y) });
+    const b = sigma.graphToViewport({ x: WORLD.x1, y: graphY(y) });
+    ctx.strokeStyle = hexToRgba(THEME.faint, i === 3 ? 0.4 : 0.22);
+    ctx.beginPath();
+    ctx.moveTo(a.x, a.y);
+    ctx.lineTo(b.x, b.y);
+    ctx.stroke();
+  }
+  // world frame
+  const c1 = sigma.graphToViewport({ x: WORLD.x0, y: graphY(WORLD.y0) });
+  const c2 = sigma.graphToViewport({ x: WORLD.x1, y: graphY(WORLD.y1) });
+  ctx.strokeStyle = hexToRgba(THEME.border, 0.9);
+  ctx.strokeRect(c1.x, c1.y, c2.x - c1.x, c2.y - c1.y);
+  ctx.restore();
+}
+
+interface RibbonOpts {
+  maxW: number;
+  vmax: number;
+  alpha: number;
+  bow: number;
+}
+
+interface RibbonTile {
+  nodes: { id: string; x: number; y: number; hue_key?: string; region?: string }[];
+  edges: { source: string; target: string; value_usd: number; is_estimate: boolean }[];
+}
+
+function drawTradeRibbons(
+  ctx: CanvasRenderingContext2D,
+  sigma: Sigma,
+  rs: RenderState,
+  tile: RibbonTile,
+  opts: RibbonOpts
+): void {
+  if (opts.alpha <= 0.02 || !rs.showTrade) return;
+  const pos = new Map(tile.nodes.map((n) => [n.id, n]));
+  const regionOf = (n: { hue_key?: string; region?: string }): RegionCode | string =>
+    n.region ?? n.hue_key ?? "";
+  ctx.save();
+  ctx.lineCap = "round";
+  for (const e of tile.edges) {
+    if (!rs.showEstimates && e.is_estimate) continue;
+    const s = pos.get(e.source);
+    const t = pos.get(e.target);
+    if (!s || !t) continue;
+    const p1 = sigma.graphToViewport({ x: s.x, y: graphY(s.y) });
+    const p2 = sigma.graphToViewport({ x: t.x, y: graphY(t.y) });
+    if (offScreen(p1, rs.width, rs.height, 160) && offScreen(p2, rs.width, rs.height, 160))
+      continue;
+    const w = Math.max(0.6, opts.maxW * Math.sqrt(e.value_usd / opts.vmax));
+    const alpha = opts.alpha * regionAlpha(rs, regionOf(s)) * regionAlpha(rs, regionOf(t));
+    ctx.lineWidth = w;
+    if (e.is_estimate) {
+      ctx.setLineDash([7, 5]);
+      ctx.strokeStyle = hexToRgba(THEME.muted, 0.62 * alpha);
+    } else {
+      ctx.setLineDash([]);
+      const g = ctx.createLinearGradient(p1.x, p1.y, p2.x, p2.y);
+      g.addColorStop(0, hexToRgba(regionColor(regionOf(s)), 0.55 * alpha));
+      g.addColorStop(1, hexToRgba(regionColor(regionOf(t)), 0.55 * alpha));
+      ctx.strokeStyle = g;
+    }
+    ctx.beginPath();
+    ribbonPath(ctx, p1, p2, opts.bow);
+    ctx.stroke();
+  }
+  ctx.setLineDash([]);
+  ctx.restore();
+}
+
+function drawSectorRings(ctx: CanvasRenderingContext2D, sigma: Sigma, rs: RenderState): void {
+  if (rs.alpha1 <= 0.02 || !rs.l1) return;
+  ctx.save();
+  for (const n of rs.l1.nodes) {
+    const rNode = nodeScreenRadius(sigma, n.id);
+    if (rNode < 2.5) continue;
+    const c = sigma.graphToViewport({ x: n.x, y: graphY(n.y) });
+    if (offScreen(c, rs.width, rs.height, 80)) continue;
+    const alpha = rs.alpha1 * regionAlpha(rs, n.region);
+    if (alpha <= 0.03) continue;
+    const r0 = rNode + 4;
+    const th = clamp(rNode * 0.42, 3.5, 9);
+    let angle = -Math.PI / 2;
+    ctx.lineWidth = th;
+    for (const sec of n.sectors) {
+      const span = sec.share * Math.PI * 2;
+      if (span > 0.004) {
+        const gap = Math.min(0.03, span * 0.18);
+        ctx.beginPath();
+        ctx.arc(c.x, c.y, r0 + th / 2, angle + gap / 2, angle + span - gap / 2);
+        ctx.strokeStyle = hexToRgba(sectionColor(sec.code), 0.92 * alpha);
+        ctx.stroke();
+      }
+      angle += span;
+    }
+  }
+  ctx.restore();
+}
+
+function drawIOEdges(ctx: CanvasRenderingContext2D, sigma: Sigma, rs: RenderState): void {
+  const layout = rs.l2Layout;
+  if (rs.alpha2 <= 0.02 || !rs.l2 || !layout || !rs.showIO) return;
+  const alpha = rs.alpha2;
+  const vmax = Math.max(1, ...rs.l2.edges.map((e) => e.value_usd));
+  ctx.save();
+  ctx.lineCap = "round";
+  for (const e of rs.l2.edges) {
+    const sPos = layout.positions.get(e.source) ?? layout.stubs.get(e.source);
+    const tPos = layout.positions.get(e.target) ?? layout.stubs.get(e.target);
+    if (!sPos || !tPos) continue;
+    const p1 = sigma.graphToViewport({ x: sPos.x, y: graphY(sPos.y) });
+    const p2 = sigma.graphToViewport({ x: tPos.x, y: graphY(tPos.y) });
+    if (offScreen(p1, rs.width, rs.height, 60) && offScreen(p2, rs.width, rs.height, 60))
+      continue;
+    const domestic = e.kind === "io_domestic";
+    const w = domestic
+      ? Math.max(0.8, 1 + 4 * Math.sqrt(e.value_usd / vmax))
+      : Math.max(0.6, 0.7 + 2.2 * Math.sqrt(e.value_usd / vmax));
+    ctx.lineWidth = w;
+    if (e.is_estimate) {
+      ctx.setLineDash([5, 4]);
+      ctx.strokeStyle = hexToRgba(THEME.muted, 0.6 * alpha);
+    } else if (domestic) {
+      ctx.setLineDash([]);
+      const srcSection = e.source.split(":").pop() ?? "";
+      ctx.strokeStyle = hexToRgba(sectionColor(srcSection), 0.5 * alpha);
+    } else {
+      // import flows: thin, desaturated, visually distinct from domestic IO
+      ctx.setLineDash([]);
+      ctx.strokeStyle = hexToRgba(THEME.faint, 0.55 * alpha);
+    }
+    ctx.beginPath();
+    ribbonPath(ctx, p1, p2, domestic ? 0.14 : 0.1);
+    ctx.stroke();
+  }
+  // import-source stubs (foreign sections are not sigma nodes; drawn here)
+  for (const [, p] of layout.stubs) {
+    const c = sigma.graphToViewport({ x: p.x, y: graphY(p.y) });
+    if (offScreen(c, rs.width, rs.height, 40)) continue;
+    ctx.beginPath();
+    ctx.setLineDash([]);
+    ctx.arc(c.x, c.y, 4.5, 0, Math.PI * 2);
+    ctx.fillStyle = hexToRgba(THEME.muted, 0.85 * alpha);
+    ctx.fill();
+    ctx.lineWidth = 1;
+    ctx.strokeStyle = hexToRgba(THEME.bg, alpha);
+    ctx.stroke();
+  }
+  ctx.restore();
+}
+
+export function drawUnder(ctx: CanvasRenderingContext2D, sigma: Sigma, rs: RenderState): void {
+  ctx.clearRect(0, 0, rs.width, rs.height);
+  drawGraticule(ctx, sigma);
+
+  if (rs.l0 && rs.alpha0 > 0.02) {
+    const vmax = Math.max(1, ...rs.l0.edges.map((e) => e.value_usd));
+    drawTradeRibbons(ctx, sigma, rs, rs.l0, {
+      maxW: 11,
+      vmax,
+      alpha: rs.alpha0,
+      bow: 0.16,
+    });
+  }
+  if (rs.l1 && rs.alpha1 > 0.02) {
+    const vmax = Math.max(1, ...rs.l1.edges.map((e) => e.value_usd));
+    drawTradeRibbons(ctx, sigma, rs, rs.l1, {
+      maxW: 4.6,
+      vmax,
+      alpha: rs.alpha1,
+      bow: 0.13,
+    });
+    drawSectorRings(ctx, sigma, rs);
+  }
+  drawIOEdges(ctx, sigma, rs);
+}
+
+// ---------------------------------------------------------------------------
+// OVER layer: collision-avoided semantic-zoom labels + selection ring
+// ---------------------------------------------------------------------------
+
+interface LabelSpec {
+  x: number;
+  y: number;
+  r: number;
+  text: string;
+  size: number;
+  weight: number;
+  color: string;
+  alpha: number;
+  priority: number;
+  forced: boolean;
+}
+
+const GRID_CELL = 18;
+
+class OccupancyGrid {
+  private cells = new Set<number>();
+  private key(cx: number, cy: number): number {
+    return (cx + 5000) * 20000 + (cy + 5000);
+  }
+  free(x0: number, y0: number, x1: number, y1: number): boolean {
+    const cx0 = Math.floor(x0 / GRID_CELL);
+    const cx1 = Math.floor(x1 / GRID_CELL);
+    const cy0 = Math.floor(y0 / GRID_CELL);
+    const cy1 = Math.floor(y1 / GRID_CELL);
+    for (let cx = cx0; cx <= cx1; cx++)
+      for (let cy = cy0; cy <= cy1; cy++) if (this.cells.has(this.key(cx, cy))) return false;
+    return true;
+  }
+  occupy(x0: number, y0: number, x1: number, y1: number): void {
+    const cx0 = Math.floor(x0 / GRID_CELL);
+    const cx1 = Math.floor(x1 / GRID_CELL);
+    const cy0 = Math.floor(y0 / GRID_CELL);
+    const cy1 = Math.floor(y1 / GRID_CELL);
+    for (let cx = cx0; cx <= cx1; cx++)
+      for (let cy = cy0; cy <= cy1; cy++) this.cells.add(this.key(cx, cy));
+  }
+}
+
+function collectLabels(sigma: Sigma, rs: RenderState): LabelSpec[] {
+  const specs: LabelSpec[] = [];
+  const push = (
+    n: { id: string; x: number; y: number; label: string },
+    value: number,
+    alpha: number,
+    size: number
+  ) => {
+    if (alpha <= 0.05) return;
+    const p = sigma.graphToViewport({ x: n.x, y: graphY(n.y) });
+    if (offScreen(p, rs.width, rs.height, 60)) return;
+    specs.push({
+      x: p.x,
+      y: p.y,
+      r: nodeScreenRadius(sigma, n.id),
+      text: n.label,
+      size,
+      weight: 600,
+      color: THEME.text,
+      alpha,
+      priority: value,
+      forced: false,
+    });
+  };
+
+  const sel = rs.selectedId;
+  if (rs.l0)
+    for (const n of rs.l0.nodes) if (n.id !== sel) push(n, n.gdp_usd, rs.alpha0, 13);
+  if (rs.l1) {
+    const size = 11 + clamp((rs.zoomFactor - LOD_ENTER_ZOOM) * 0.7, 0, 3);
+    for (const n of rs.l1.nodes) if (n.id !== sel) push(n, n.gdp_usd, rs.alpha1, size);
+  }
+  if (rs.l2 && rs.l2Layout)
+    for (const n of rs.l2.nodes) {
+      if (n.id === sel) continue;
+      const p = rs.l2Layout.positions.get(n.id);
+      if (p) push({ id: n.id, x: p.x, y: p.y, label: n.label }, n.va_usd, rs.alpha2, 11);
+    }
+
+  // selected node label is forced (drawn first, placed even on collision)
+  if (rs.selectedId) {
+    const node = findNode(rs, rs.selectedId);
+    if (node) {
+      const alpha =
+        node.id.startsWith("continent:") ? rs.alpha0 : node.id.startsWith("country:") ? Math.max(rs.alpha1, rs.alpha2) : rs.alpha2;
+      push(node, Number.MAX_SAFE_INTEGER, alpha, 12);
+      const spec = specs[specs.length - 1];
+      if (spec) spec.forced = true;
+    }
+  }
+  return specs;
+}
+
+function findNode(rs: RenderState, id: string): { id: string; x: number; y: number; label: string } | null {
+  if (id.startsWith("continent:") && rs.l0)
+    return rs.l0.nodes.find((n) => n.id === id) ?? null;
+  if (id.startsWith("country:") && rs.l1) {
+    const n = rs.l1.nodes.find((n) => n.id === id);
+    return n ? { id: n.id, x: n.x, y: n.y, label: n.label } : null;
+  }
+  if (id.startsWith("industry:") && rs.l2 && rs.l2Layout) {
+    const n = rs.l2.nodes.find((n) => n.id === id);
+    const p = n ? rs.l2Layout.positions.get(n.id) : undefined;
+    return n && p ? { id: n.id, x: p.x, y: p.y, label: n.label } : null;
+  }
+  return null;
+}
+
+function drawLabels(ctx: CanvasRenderingContext2D, sigma: Sigma, rs: RenderState): void {
+  const specs = collectLabels(sigma, rs).sort((a, b) => b.priority - a.priority);
+  const grid = new OccupancyGrid();
+  ctx.save();
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.lineJoin = "round";
+  for (const s of specs) {
+    ctx.font = `${s.weight} ${s.size}px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif`;
+    const tw = ctx.measureText(s.text).width + 8;
+    const th = s.size + 6;
+    const candidates: Pt[] = [
+      { x: s.x, y: s.y + s.r + 4 + th / 2 },
+      { x: s.x, y: s.y - s.r - 4 - th / 2 },
+      { x: s.x + s.r + 6 + tw / 2, y: s.y },
+      { x: s.x - s.r - 6 - tw / 2, y: s.y },
+    ];
+    let placed: Pt | null = null;
+    if (s.forced) {
+      placed = candidates[0];
+    } else {
+      for (const c of candidates) {
+        if (grid.free(c.x - tw / 2, c.y - th / 2, c.x + tw / 2, c.y + th / 2)) {
+          placed = c;
+          break;
+        }
+      }
+    }
+    if (!placed) continue; // density adapts to zoom: skip when crowded
+    grid.occupy(placed.x - tw / 2, placed.y - th / 2, placed.x + tw / 2, placed.y + th / 2);
+    ctx.globalAlpha = s.alpha;
+    ctx.strokeStyle = hexToRgba(THEME.bg, 0.92);
+    ctx.lineWidth = 3.5;
+    ctx.strokeText(s.text, placed.x, placed.y);
+    ctx.fillStyle = s.color;
+    ctx.fillText(s.text, placed.x, placed.y);
+  }
+  ctx.restore();
+}
+
+function drawSelectionRing(ctx: CanvasRenderingContext2D, sigma: Sigma, rs: RenderState): void {
+  if (!rs.selectedId) return;
+  const dd = sigma.getNodeDisplayData(rs.selectedId);
+  if (!dd || dd.hidden) return;
+  const p = sigma.graphToViewport({ x: dd.x, y: dd.y });
+  const r = sigma.scaleSize(dd.size) + 4;
+  ctx.save();
+  ctx.beginPath();
+  ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
+  ctx.strokeStyle = hexToRgba(THEME.text, 0.9);
+  ctx.lineWidth = 1.5;
+  ctx.stroke();
+  ctx.restore();
+}
+
+export function drawOver(ctx: CanvasRenderingContext2D, sigma: Sigma, rs: RenderState): void {
+  ctx.clearRect(0, 0, rs.width, rs.height);
+  drawLabels(ctx, sigma, rs);
+  drawSelectionRing(ctx, sigma, rs);
+}

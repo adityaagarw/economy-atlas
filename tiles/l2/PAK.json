@@ -1,0 +1,35 @@
+{
+ "edges": [],
+ "granularity": "wdi_nv_fallback",
+ "io_available": false,
+ "iso3": "PAK",
+ "label": "Pakistan",
+ "lod": 2,
+ "nodes": [
+  {
+   "id": "industry:PAK:AGR",
+   "isic_section": "AGR",
+   "label": "Agriculture",
+   "pid": "wdi:NV.AGR.TOTL.CD:2023",
+   "share": 0.234267,
+   "va_usd": 78874512938.12
+  },
+  {
+   "id": "industry:PAK:IND",
+   "isic_section": "IND",
+   "label": "Industry",
+   "pid": "wdi:NV.IND.TOTL.CD:2023",
+   "share": 0.207187,
+   "va_usd": 69757016336.03
+  },
+  {
+   "id": "industry:PAK:SRV",
+   "isic_section": "SRV",
+   "label": "Services",
+   "pid": "wdi:NV.SRV.TOTL.CD:2023",
+   "share": 0.509693,
+   "va_usd": 171606793835.66
+  }
+ ],
+ "year": 2023
+}

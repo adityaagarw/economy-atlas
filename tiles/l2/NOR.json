@@ -1,0 +1,749 @@
+{
+ "edges": [
+  {
+   "is_estimate": false,
+   "kind": "io_domestic",
+   "pid": "exio:v3.11.2:2023:io-domestic",
+   "source": "industry:NOR:B",
+   "target": "industry:NOR:C",
+   "value_usd": 45613438294.27,
+   "year": 2023
+  },
+  {
+   "is_estimate": false,
+   "kind": "io_domestic",
+   "pid": "exio:v3.11.2:2023:io-domestic",
+   "source": "industry:NOR:F",
+   "target": "industry:NOR:O",
+   "value_usd": 11671510649.86,
+   "year": 2023
+  },
+  {
+   "is_estimate": false,
+   "kind": "io_domestic",
+   "pid": "exio:v3.11.2:2023:io-domestic",
+   "source": "industry:NOR:C",
+   "target": "industry:NOR:A",
+   "value_usd": 10530313238.32,
+   "year": 2023
+  },
+  {
+   "is_estimate": false,
+   "kind": "io_domestic",
+   "pid": "exio:v3.11.2:2023:io-domestic",
+   "source": "industry:NOR:A",
+   "target": "industry:NOR:C",
+   "value_usd": 8694496040.23,
+   "year": 2023
+  },
+  {
+   "is_estimate": false,
+   "kind": "io_domestic",
+   "pid": "exio:v3.11.2:2023:io-domestic",
+   "source": "industry:NOR:F",
+   "target": "industry:NOR:L",
+   "value_usd": 6430970024.65,
+   "year": 2023
+  },
+  {
+   "is_estimate": false,
+   "kind": "io_domestic",
+   "pid": "exio:v3.11.2:2023:io-domestic",
+   "source": "industry:NOR:G",
+   "target": "industry:NOR:C",
+   "value_usd": 6163456262.02,
+   "year": 2023
+  },
+  {
+   "is_estimate": false,
+   "kind": "io_domestic",
+   "pid": "exio:v3.11.2:2023:io-domestic",
+   "source": "industry:NOR:M",
+   "target": "industry:NOR:G",
+   "value_usd": 5275968945.03,
+   "year": 2023
+  },
+  {
+   "is_estimate": false,
+   "kind": "io_domestic",
+   "pid": "exio:v3.11.2:2023:io-domestic",
+   "source": "industry:NOR:C",
+   "target": "industry:NOR:F",
+   "value_usd": 4661875089.7,
+   "year": 2023
+  },
+  {
+   "is_estimate": false,
+   "kind": "io_import",
+   "pid": "exio:v3.11.2:2023:io-import",
+   "source": "industry:SE:I",
+   "target": "industry:NOR:B",
+   "value_usd": 3796564190.45,
+   "year": 2023
+  },
+  {
+   "is_estimate": false,
+   "kind": "io_import",
+   "pid": "exio:v3.11.2:2023:io-import",
+   "source": "industry:SE:C",
+   "target": "industry:NOR:C",
+   "value_usd": 2193037191.14,
+   "year": 2023
+  },
+  {
+   "is_estimate": false,
+   "kind": "io_import",
+   "pid": "exio:v3.11.2:2023:io-import",
+   "source": "industry:US:I",
+   "target": "industry:NOR:B",
+   "value_usd": 1440001225.0,
+   "year": 2023
+  },
+  {
+   "is_estimate": false,
+   "kind": "io_import",
+   "pid": "exio:v3.11.2:2023:io-import",
+   "source": "industry:DK:I",
+   "target": "industry:NOR:B",
+   "value_usd": 1371690139.25,
+   "year": 2023
+  },
+  {
+   "is_estimate": false,
+   "kind": "io_import",
+   "pid": "exio:v3.11.2:2023:io-import",
+   "source": "industry:SE:C",
+   "target": "industry:NOR:F",
+   "value_usd": 1028903090.74,
+   "year": 2023
+  },
+  {
+   "is_estimate": false,
+   "kind": "io_import",
+   "pid": "exio:v3.11.2:2023:io-import",
+   "source": "industry:DE:C",
+   "target": "industry:NOR:C",
+   "value_usd": 892104926.56,
+   "year": 2023
+  },
+  {
+   "is_estimate": false,
+   "kind": "io_import",
+   "pid": "exio:v3.11.2:2023:io-import",
+   "source": "industry:DK:C",
+   "target": "industry:NOR:C",
+   "value_usd": 886194049.61,
+   "year": 2023
+  },
+  {
+   "is_estimate": false,
+   "kind": "io_import",
+   "pid": "exio:v3.11.2:2023:io-import",
+   "source": "industry:WA:F",
+   "target": "industry:NOR:K",
+   "value_usd": 638970331.47,
+   "year": 2023
+  },
+  {
+   "is_estimate": false,
+   "kind": "io_import",
+   "pid": "exio:v3.11.2:2023:io-import",
+   "source": "industry:WA:H",
+   "target": "industry:NOR:H",
+   "value_usd": 621718052.52,
+   "year": 2023
+  },
+  {
+   "is_estimate": false,
+   "kind": "io_import",
+   "pid": "exio:v3.11.2:2023:io-import",
+   "source": "industry:SE:C",
+   "target": "industry:NOR:G",
+   "value_usd": 519598453.1,
+   "year": 2023
+  },
+  {
+   "is_estimate": false,
+   "kind": "io_import",
+   "pid": "exio:v3.11.2:2023:io-import",
+   "source": "industry:SE:C",
+   "target": "industry:NOR:H",
+   "value_usd": 489099719.56,
+   "year": 2023
+  },
+  {
+   "is_estimate": false,
+   "kind": "io_import",
+   "pid": "exio:v3.11.2:2023:io-import",
+   "source": "industry:DE:C",
+   "target": "industry:NOR:G",
+   "value_usd": 448935061.72,
+   "year": 2023
+  },
+  {
+   "is_estimate": false,
+   "kind": "io_import",
+   "pid": "exio:v3.11.2:2023:io-import",
+   "source": "industry:TW:L",
+   "target": "industry:NOR:P",
+   "value_usd": 396917529.35,
+   "year": 2023
+  },
+  {
+   "is_estimate": false,
+   "kind": "io_import",
+   "pid": "exio:v3.11.2:2023:io-import",
+   "source": "industry:US:C",
+   "target": "industry:NOR:H",
+   "value_usd": 349560318.16,
+   "year": 2023
+  },
+  {
+   "is_estimate": false,
+   "kind": "io_import",
+   "pid": "exio:v3.11.2:2023:io-import",
+   "source": "industry:PL:C",
+   "target": "industry:NOR:F",
+   "value_usd": 348256844.97,
+   "year": 2023
+  },
+  {
+   "is_estimate": false,
+   "kind": "io_import",
+   "pid": "exio:v3.11.2:2023:io-import",
+   "source": "industry:WA:H",
+   "target": "industry:NOR:O",
+   "value_usd": 320284237.05,
+   "year": 2023
+  },
+  {
+   "is_estimate": false,
+   "kind": "io_import",
+   "pid": "exio:v3.11.2:2023:io-import",
+   "source": "industry:GB:K",
+   "target": "industry:NOR:O",
+   "value_usd": 314496163.56,
+   "year": 2023
+  },
+  {
+   "is_estimate": false,
+   "kind": "io_import",
+   "pid": "exio:v3.11.2:2023:io-import",
+   "source": "industry:DK:C",
+   "target": "industry:NOR:F",
+   "value_usd": 296639599.13,
+   "year": 2023
+  },
+  {
+   "is_estimate": false,
+   "kind": "io_import",
+   "pid": "exio:v3.11.2:2023:io-import",
+   "source": "industry:NL:M",
+   "target": "industry:NOR:M",
+   "value_usd": 295715980.79,
+   "year": 2023
+  },
+  {
+   "is_estimate": false,
+   "kind": "io_import",
+   "pid": "exio:v3.11.2:2023:io-import",
+   "source": "industry:IE:L",
+   "target": "industry:NOR:P",
+   "value_usd": 261435777.38,
+   "year": 2023
+  },
+  {
+   "is_estimate": false,
+   "kind": "io_import",
+   "pid": "exio:v3.11.2:2023:io-import",
+   "source": "industry:CN:C",
+   "target": "industry:NOR:M",
+   "value_usd": 259347770.29,
+   "year": 2023
+  },
+  {
+   "is_estimate": false,
+   "kind": "io_import",
+   "pid": "exio:v3.11.2:2023:io-import",
+   "source": "industry:CN:C",
+   "target": "industry:NOR:G",
+   "value_usd": 255798540.46,
+   "year": 2023
+  },
+  {
+   "is_estimate": false,
+   "kind": "io_import",
+   "pid": "exio:v3.11.2:2023:io-import",
+   "source": "industry:GB:M",
+   "target": "industry:NOR:M",
+   "value_usd": 234624717.4,
+   "year": 2023
+  },
+  {
+   "is_estimate": false,
+   "kind": "io_import",
+   "pid": "exio:v3.11.2:2023:io-import",
+   "source": "industry:TW:F",
+   "target": "industry:NOR:K",
+   "value_usd": 230705353.09,
+   "year": 2023
+  },
+  {
+   "is_estimate": false,
+   "kind": "io_import",
+   "pid": "exio:v3.11.2:2023:io-import",
+   "source": "industry:IE:F",
+   "target": "industry:NOR:K",
+   "value_usd": 222200886.0,
+   "year": 2023
+  },
+  {
+   "is_estimate": false,
+   "kind": "io_import",
+   "pid": "exio:v3.11.2:2023:io-import",
+   "source": "industry:SE:C",
+   "target": "industry:NOR:A",
+   "value_usd": 191475103.28,
+   "year": 2023
+  },
+  {
+   "is_estimate": false,
+   "kind": "io_import",
+   "pid": "exio:v3.11.2:2023:io-import",
+   "source": "industry:US:K",
+   "target": "industry:NOR:O",
+   "value_usd": 163894500.94,
+   "year": 2023
+  },
+  {
+   "is_estimate": false,
+   "kind": "io_import",
+   "pid": "exio:v3.11.2:2023:io-import",
+   "source": "industry:US:L",
+   "target": "industry:NOR:P",
+   "value_usd": 154132710.47,
+   "year": 2023
+  },
+  {
+   "is_estimate": false,
+   "kind": "io_import",
+   "pid": "exio:v3.11.2:2023:io-import",
+   "source": "industry:CN:C",
+   "target": "industry:NOR:Q",
+   "value_usd": 151642432.05,
+   "year": 2023
+  },
+  {
+   "is_estimate": false,
+   "kind": "io_import",
+   "pid": "exio:v3.11.2:2023:io-import",
+   "source": "industry:IE:J",
+   "target": "industry:NOR:J",
+   "value_usd": 146507886.69,
+   "year": 2023
+  },
+  {
+   "is_estimate": false,
+   "kind": "io_import",
+   "pid": "exio:v3.11.2:2023:io-import",
+   "source": "industry:DK:C",
+   "target": "industry:NOR:A",
+   "value_usd": 125378735.68,
+   "year": 2023
+  },
+  {
+   "is_estimate": false,
+   "kind": "io_import",
+   "pid": "exio:v3.11.2:2023:io-import",
+   "source": "industry:IE:J",
+   "target": "industry:NOR:Q",
+   "value_usd": 123635447.86,
+   "year": 2023
+  },
+  {
+   "is_estimate": false,
+   "kind": "io_import",
+   "pid": "exio:v3.11.2:2023:io-import",
+   "source": "industry:US:C",
+   "target": "industry:NOR:E",
+   "value_usd": 118729928.36,
+   "year": 2023
+  },
+  {
+   "is_estimate": false,
+   "kind": "io_import",
+   "pid": "exio:v3.11.2:2023:io-import",
+   "source": "industry:IE:Q",
+   "target": "industry:NOR:D",
+   "value_usd": 112903608.23,
+   "year": 2023
+  },
+  {
+   "is_estimate": false,
+   "kind": "io_import",
+   "pid": "exio:v3.11.2:2023:io-import",
+   "source": "industry:SE:C",
+   "target": "industry:NOR:Q",
+   "value_usd": 100700147.21,
+   "year": 2023
+  },
+  {
+   "is_estimate": false,
+   "kind": "io_import",
+   "pid": "exio:v3.11.2:2023:io-import",
+   "source": "industry:NL:M",
+   "target": "industry:NOR:J",
+   "value_usd": 100051555.37,
+   "year": 2023
+  },
+  {
+   "is_estimate": false,
+   "kind": "io_import",
+   "pid": "exio:v3.11.2:2023:io-import",
+   "source": "industry:DK:C",
+   "target": "industry:NOR:E",
+   "value_usd": 98142491.45,
+   "year": 2023
+  },
+  {
+   "is_estimate": false,
+   "kind": "io_import",
+   "pid": "exio:v3.11.2:2023:io-import",
+   "source": "industry:GB:K",
+   "target": "industry:NOR:L",
+   "value_usd": 93997948.44,
+   "year": 2023
+  },
+  {
+   "is_estimate": false,
+   "kind": "io_import",
+   "pid": "exio:v3.11.2:2023:io-import",
+   "source": "industry:SE:C",
+   "target": "industry:NOR:E",
+   "value_usd": 92238256.15,
+   "year": 2023
+  },
+  {
+   "is_estimate": false,
+   "kind": "io_import",
+   "pid": "exio:v3.11.2:2023:io-import",
+   "source": "industry:SE:C",
+   "target": "industry:NOR:L",
+   "value_usd": 91097268.48,
+   "year": 2023
+  },
+  {
+   "is_estimate": false,
+   "kind": "io_import",
+   "pid": "exio:v3.11.2:2023:io-import",
+   "source": "industry:CN:C",
+   "target": "industry:NOR:J",
+   "value_usd": 87130894.56,
+   "year": 2023
+  },
+  {
+   "is_estimate": false,
+   "kind": "io_import",
+   "pid": "exio:v3.11.2:2023:io-import",
+   "source": "industry:SE:C",
+   "target": "industry:NOR:I",
+   "value_usd": 87003785.78,
+   "year": 2023
+  },
+  {
+   "is_estimate": false,
+   "kind": "io_import",
+   "pid": "exio:v3.11.2:2023:io-import",
+   "source": "industry:DK:C",
+   "target": "industry:NOR:I",
+   "value_usd": 79625227.61,
+   "year": 2023
+  },
+  {
+   "is_estimate": false,
+   "kind": "io_import",
+   "pid": "exio:v3.11.2:2023:io-import",
+   "source": "industry:WL:C",
+   "target": "industry:NOR:A",
+   "value_usd": 78161322.19,
+   "year": 2023
+  },
+  {
+   "is_estimate": false,
+   "kind": "io_import",
+   "pid": "exio:v3.11.2:2023:io-import",
+   "source": "industry:TW:Q",
+   "target": "industry:NOR:D",
+   "value_usd": 75972096.71,
+   "year": 2023
+  },
+  {
+   "is_estimate": false,
+   "kind": "io_import",
+   "pid": "exio:v3.11.2:2023:io-import",
+   "source": "industry:NL:H",
+   "target": "industry:NOR:D",
+   "value_usd": 75209321.56,
+   "year": 2023
+  },
+  {
+   "is_estimate": false,
+   "kind": "io_import",
+   "pid": "exio:v3.11.2:2023:io-import",
+   "source": "industry:CN:C",
+   "target": "industry:NOR:L",
+   "value_usd": 59387849.07,
+   "year": 2023
+  },
+  {
+   "is_estimate": false,
+   "kind": "io_import",
+   "pid": "exio:v3.11.2:2023:io-import",
+   "source": "industry:SE:C",
+   "target": "industry:NOR:R",
+   "value_usd": 55681746.87,
+   "year": 2023
+  },
+  {
+   "is_estimate": false,
+   "kind": "io_import",
+   "pid": "exio:v3.11.2:2023:io-import",
+   "source": "industry:CN:C",
+   "target": "industry:NOR:R",
+   "value_usd": 54658194.71,
+   "year": 2023
+  },
+  {
+   "is_estimate": false,
+   "kind": "io_import",
+   "pid": "exio:v3.11.2:2023:io-import",
+   "source": "industry:PL:C",
+   "target": "industry:NOR:I",
+   "value_usd": 52085601.14,
+   "year": 2023
+  },
+  {
+   "is_estimate": false,
+   "kind": "io_import",
+   "pid": "exio:v3.11.2:2023:io-import",
+   "source": "industry:DK:C",
+   "target": "industry:NOR:R",
+   "value_usd": 51623148.73,
+   "year": 2023
+  },
+  {
+   "is_estimate": false,
+   "kind": "io_import",
+   "pid": "exio:v3.11.2:2023:io-import",
+   "source": "industry:CN:C",
+   "target": "industry:NOR:S",
+   "value_usd": 38755543.9,
+   "year": 2023
+  },
+  {
+   "is_estimate": false,
+   "kind": "io_import",
+   "pid": "exio:v3.11.2:2023:io-import",
+   "source": "industry:WM:C",
+   "target": "industry:NOR:S",
+   "value_usd": 36072036.83,
+   "year": 2023
+  },
+  {
+   "is_estimate": false,
+   "kind": "io_import",
+   "pid": "exio:v3.11.2:2023:io-import",
+   "source": "industry:SE:C",
+   "target": "industry:NOR:S",
+   "value_usd": 29312757.52,
+   "year": 2023
+  },
+  {
+   "is_estimate": false,
+   "kind": "io_import",
+   "pid": "exio:v3.11.2:2023:io-import",
+   "source": "industry:DE:D",
+   "target": "industry:NOR:T",
+   "value_usd": 11.07,
+   "year": 2023
+  },
+  {
+   "is_estimate": false,
+   "kind": "io_import",
+   "pid": "exio:v3.11.2:2023:io-import",
+   "source": "industry:CA:B",
+   "target": "industry:NOR:T",
+   "value_usd": 0.11,
+   "year": 2023
+  },
+  {
+   "is_estimate": false,
+   "kind": "io_import",
+   "pid": "exio:v3.11.2:2023:io-import",
+   "source": "industry:NL:B",
+   "target": "industry:NOR:T",
+   "value_usd": 0.1,
+   "year": 2023
+  }
+ ],
+ "granularity": "exiobase",
+ "io_available": true,
+ "iso3": "NOR",
+ "label": "Norway",
+ "lod": 2,
+ "nodes": [
+  {
+   "id": "industry:NOR:B",
+   "isic_section": "B",
+   "label": "Mining and quarrying",
+   "pid": "derived:isic-section-va-scaled:2023",
+   "share": 0.159064,
+   "va_usd": 79881752955.85
+  },
+  {
+   "id": "industry:NOR:Q",
+   "isic_section": "Q",
+   "label": "Human health and social work",
+   "pid": "derived:isic-section-va-scaled:2023",
+   "share": 0.1534,
+   "va_usd": 77037080585.05
+  },
+  {
+   "id": "industry:NOR:C",
+   "isic_section": "C",
+   "label": "Manufacturing",
+   "pid": "derived:isic-section-va-scaled:2023",
+   "share": 0.146566,
+   "va_usd": 73604953224.49
+  },
+  {
+   "id": "industry:NOR:O",
+   "isic_section": "O",
+   "label": "Public administration and defence; social security",
+   "pid": "derived:isic-section-va-scaled:2023",
+   "share": 0.115504,
+   "va_usd": 58005732103.95
+  },
+  {
+   "id": "industry:NOR:G",
+   "isic_section": "G",
+   "label": "Wholesale and retail trade; repair of motor vehicles",
+   "pid": "derived:isic-section-va-scaled:2023",
+   "share": 0.077626,
+   "va_usd": 38983364626.79
+  },
+  {
+   "id": "industry:NOR:P",
+   "isic_section": "P",
+   "label": "Education",
+   "pid": "derived:isic-section-va-scaled:2023",
+   "share": 0.057345,
+   "va_usd": 28798633689.59
+  },
+  {
+   "id": "industry:NOR:F",
+   "isic_section": "F",
+   "label": "Construction",
+   "pid": "derived:isic-section-va-scaled:2023",
+   "share": 0.052773,
+   "va_usd": 26502493559.43
+  },
+  {
+   "id": "industry:NOR:H",
+   "isic_section": "H",
+   "label": "Transport and storage",
+   "pid": "derived:isic-section-va-scaled:2023",
+   "share": 0.051402,
+   "va_usd": 25813873469.93
+  },
+  {
+   "id": "industry:NOR:L",
+   "isic_section": "L",
+   "label": "Real estate",
+   "pid": "derived:isic-section-va-scaled:2023",
+   "share": 0.040809,
+   "va_usd": 20494314894.57
+  },
+  {
+   "id": "industry:NOR:K",
+   "isic_section": "K",
+   "label": "Finance and insurance",
+   "pid": "derived:isic-section-va-scaled:2023",
+   "share": 0.024108,
+   "va_usd": 12106966473.37
+  },
+  {
+   "id": "industry:NOR:R",
+   "isic_section": "R",
+   "label": "Arts, entertainment and recreation",
+   "pid": "derived:isic-section-va-scaled:2023",
+   "share": 0.023386,
+   "va_usd": 11744439966.39
+  },
+  {
+   "id": "industry:NOR:M",
+   "isic_section": "M",
+   "label": "Professional, scientific and technical",
+   "pid": "derived:isic-section-va-scaled:2023",
+   "share": 0.021882,
+   "va_usd": 10989116975.68
+  },
+  {
+   "id": "industry:NOR:J",
+   "isic_section": "J",
+   "label": "Information and communication",
+   "pid": "derived:isic-section-va-scaled:2023",
+   "share": 0.020757,
+   "va_usd": 10424108467.86
+  },
+  {
+   "id": "industry:NOR:A",
+   "isic_section": "A",
+   "label": "Agriculture, forestry and fishing",
+   "pid": "derived:isic-section-va-scaled:2023",
+   "share": 0.017475,
+   "va_usd": 8775872426.88
+  },
+  {
+   "id": "industry:NOR:S",
+   "isic_section": "S",
+   "label": "Other service activities",
+   "pid": "derived:isic-section-va-scaled:2023",
+   "share": 0.014726,
+   "va_usd": 7395130552.81
+  },
+  {
+   "id": "industry:NOR:I",
+   "isic_section": "I",
+   "label": "Accommodation and food service",
+   "pid": "derived:isic-section-va-scaled:2023",
+   "share": 0.011098,
+   "va_usd": 5573560304.73
+  },
+  {
+   "id": "industry:NOR:D",
+   "isic_section": "D",
+   "label": "Electricity, gas, steam and air conditioning",
+   "pid": "derived:isic-section-va-scaled:2023",
+   "share": 0.006992,
+   "va_usd": 3511381263.72
+  },
+  {
+   "id": "industry:NOR:E",
+   "isic_section": "E",
+   "label": "Water supply, sewerage, waste management",
+   "pid": "derived:isic-section-va-scaled:2023",
+   "share": 0.005018,
+   "va_usd": 2519874117.8
+  },
+  {
+   "id": "industry:NOR:T",
+   "isic_section": "T",
+   "label": "Households as employers",
+   "pid": "derived:isic-section-va-scaled:2023",
+   "share": 7e-05,
+   "va_usd": 34983663.92
+  }
+ ],
+ "year": 2023
+}

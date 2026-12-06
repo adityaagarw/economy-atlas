@@ -1,0 +1,35 @@
+{
+ "edges": [],
+ "granularity": "wdi_nv_fallback",
+ "io_available": false,
+ "iso3": "NZL",
+ "label": "New Zealand",
+ "lod": 2,
+ "nodes": [
+  {
+   "id": "industry:NZL:AGR",
+   "isic_section": "AGR",
+   "label": "Agriculture",
+   "pid": "wdi:NV.AGR.TOTL.CD:2023",
+   "share": 0.040085,
+   "va_usd": 10276748613.19
+  },
+  {
+   "id": "industry:NZL:IND",
+   "isic_section": "IND",
+   "label": "Industry",
+   "pid": "wdi:NV.IND.TOTL.CD:2023",
+   "share": 0.194354,
+   "va_usd": 49827032116.76
+  },
+  {
+   "id": "industry:NZL:SRV",
+   "isic_section": "SRV",
+   "label": "Services",
+   "pid": "wdi:NV.SRV.TOTL.CD:2023",
+   "share": 0.682336,
+   "va_usd": 174931938673.16
+  }
+ ],
+ "year": 2023
+}

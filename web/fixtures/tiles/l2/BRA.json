@@ -1,0 +1,35 @@
+{
+  "edges": [],
+  "granularity": "wdi_nv_fallback",
+  "io_available": false,
+  "iso3": "BRA",
+  "label": "Brazil",
+  "lod": 2,
+  "nodes": [
+    {
+      "id": "industry:BRA:SRV",
+      "isic_section": "SRV",
+      "label": "Services (WDI NV.SRV)",
+      "pid": "prov-wdi-nv",
+      "share": 0.742,
+      "va_usd": 1610000000000
+    },
+    {
+      "id": "industry:BRA:IND",
+      "isic_section": "IND",
+      "label": "Industry (WDI NV.IND)",
+      "pid": "prov-wdi-nv",
+      "share": 0.196,
+      "va_usd": 425000000000
+    },
+    {
+      "id": "industry:BRA:AGR",
+      "isic_section": "AGR",
+      "label": "Agriculture (WDI NV.AGR)",
+      "pid": "prov-wdi-nv",
+      "share": 0.062,
+      "va_usd": 135000000000
+    }
+  ],
+  "year": 2023
+}

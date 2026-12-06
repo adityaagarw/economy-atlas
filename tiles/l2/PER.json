@@ -1,0 +1,35 @@
+{
+ "edges": [],
+ "granularity": "wdi_nv_fallback",
+ "io_available": false,
+ "iso3": "PER",
+ "label": "Peru",
+ "lod": 2,
+ "nodes": [
+  {
+   "id": "industry:PER:AGR",
+   "isic_section": "AGR",
+   "label": "Agriculture",
+   "pid": "wdi:NV.AGR.TOTL.CD:2023",
+   "share": 0.072232,
+   "va_usd": 19359874096.71
+  },
+  {
+   "id": "industry:PER:IND",
+   "isic_section": "IND",
+   "label": "Industry",
+   "pid": "wdi:NV.IND.TOTL.CD:2023",
+   "share": 0.342029,
+   "va_usd": 91672262546.39
+  },
+  {
+   "id": "industry:PER:SRV",
+   "isic_section": "SRV",
+   "label": "Services",
+   "pid": "wdi:NV.SRV.TOTL.CD:2023",
+   "share": 0.510151,
+   "va_usd": 136733117404.49
+  }
+ ],
+ "year": 2023
+}

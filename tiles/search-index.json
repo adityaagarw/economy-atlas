@@ -1,0 +1,929 @@
+[
+ {
+  "aliases": [
+   "NAM",
+   "North America"
+  ],
+  "id": "continent:NAM",
+  "label": "North America",
+  "lat": 39.367642,
+  "lon": -76.933905,
+  "type": "continent",
+  "x": 286.294709,
+  "y": 140.645438
+ },
+ {
+  "aliases": [
+   "SAM",
+   "South America"
+  ],
+  "id": "continent:SAM",
+  "label": "South America",
+  "lat": -6.241144,
+  "lon": -69.997873,
+  "type": "continent",
+  "x": 305.561463,
+  "y": 267.336511
+ },
+ {
+  "aliases": [
+   "EUR",
+   "Europe"
+  ],
+  "id": "continent:EUR",
+  "label": "Europe",
+  "lat": 50.035202,
+  "lon": 10.244801,
+  "type": "continent",
+  "x": 528.457782,
+  "y": 111.013326
+ },
+ {
+  "aliases": [
+   "AFR",
+   "Africa"
+  ],
+  "id": "continent:AFR",
+  "label": "Africa",
+  "lat": 10.325735,
+  "lon": 18.199068,
+  "type": "continent",
+  "x": 550.552966,
+  "y": 221.317404
+ },
+ {
+  "aliases": [
+   "ASN",
+   "Asia"
+  ],
+  "id": "continent:ASN",
+  "label": "Asia",
+  "lat": 33.484478,
+  "lon": 105.752381,
+  "type": "continent",
+  "x": 793.756614,
+  "y": 156.987562
+ },
+ {
+  "aliases": [
+   "OCE",
+   "Oceania"
+  ],
+  "id": "continent:OCE",
+  "label": "Oceania",
+  "lat": -36.055241,
+  "lon": 152.431743,
+  "type": "continent",
+  "x": 923.421507,
+  "y": 350.153448
+ },
+ {
+  "aliases": [
+   "US",
+   "USA",
+   "United States",
+   "United States of America",
+   "U.S."
+  ],
+  "id": "country:USA",
+  "iso3": "USA",
+  "label": "United States",
+  "lat": 38.8895,
+  "lon": -77.032,
+  "type": "country",
+  "x": 286.022222,
+  "y": 141.973611
+ },
+ {
+  "aliases": [
+   "CN",
+   "CHN",
+   "China",
+   "People's Republic of China",
+   "PRC"
+  ],
+  "id": "country:CHN",
+  "iso3": "CHN",
+  "label": "China",
+  "lat": 40.0495,
+  "lon": 116.286,
+  "type": "country",
+  "x": 823.016667,
+  "y": 138.751389
+ },
+ {
+  "aliases": [
+   "DE",
+   "DEU",
+   "Germany",
+   "Federal Republic of Germany"
+  ],
+  "id": "country:DEU",
+  "iso3": "DEU",
+  "label": "Germany",
+  "lat": 52.5235,
+  "lon": 13.4115,
+  "type": "country",
+  "x": 537.254167,
+  "y": 104.101389
+ },
+ {
+  "aliases": [
+   "JP",
+   "JPN",
+   "Japan"
+  ],
+  "id": "country:JPN",
+  "iso3": "JPN",
+  "label": "Japan",
+  "lat": 35.67,
+  "lon": 139.77,
+  "type": "country",
+  "x": 888.25,
+  "y": 150.916667
+ },
+ {
+  "aliases": [
+   "IN",
+   "IND",
+   "India",
+   "Bharat"
+  ],
+  "id": "country:IND",
+  "iso3": "IND",
+  "label": "India",
+  "lat": 28.6353,
+  "lon": 77.225,
+  "type": "country",
+  "x": 714.513889,
+  "y": 170.4575
+ },
+ {
+  "aliases": [
+   "GB",
+   "GBR",
+   "United Kingdom",
+   "UK",
+   "Great Britain",
+   "Britain"
+  ],
+  "id": "country:GBR",
+  "iso3": "GBR",
+  "label": "United Kingdom",
+  "lat": 51.5002,
+  "lon": -0.126236,
+  "type": "country",
+  "x": 499.649344,
+  "y": 106.943889
+ },
+ {
+  "aliases": [
+   "FR",
+   "FRA",
+   "France",
+   "French Republic"
+  ],
+  "id": "country:FRA",
+  "iso3": "FRA",
+  "label": "France",
+  "lat": 48.8566,
+  "lon": 2.35097,
+  "type": "country",
+  "x": 506.530472,
+  "y": 114.287222
+ },
+ {
+  "aliases": [
+   "IT",
+   "ITA",
+   "Italy"
+  ],
+  "id": "country:ITA",
+  "iso3": "ITA",
+  "label": "Italy",
+  "lat": 41.8955,
+  "lon": 12.4823,
+  "type": "country",
+  "x": 534.673056,
+  "y": 133.623611
+ },
+ {
+  "aliases": [
+   "CA",
+   "CAN",
+   "Canada"
+  ],
+  "id": "country:CAN",
+  "iso3": "CAN",
+  "label": "Canada",
+  "lat": 45.4215,
+  "lon": -75.6919,
+  "type": "country",
+  "x": 289.744722,
+  "y": 123.829167
+ },
+ {
+  "aliases": [
+   "BR",
+   "BRA",
+   "Brazil",
+   "Brasil"
+  ],
+  "id": "country:BRA",
+  "iso3": "BRA",
+  "label": "Brazil",
+  "lat": -15.7801,
+  "lon": -47.9292,
+  "type": "country",
+  "x": 366.863333,
+  "y": 293.833611
+ },
+ {
+  "aliases": [
+   "RU",
+   "RUS",
+   "Russian Federation",
+   "Russia"
+  ],
+  "id": "country:RUS",
+  "iso3": "RUS",
+  "label": "Russian Federation",
+  "lat": 55.7558,
+  "lon": 37.6176,
+  "type": "country",
+  "x": 604.493333,
+  "y": 95.122778
+ },
+ {
+  "aliases": [
+   "KR",
+   "KOR",
+   "Korea, Rep.",
+   "South Korea",
+   "Korea",
+   "Republic of Korea"
+  ],
+  "id": "country:KOR",
+  "iso3": "KOR",
+  "label": "Korea, Rep.",
+  "lat": 37.5323,
+  "lon": 126.957,
+  "type": "country",
+  "x": 852.658333,
+  "y": 145.743611
+ },
+ {
+  "aliases": [
+   "MX",
+   "MEX",
+   "Mexico"
+  ],
+  "id": "country:MEX",
+  "iso3": "MEX",
+  "label": "Mexico",
+  "lat": 19.427,
+  "lon": -99.1276,
+  "type": "country",
+  "x": 224.645556,
+  "y": 196.036111
+ },
+ {
+  "aliases": [
+   "AU",
+   "AUS",
+   "Australia"
+  ],
+  "id": "country:AUS",
+  "iso3": "AUS",
+  "label": "Australia",
+  "lat": -35.282,
+  "lon": 149.129,
+  "type": "country",
+  "x": 914.247222,
+  "y": 348.005556
+ },
+ {
+  "aliases": [
+   "ES",
+   "ESP",
+   "Spain"
+  ],
+  "id": "country:ESP",
+  "iso3": "ESP",
+  "label": "Spain",
+  "lat": 40.4167,
+  "lon": -3.70327,
+  "type": "country",
+  "x": 489.713139,
+  "y": 137.731389
+ },
+ {
+  "aliases": [
+   "ID",
+   "IDN",
+   "Indonesia"
+  ],
+  "id": "country:IDN",
+  "iso3": "IDN",
+  "label": "Indonesia",
+  "lat": -6.19752,
+  "lon": 106.83,
+  "type": "country",
+  "x": 796.75,
+  "y": 267.215333
+ },
+ {
+  "aliases": [
+   "SA",
+   "SAU",
+   "Saudi Arabia",
+   "Kingdom of Saudi Arabia"
+  ],
+  "id": "country:SAU",
+  "iso3": "SAU",
+  "label": "Saudi Arabia",
+  "lat": 24.6748,
+  "lon": 46.6977,
+  "type": "country",
+  "x": 629.715833,
+  "y": 181.458889
+ },
+ {
+  "aliases": [
+   "TR",
+   "TUR",
+   "Turkiye",
+   "Turkey",
+   "Türkiye"
+  ],
+  "id": "country:TUR",
+  "iso3": "TUR",
+  "label": "Turkiye",
+  "lat": 39.7153,
+  "lon": 32.3606,
+  "type": "country",
+  "x": 589.890556,
+  "y": 139.679722
+ },
+ {
+  "aliases": [
+   "NL",
+   "NLD",
+   "Netherlands"
+  ],
+  "id": "country:NLD",
+  "iso3": "NLD",
+  "label": "Netherlands",
+  "lat": 52.3738,
+  "lon": 4.89095,
+  "type": "country",
+  "x": 513.585972,
+  "y": 104.517222
+ },
+ {
+  "aliases": [
+   "CH",
+   "CHE",
+   "Switzerland"
+  ],
+  "id": "country:CHE",
+  "iso3": "CHE",
+  "label": "Switzerland",
+  "lat": 46.948,
+  "lon": 7.44821,
+  "type": "country",
+  "x": 520.689472,
+  "y": 119.588889
+ },
+ {
+  "aliases": [
+   "PL",
+   "POL",
+   "Poland"
+  ],
+  "id": "country:POL",
+  "iso3": "POL",
+  "label": "Poland",
+  "lat": 52.26,
+  "lon": 21.02,
+  "type": "country",
+  "x": 558.388889,
+  "y": 104.833333
+ },
+ {
+  "aliases": [
+   "BE",
+   "BEL",
+   "Belgium"
+  ],
+  "id": "country:BEL",
+  "iso3": "BEL",
+  "label": "Belgium",
+  "lat": 50.8371,
+  "lon": 4.36761,
+  "type": "country",
+  "x": 512.13225,
+  "y": 108.785833
+ },
+ {
+  "aliases": [
+   "AR",
+   "ARG",
+   "Argentina"
+  ],
+  "id": "country:ARG",
+  "iso3": "ARG",
+  "label": "Argentina",
+  "lat": -34.6118,
+  "lon": -58.4173,
+  "type": "country",
+  "x": 337.729722,
+  "y": 346.143889
+ },
+ {
+  "aliases": [
+   "SE",
+   "SWE",
+   "Sweden"
+  ],
+  "id": "country:SWE",
+  "iso3": "SWE",
+  "label": "Sweden",
+  "lat": 59.3327,
+  "lon": 18.0645,
+  "type": "country",
+  "x": 550.179167,
+  "y": 85.186944
+ },
+ {
+  "aliases": [
+   "IE",
+   "IRL",
+   "Ireland"
+  ],
+  "id": "country:IRL",
+  "iso3": "IRL",
+  "label": "Ireland",
+  "lat": 53.3441,
+  "lon": -6.26749,
+  "type": "country",
+  "x": 482.590306,
+  "y": 101.821944
+ },
+ {
+  "aliases": [
+   "AE",
+   "ARE",
+   "United Arab Emirates",
+   "UAE"
+  ],
+  "id": "country:ARE",
+  "iso3": "ARE",
+  "label": "United Arab Emirates",
+  "lat": 24.4764,
+  "lon": 54.3705,
+  "type": "country",
+  "x": 651.029167,
+  "y": 182.01
+ },
+ {
+  "aliases": [
+   "TH",
+   "THA",
+   "Thailand"
+  ],
+  "id": "country:THA",
+  "iso3": "THA",
+  "label": "Thailand",
+  "lat": 13.7308,
+  "lon": 100.521,
+  "type": "country",
+  "x": 779.225,
+  "y": 211.858889
+ },
+ {
+  "aliases": [
+   "AT",
+   "AUT",
+   "Austria"
+  ],
+  "id": "country:AUT",
+  "iso3": "AUT",
+  "label": "Austria",
+  "lat": 48.2201,
+  "lon": 16.3798,
+  "type": "country",
+  "x": 545.499444,
+  "y": 116.055278
+ },
+ {
+  "aliases": [
+   "IL",
+   "ISR",
+   "Israel"
+  ],
+  "id": "country:ISR",
+  "iso3": "ISR",
+  "label": "Israel",
+  "lat": 31.7717,
+  "lon": 35.2035,
+  "type": "country",
+  "x": 597.7875,
+  "y": 161.745278
+ },
+ {
+  "aliases": [
+   "SG",
+   "SGP",
+   "Singapore"
+  ],
+  "id": "country:SGP",
+  "iso3": "SGP",
+  "label": "Singapore",
+  "lat": 1.28941,
+  "lon": 103.85,
+  "type": "country",
+  "x": 788.472222,
+  "y": 246.418306
+ },
+ {
+  "aliases": [
+   "NO",
+   "NOR",
+   "Norway"
+  ],
+  "id": "country:NOR",
+  "iso3": "NOR",
+  "label": "Norway",
+  "lat": 59.9138,
+  "lon": 10.7387,
+  "type": "country",
+  "x": 529.829722,
+  "y": 83.572778
+ },
+ {
+  "aliases": [
+   "NG",
+   "NGA",
+   "Nigeria"
+  ],
+  "id": "country:NGA",
+  "iso3": "NGA",
+  "label": "Nigeria",
+  "lat": 9.05804,
+  "lon": 7.48906,
+  "type": "country",
+  "x": 520.802944,
+  "y": 224.838778
+ },
+ {
+  "aliases": [
+   "IR",
+   "IRN",
+   "Iran, Islamic Rep.",
+   "Iran"
+  ],
+  "id": "country:IRN",
+  "iso3": "IRN",
+  "label": "Iran, Islamic Rep.",
+  "lat": 35.6878,
+  "lon": 51.4447,
+  "type": "country",
+  "x": 642.901944,
+  "y": 150.867222
+ },
+ {
+  "aliases": [
+   "BD",
+   "BGD",
+   "Bangladesh"
+  ],
+  "id": "country:BGD",
+  "iso3": "BGD",
+  "label": "Bangladesh",
+  "lat": 23.7055,
+  "lon": 90.4113,
+  "type": "country",
+  "x": 751.1425,
+  "y": 184.151389
+ },
+ {
+  "aliases": [
+   "PH",
+   "PHL",
+   "Philippines"
+  ],
+  "id": "country:PHL",
+  "iso3": "PHL",
+  "label": "Philippines",
+  "lat": 14.5515,
+  "lon": 121.035,
+  "type": "country",
+  "x": 836.208333,
+  "y": 209.579167
+ },
+ {
+  "aliases": [
+   "VN",
+   "VNM",
+   "Viet Nam",
+   "Vietnam"
+  ],
+  "id": "country:VNM",
+  "iso3": "VNM",
+  "label": "Viet Nam",
+  "lat": 21.0069,
+  "lon": 105.825,
+  "type": "country",
+  "x": 793.958333,
+  "y": 191.6475
+ },
+ {
+  "aliases": [
+   "DK",
+   "DNK",
+   "Denmark"
+  ],
+  "id": "country:DNK",
+  "iso3": "DNK",
+  "label": "Denmark",
+  "lat": 55.6763,
+  "lon": 12.5681,
+  "type": "country",
+  "x": 534.911389,
+  "y": 95.343611
+ },
+ {
+  "aliases": [
+   "MY",
+   "MYS",
+   "Malaysia"
+  ],
+  "id": "country:MYS",
+  "iso3": "MYS",
+  "label": "Malaysia",
+  "lat": 3.12433,
+  "lon": 101.684,
+  "type": "country",
+  "x": 782.455556,
+  "y": 241.321306
+ },
+ {
+  "aliases": [
+   "EG",
+   "EGY",
+   "Egypt, Arab Rep.",
+   "Egypt",
+   "Arab Republic of Egypt"
+  ],
+  "id": "country:EGY",
+  "iso3": "EGY",
+  "label": "Egypt, Arab Rep.",
+  "lat": 30.0982,
+  "lon": 31.2461,
+  "type": "country",
+  "x": 586.794722,
+  "y": 166.393889
+ },
+ {
+  "aliases": [
+   "ZA",
+   "ZAF",
+   "South Africa"
+  ],
+  "id": "country:ZAF",
+  "iso3": "ZAF",
+  "label": "South Africa",
+  "lat": -25.746,
+  "lon": 28.1871,
+  "type": "country",
+  "x": 578.2975,
+  "y": 321.516667
+ },
+ {
+  "aliases": [
+   "HK",
+   "HKG",
+   "Hong Kong SAR, China",
+   "Hong Kong"
+  ],
+  "id": "country:HKG",
+  "iso3": "HKG",
+  "label": "Hong Kong SAR, China",
+  "lat": 22.3964,
+  "lon": 114.109,
+  "type": "country",
+  "x": 816.969444,
+  "y": 187.787778
+ },
+ {
+  "aliases": [
+   "CO",
+   "COL",
+   "Colombia"
+  ],
+  "id": "country:COL",
+  "iso3": "COL",
+  "label": "Colombia",
+  "lat": 4.60987,
+  "lon": -74.082,
+  "type": "country",
+  "x": 294.216667,
+  "y": 237.194806
+ },
+ {
+  "aliases": [
+   "RO",
+   "ROU",
+   "Romania"
+  ],
+  "id": "country:ROU",
+  "iso3": "ROU",
+  "label": "Romania",
+  "lat": 44.4479,
+  "lon": 26.0979,
+  "type": "country",
+  "x": 572.494167,
+  "y": 126.533611
+ },
+ {
+  "aliases": [
+   "CZ",
+   "CZE",
+   "Czechia"
+  ],
+  "id": "country:CZE",
+  "iso3": "CZE",
+  "label": "Czechia",
+  "lat": 50.0878,
+  "lon": 14.4205,
+  "type": "country",
+  "x": 540.056944,
+  "y": 110.867222
+ },
+ {
+  "aliases": [
+   "PK",
+   "PAK",
+   "Pakistan"
+  ],
+  "id": "country:PAK",
+  "iso3": "PAK",
+  "label": "Pakistan",
+  "lat": 30.5167,
+  "lon": 72.8,
+  "type": "country",
+  "x": 702.222222,
+  "y": 165.231389
+ },
+ {
+  "aliases": [
+   "CL",
+   "CHL",
+   "Chile"
+  ],
+  "id": "country:CHL",
+  "iso3": "CHL",
+  "label": "Chile",
+  "lat": -33.475,
+  "lon": -70.6475,
+  "type": "country",
+  "x": 303.756944,
+  "y": 342.986111
+ },
+ {
+  "aliases": [
+   "FI",
+   "FIN",
+   "Finland"
+  ],
+  "id": "country:FIN",
+  "iso3": "FIN",
+  "label": "Finland",
+  "lat": 60.1608,
+  "lon": 24.9525,
+  "type": "country",
+  "x": 569.3125,
+  "y": 82.886667
+ },
+ {
+  "aliases": [
+   "PT",
+   "PRT",
+   "Portugal"
+  ],
+  "id": "country:PRT",
+  "iso3": "PRT",
+  "label": "Portugal",
+  "lat": 38.7072,
+  "lon": -9.13552,
+  "type": "country",
+  "x": 474.623556,
+  "y": 142.48
+ },
+ {
+  "aliases": [
+   "IQ",
+   "IRQ",
+   "Iraq"
+  ],
+  "id": "country:IRQ",
+  "iso3": "IRQ",
+  "label": "Iraq",
+  "lat": 33.3302,
+  "lon": 44.394,
+  "type": "country",
+  "x": 623.316667,
+  "y": 157.416111
+ },
+ {
+  "aliases": [
+   "PE",
+   "PER",
+   "Peru"
+  ],
+  "id": "country:PER",
+  "iso3": "PER",
+  "label": "Peru",
+  "lat": -12.0931,
+  "lon": -77.0465,
+  "type": "country",
+  "x": 285.981944,
+  "y": 283.591944
+ },
+ {
+  "aliases": [
+   "KZ",
+   "KAZ",
+   "Kazakhstan"
+  ],
+  "id": "country:KAZ",
+  "iso3": "KAZ",
+  "label": "Kazakhstan",
+  "lat": 51.1879,
+  "lon": 71.4382,
+  "type": "country",
+  "x": 698.439444,
+  "y": 107.811389
+ },
+ {
+  "aliases": [
+   "NZ",
+   "NZL",
+   "New Zealand"
+  ],
+  "id": "country:NZL",
+  "iso3": "NZL",
+  "label": "New Zealand",
+  "lat": -41.2865,
+  "lon": 174.776,
+  "type": "country",
+  "x": 985.488889,
+  "y": 364.684722
+ },
+ {
+  "aliases": [
+   "DZ",
+   "DZA",
+   "Algeria"
+  ],
+  "id": "country:DZA",
+  "iso3": "DZA",
+  "label": "Algeria",
+  "lat": 36.7397,
+  "lon": 3.05097,
+  "type": "country",
+  "x": 508.474917,
+  "y": 147.945278
+ },
+ {
+  "aliases": [
+   "GR",
+   "GRC",
+   "Greece"
+  ],
+  "id": "country:GRC",
+  "iso3": "GRC",
+  "label": "Greece",
+  "lat": 37.9792,
+  "lon": 23.7166,
+  "type": "country",
+  "x": 565.879444,
+  "y": 144.502222
+ },
+ {
+  "aliases": [
+   "HU",
+   "HUN",
+   "Hungary"
+  ],
+  "id": "country:HUN",
+  "iso3": "HUN",
+  "label": "Hungary",
+  "lat": 47.4984,
+  "lon": 19.0408,
+  "type": "country",
+  "x": 552.891111,
+  "y": 118.06
+ }
+]

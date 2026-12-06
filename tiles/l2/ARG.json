@@ -1,0 +1,35 @@
+{
+ "edges": [],
+ "granularity": "wdi_nv_fallback",
+ "io_available": false,
+ "iso3": "ARG",
+ "label": "Argentina",
+ "lod": 2,
+ "nodes": [
+  {
+   "id": "industry:ARG:AGR",
+   "isic_section": "AGR",
+   "label": "Agriculture",
+   "pid": "wdi:NV.AGR.TOTL.CD:2023",
+   "share": 0.058468,
+   "va_usd": 37972587012.15
+  },
+  {
+   "id": "industry:ARG:IND",
+   "isic_section": "IND",
+   "label": "Industry",
+   "pid": "wdi:NV.IND.TOTL.CD:2023",
+   "share": 0.251722,
+   "va_usd": 163483863374.08
+  },
+  {
+   "id": "industry:ARG:SRV",
+   "isic_section": "SRV",
+   "label": "Services",
+   "pid": "wdi:NV.SRV.TOTL.CD:2023",
+   "share": 0.531991,
+   "va_usd": 345507603654.52
+  }
+ ],
+ "year": 2023
+}

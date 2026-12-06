@@ -1,0 +1,77 @@
+# Economy Atlas - continent mapping (ISO3 -> continent code), Phase 1 MVP set
+#
+# Convention: UN M49 macro-geoscheme regions (unstats.un.org/unsd/methodology/m49/),
+# contracted to six codes:
+#   NAM = M49 Northern America (021)
+#   SAM = M49 Latin America and the Caribbean (419)  [Mexico, Central America, Caribbean, South America]
+#   EUR = M49 Europe (150)                          [Russia -> Eastern Europe -> EUR per M49]
+#   AFR = M49 Africa (002)                          [incl. Northern Africa: EGY, DZA]
+#   ASN = M49 Asia (142)                            [incl. Western Asia: TUR, ISR, Gulf; Central Asia: KAZ]
+#   OCE = M49 Oceania (009)
+#
+# Documented conventions:
+#   - Turkey -> ASN (UN M49 places Turkey in Western Asia); Cyprus would be EUR (not in MVP set).
+#   - Russia -> EUR (UN M49 Eastern Europe).
+#   - Caribbean states -> SAM (UN M49 LAC).
+#   - Kazakhstan -> ASN (UN M49 Central Asia).
+#
+# Source: manual curation following UN M49 conventions; committed for auditability.
+# Scope: the 55 MVP countries (top-55 by WDI GDP 2023 nominal). The pipeline asserts
+# that every MVP country appears exactly once in this file.
+#
+# iso3	continent
+USA	NAM
+CAN	NAM
+MEX	SAM
+BRA	SAM
+ARG	SAM
+COL	SAM
+CHL	SAM
+PER	SAM
+DEU	EUR
+GBR	EUR
+FRA	EUR
+ITA	EUR
+ESP	EUR
+NLD	EUR
+CHE	EUR
+POL	EUR
+BEL	EUR
+SWE	EUR
+IRL	EUR
+AUT	EUR
+RUS	EUR
+DNK	EUR
+NOR	EUR
+FIN	EUR
+PRT	EUR
+GRC	EUR
+HUN	EUR
+CZE	EUR
+ROU	EUR
+NGA	AFR
+EGY	AFR
+ZAF	AFR
+DZA	AFR
+CHN	ASN
+JPN	ASN
+IND	ASN
+KOR	ASN
+IDN	ASN
+SAU	ASN
+TUR	ASN
+ISR	ASN
+THA	ASN
+SGP	ASN
+IRN	ASN
+BGD	ASN
+PHL	ASN
+VNM	ASN
+MYS	ASN
+PAK	ASN
+IRQ	ASN
+KAZ	ASN
+ARE	ASN
+HKG	ASN
+AUS	OCE
+NZL	OCE

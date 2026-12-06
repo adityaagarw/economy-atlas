@@ -1,0 +1,176 @@
+{
+  "edges": [
+    {
+      "is_estimate": false,
+      "kind": "io_domestic",
+      "pid": "prov-exio-v10",
+      "source": "industry:DEU:C",
+      "target": "industry:DEU:G",
+      "value_usd": 120000000000,
+      "year": 2023
+    },
+    {
+      "is_estimate": false,
+      "kind": "io_domestic",
+      "pid": "prov-exio-v10",
+      "source": "industry:DEU:C",
+      "target": "industry:DEU:H",
+      "value_usd": 90000000000,
+      "year": 2023
+    },
+    {
+      "is_estimate": false,
+      "kind": "io_domestic",
+      "pid": "prov-exio-v10",
+      "source": "industry:DEU:C",
+      "target": "industry:DEU:F",
+      "value_usd": 60000000000,
+      "year": 2023
+    },
+    {
+      "is_estimate": false,
+      "kind": "io_import",
+      "pid": "prov-exio-v10",
+      "source": "industry:CHN:C",
+      "target": "industry:DEU:C",
+      "value_usd": 42000000000,
+      "year": 2023
+    },
+    {
+      "is_estimate": false,
+      "kind": "io_domestic",
+      "pid": "prov-exio-v10",
+      "source": "industry:DEU:B",
+      "target": "industry:DEU:C",
+      "value_usd": 40000000000,
+      "year": 2023
+    },
+    {
+      "is_estimate": false,
+      "kind": "io_domestic",
+      "pid": "prov-exio-v10",
+      "source": "industry:DEU:L",
+      "target": "industry:DEU:C",
+      "value_usd": 30000000000,
+      "year": 2023
+    },
+    {
+      "is_estimate": true,
+      "kind": "io_import",
+      "method": "Import matrix scaled from mirror data (fixture placeholder)",
+      "pid": "prov-imputed-trade",
+      "source": "industry:USA:C",
+      "target": "industry:DEU:C",
+      "value_usd": 26000000000,
+      "year": 2023
+    },
+    {
+      "is_estimate": false,
+      "kind": "io_domestic",
+      "pid": "prov-exio-v10",
+      "source": "industry:DEU:J",
+      "target": "industry:DEU:L",
+      "value_usd": 15000000000,
+      "year": 2023
+    },
+    {
+      "is_estimate": false,
+      "kind": "io_import",
+      "pid": "prov-exio-v10",
+      "source": "industry:FRA:C",
+      "target": "industry:DEU:C",
+      "value_usd": 14000000000,
+      "year": 2023
+    },
+    {
+      "is_estimate": false,
+      "kind": "io_domestic",
+      "pid": "prov-exio-v10",
+      "source": "industry:DEU:H",
+      "target": "industry:DEU:C",
+      "value_usd": 10000000000,
+      "year": 2023
+    },
+    {
+      "is_estimate": false,
+      "kind": "io_domestic",
+      "pid": "prov-exio-v10",
+      "source": "industry:DEU:A",
+      "target": "industry:DEU:C",
+      "value_usd": 8000000000,
+      "year": 2023
+    }
+  ],
+  "granularity": "exiobase",
+  "io_available": true,
+  "iso3": "DEU",
+  "label": "Germany",
+  "lod": 2,
+  "nodes": [
+    {
+      "id": "industry:DEU:C",
+      "isic_section": "C",
+      "label": "Manufacturing",
+      "pid": "prov-exio-v10",
+      "share": 0.212,
+      "va_usd": 946000000000
+    },
+    {
+      "id": "industry:DEU:G",
+      "isic_section": "G",
+      "label": "Wholesale & retail trade",
+      "pid": "prov-exio-v10",
+      "share": 0.098,
+      "va_usd": 437000000000
+    },
+    {
+      "id": "industry:DEU:F",
+      "isic_section": "F",
+      "label": "Construction",
+      "pid": "prov-exio-v10",
+      "share": 0.049,
+      "va_usd": 219000000000
+    },
+    {
+      "id": "industry:DEU:L",
+      "isic_section": "L",
+      "label": "Professional, scientific & technical",
+      "pid": "prov-exio-v10",
+      "share": 0.045,
+      "va_usd": 201000000000
+    },
+    {
+      "id": "industry:DEU:H",
+      "isic_section": "H",
+      "label": "Transport & storage",
+      "pid": "prov-exio-v10",
+      "share": 0.033,
+      "va_usd": 147000000000
+    },
+    {
+      "id": "industry:DEU:J",
+      "isic_section": "J",
+      "label": "Finance & insurance",
+      "pid": "prov-exio-v10",
+      "share": 0.031,
+      "va_usd": 138000000000
+    },
+    {
+      "id": "industry:DEU:B",
+      "isic_section": "B",
+      "label": "Mining & quarrying",
+      "pid": "prov-exio-v10",
+      "share": 0.012,
+      "va_usd": 53500000000
+    },
+    {
+      "id": "industry:DEU:A",
+      "isic_section": "A",
+      "label": "Agriculture, forestry & fishing",
+      "pid": "prov-exio-v10",
+      "share": 0.008,
+      "va_usd": 35700000000
+    }
+  ],
+  "year": 2023
+}

@@ -1,0 +1,35 @@
+{
+ "edges": [],
+ "granularity": "wdi_nv_fallback",
+ "io_available": false,
+ "iso3": "DZA",
+ "label": "Algeria",
+ "lod": 2,
+ "nodes": [
+  {
+   "id": "industry:DZA:AGR",
+   "isic_section": "AGR",
+   "label": "Agriculture",
+   "pid": "wdi:NV.AGR.TOTL.CD:2023",
+   "share": 0.133692,
+   "va_usd": 33145552003.06
+  },
+  {
+   "id": "industry:DZA:IND",
+   "isic_section": "IND",
+   "label": "Industry",
+   "pid": "wdi:NV.IND.TOTL.CD:2023",
+   "share": 0.375477,
+   "va_usd": 93089605183.95
+  },
+  {
+   "id": "industry:DZA:SRV",
+   "isic_section": "SRV",
+   "label": "Services",
+   "pid": "wdi:NV.SRV.TOTL.CD:2023",
+   "share": 0.455477,
+   "va_usd": 112923577702.79
+  }
+ ],
+ "year": 2023
+}

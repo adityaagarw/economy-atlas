@@ -1,0 +1,35 @@
+{
+ "edges": [],
+ "granularity": "wdi_nv_fallback",
+ "io_available": false,
+ "iso3": "PHL",
+ "label": "Philippines",
+ "lod": 2,
+ "nodes": [
+  {
+   "id": "industry:PHL:AGR",
+   "isic_section": "AGR",
+   "label": "Agriculture",
+   "pid": "wdi:NV.AGR.TOTL.CD:2023",
+   "share": 0.094004,
+   "va_usd": 41084830895.32
+  },
+  {
+   "id": "industry:PHL:IND",
+   "isic_section": "IND",
+   "label": "Industry",
+   "pid": "wdi:NV.IND.TOTL.CD:2023",
+   "share": 0.281976,
+   "va_usd": 123239295925.5
+  },
+  {
+   "id": "industry:PHL:SRV",
+   "isic_section": "SRV",
+   "label": "Services",
+   "pid": "wdi:NV.SRV.TOTL.CD:2023",
+   "share": 0.62402,
+   "va_usd": 272731500423.61
+  }
+ ],
+ "year": 2023
+}

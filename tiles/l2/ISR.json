@@ -1,0 +1,35 @@
+{
+ "edges": [],
+ "granularity": "wdi_nv_fallback",
+ "io_available": false,
+ "iso3": "ISR",
+ "label": "Israel",
+ "lod": 2,
+ "nodes": [
+  {
+   "id": "industry:ISR:AGR",
+   "isic_section": "AGR",
+   "label": "Agriculture",
+   "pid": "wdi:NV.AGR.TOTL.CD:2023",
+   "share": 0.013923,
+   "va_usd": 7147903890.34
+  },
+  {
+   "id": "industry:ISR:IND",
+   "isic_section": "IND",
+   "label": "Industry",
+   "pid": "wdi:NV.IND.TOTL.CD:2023",
+   "share": 0.181095,
+   "va_usd": 92973142479.91
+  },
+  {
+   "id": "industry:ISR:SRV",
+   "isic_section": "SRV",
+   "label": "Services",
+   "pid": "wdi:NV.SRV.TOTL.CD:2023",
+   "share": 0.724525,
+   "va_usd": 371966110264.15
+  }
+ ],
+ "year": 2023
+}

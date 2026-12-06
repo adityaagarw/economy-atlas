@@ -1,0 +1,35 @@
+{
+ "edges": [],
+ "granularity": "wdi_nv_fallback",
+ "io_available": false,
+ "iso3": "SAU",
+ "label": "Saudi Arabia",
+ "lod": 2,
+ "nodes": [
+  {
+   "id": "industry:SAU:AGR",
+   "isic_section": "AGR",
+   "label": "Agriculture",
+   "pid": "wdi:NV.AGR.TOTL.CD:2023",
+   "share": 0.024577,
+   "va_usd": 29949066666.67
+  },
+  {
+   "id": "industry:SAU:IND",
+   "isic_section": "IND",
+   "label": "Industry",
+   "pid": "wdi:NV.IND.TOTL.CD:2023",
+   "share": 0.476053,
+   "va_usd": 580110933333.33
+  },
+  {
+   "id": "industry:SAU:SRV",
+   "isic_section": "SRV",
+   "label": "Services",
+   "pid": "wdi:NV.SRV.TOTL.CD:2023",
+   "share": 0.44755,
+   "va_usd": 545377066666.67
+  }
+ ],
+ "year": 2023
+}

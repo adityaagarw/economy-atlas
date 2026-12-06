@@ -1,0 +1,35 @@
+{
+ "edges": [],
+ "granularity": "wdi_nv_fallback",
+ "io_available": false,
+ "iso3": "HKG",
+ "label": "Hong Kong SAR, China",
+ "lod": 2,
+ "nodes": [
+  {
+   "id": "industry:HKG:AGR",
+   "isic_section": "AGR",
+   "label": "Agriculture",
+   "pid": "wdi:NV.AGR.TOTL.CD:2023",
+   "share": 0.000379,
+   "va_usd": 144452137.49
+  },
+  {
+   "id": "industry:HKG:IND",
+   "isic_section": "IND",
+   "label": "Industry",
+   "pid": "wdi:NV.IND.TOTL.CD:2023",
+   "share": 0.062821,
+   "va_usd": 23919792407.85
+  },
+  {
+   "id": "industry:HKG:SRV",
+   "isic_section": "SRV",
+   "label": "Services",
+   "pid": "wdi:NV.SRV.TOTL.CD:2023",
+   "share": 0.914378,
+   "va_usd": 348160815205.61
+  }
+ ],
+ "year": 2023
+}

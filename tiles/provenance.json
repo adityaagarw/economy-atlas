@@ -1,0 +1,167 @@
+{
+ "baci:HS17:2023:continent-export-sum": {
+  "dataset": "BACI HS17 v202601 (bilateral trade, product level)",
+  "derivation": "pair-export-sum values grouped by (continent of reporter, continent of partner), inter-continental pairs only; both endpoints restricted to the 55-country MVP set (pipeline/xwalk/continent.tsv)",
+  "license": "Etalab Open Licence 2.0 (any use with attribution)",
+  "retrieved_at": "2026-12-06",
+  "source": "CEPII",
+  "url": "https://www.cepii.fr/DATA_DOWNLOAD/baci/data/BACI_HS17_V202601.zip",
+  "version": "v202601 (released 2026-01-22)",
+  "year": 2023
+ },
+ "baci:HS17:2023:pair-export-sum": {
+  "dataset": "BACI HS17 v202601 (bilateral trade, product level)",
+  "derivation": "sum of v (thousands of current USD) x 1000 over all HS6 products per (reporter i, partner j); BACI records strictly positive, CIF->FOB-harmonized flows, so this is the exporter's export value to the partner",
+  "license": "Etalab Open Licence 2.0 (any use with attribution)",
+  "notes": "BACI numeric country codes mapped to ISO3 via the zip's country_codes_V202601.csv; special codes without ISO3 (e.g. 490 'Other Asia, nes', a Taipei-China proxy) are excluded from MVP pairs but included in the BACI world total.",
+  "retrieved_at": "2026-12-06",
+  "source": "CEPII",
+  "url": "https://www.cepii.fr/DATA_DOWNLOAD/baci/data/BACI_HS17_V202601.zip",
+  "version": "v202601 (released 2026-01-22)",
+  "year": 2023
+ },
+ "derived:continent-gdp:2023": {
+  "dataset": "continent aggregation of WDI GDP/population + BACI exports",
+  "derivation": "gdp_usd = sum of member MVP countries' WDI 2023 GDP; pop = sum of member populations; lat/lon = GDP-weighted centroid of member centroids; edges = BACI pair exports summed by continent pair (inter-continental only, MVP members); continent mapping: pipeline/xwalk/continent.tsv (UN M49 conventions)",
+  "license": "MIT (pipeline code); underlying data licenses apply",
+  "retrieved_at": "2026-12-06",
+  "source": "EconomyAtlas pipeline (derived)",
+  "url": "https://github.com/adityaagarw/EconomyAtlas",
+  "version": "0.1.0",
+  "year": 2023
+ },
+ "derived:country-node:2023": {
+  "dataset": "country node assembly (WDI GDP/pop + WDI centroid + sector ring)",
+  "derivation": "gdp_usd/pop from WDI 2023; lat/lon from WDI country metadata; sector ring: EXIOBASE ISIC sections where covered, WDI NV.AGR/NV.IND/NV.SRV fallback otherwise (+ '*' rest aggregate when positive)",
+  "license": "MIT (pipeline code); underlying data licenses apply",
+  "retrieved_at": "2026-12-06",
+  "source": "EconomyAtlas pipeline (derived)",
+  "url": "https://github.com/adityaagarw/EconomyAtlas",
+  "version": "0.1.0",
+  "year": 2023
+ },
+ "derived:isic-section-va-scaled:2023": {
+  "dataset": "EXIOBASE section VA rescaled to WDI GDP 2023 (contract §13.5)",
+  "derivation": "EXIOBASE section VAs (source values in M.EUR converted to USD at the ECB 2023 annual average reference rate 1.081268627451 (record ecb:EXR.A.USD.EUR.SP00.A:2023)) diverge from WDI GDP by >0.5% for some countries; per contract §13.5 scaled to GDP as va_i' = va_i * (GDP / sum_j va_j). Section shares preserved; l2 io edge values are NOT scaled. Scale factors: AUS=1.0278, AUT=0.9781, BEL=0.9738, CAN=1.0573, CHE=1.1671, CHN=1.0126, CZE=0.9231, DEU=1.0291, DNK=1.0603, ESP=1.0322, FIN=0.9493, FRA=0.9824, GBR=1.0514, GRC=1.0079, HUN=0.9321, IDN=1.0197, IND=0.9635, IRL=1.4173, ITA=0.9655, JPN=1.0618, MEX=0.9298, NLD=1.0327, NOR=1.1851, POL=1.0157, PRT=0.9654, ROU=0.9519, RUS=1.1085, SWE=0.9642, TUR=0.9616, USA=0.9946, ZAF=1.0403",
+  "license": "Customized derivative of CC-BY-SA-NC (non-commercial use), v3.9+; see LICENSE.txt in Zenodo record 23039074",
+  "notes": "31 of 33 EXIOBASE-covered countries rescaled (factors 0.9231 for CZE to 1.4173 for IRL); per-country table in checks.json sector_rescale.",
+  "retrieved_at": "2026-12-06",
+  "source": "Economy Atlas pipeline (derived from EXIOBASE v3.11.2 and World Bank WDI)",
+  "url": "https://zenodo.org/records/23039074",
+  "version": "3.11.2 (released September 2026)",
+  "year": 2023
+ },
+ "derived:wdi-sector-rest:2023": {
+  "dataset": "WDI sector rest aggregate for fallback countries",
+  "derivation": "rest segment = WDI GDP 2023 - (NV.AGR.TOTL.CD + NV.IND.TOTL.CD + NV.SRV.TOTL.CD); emitted only when positive; covers taxes on products, statistical discrepancy and activity outside the three NV aggregates",
+  "license": "MIT (pipeline code); underlying data licenses apply",
+  "retrieved_at": "2026-12-06",
+  "source": "EconomyAtlas pipeline (derived)",
+  "url": "https://github.com/adityaagarw/EconomyAtlas",
+  "version": "0.1.0",
+  "year": 2023
+ },
+ "ecb:EXR.A.USD.EUR.SP00.A:2023": {
+  "dataset": "Euro foreign exchange reference rates, annual average (USD per EUR)",
+  "derivation": "2023 annual average = 1.081268627451 USD per EUR; used to convert EXIOBASE v3 M.EUR values to USD nominal",
+  "license": "ECB terms of use (free with attribution)",
+  "retrieved_at": "2026-12-06",
+  "source": "European Central Bank",
+  "url": "https://data-api.ecb.europa.eu/service/data/EXR/A.USD.EUR.SP00.A?format=csvdata",
+  "version": "annual average series EXR.A.USD.EUR.SP00.A",
+  "year": 2023
+ },
+ "exio:v3.11.2:2023:io-domestic": {
+  "dataset": "EXIOBASE 3 v3.11.2, IOT_2023_ixi.zip (industry-by-industry IO tables)",
+  "derivation": "technical coefficients A = Z*diag(1/x); edge value = A[i,j,r]*x[j,r] (algebraically equal to Z[i,j,r], asserted per chunk); aggregated to ISIC Rev.4 section pairs within the country's EXIOBASE diagonal block; top 8 by value over distinct section pairs - same-section self-inputs excluded as degenerate for node-link rendering (their value is contained in node VA); source values in M.EUR converted to USD at the ECB 2023 annual average reference rate 1.081268627451 (record ecb:EXR.A.USD.EUR.SP00.A:2023)",
+  "license": "Customized derivative of CC-BY-SA-NC (non-commercial use), v3.9+; see LICENSE.txt in Zenodo record 23039074",
+  "retrieved_at": "2026-12-06",
+  "source": "EXIOBASE",
+  "url": "https://zenodo.org/records/23039074",
+  "version": "3.11.2 (released September 2026)",
+  "year": 2023
+ },
+ "exio:v3.11.2:2023:io-import": {
+  "dataset": "EXIOBASE 3 v3.11.2, IOT_2023_ixi.zip (industry-by-industry IO tables)",
+  "derivation": "same A*diag(x) edge values as io-domestic; for each domestic section, top 3 source (region, section) pairs by value of intermediate inputs from foreign regions; source regions: EXIOBASE countries mapped to ISO3, Rest-of-World aggregates keep EXIOBASE codes (WA/WE/WF/WL/WM); source values in M.EUR converted to USD at the ECB 2023 annual average reference rate 1.081268627451 (record ecb:EXR.A.USD.EUR.SP00.A:2023)",
+  "license": "Customized derivative of CC-BY-SA-NC (non-commercial use), v3.9+; see LICENSE.txt in Zenodo record 23039074",
+  "notes": "RoW source ids are not ISO3; the frontend should fall back to the raw id label for non-MVP/RoW sources.",
+  "retrieved_at": "2026-12-06",
+  "source": "EXIOBASE",
+  "url": "https://zenodo.org/records/23039074",
+  "version": "3.11.2 (released September 2026)",
+  "year": 2023
+ },
+ "exio:v3.11.2:2023:isic-section-va": {
+  "dataset": "EXIOBASE 3 v3.11.2, IOT_2023_ixi.zip (industry-by-industry IO tables)",
+  "derivation": "va = x - Z*1 per activity (IO identity; rows = suppliers, verified non-negative for all 7987 activities), aggregated to ISIC Rev.4 sections via pipeline/xwalk/exiobase_isic.tsv; source values in M.EUR converted to USD at the ECB 2023 annual average reference rate 1.081268627451 (record ecb:EXR.A.USD.EUR.SP00.A:2023)",
+  "license": "Customized derivative of CC-BY-SA-NC (non-commercial use), v3.9+; see LICENSE.txt in Zenodo record 23039074",
+  "notes": "2023 is not flagged provisional in the Zenodo record; EXIOBASE recent years incorporate now-casting (v3.11.2 changelog). Values at EXIOBASE basic-price basis; section VA sums checked against WDI GDP within +/-2% (checks.json sector_sum_worst).",
+  "retrieved_at": "2026-12-06",
+  "source": "EXIOBASE",
+  "url": "https://zenodo.org/records/23039074",
+  "version": "3.11.2 (released September 2026)",
+  "year": 2023
+ },
+ "wdi:NV.AGR.TOTL.CD:2023": {
+  "dataset": "WDI NV.AGR.TOTL.CD - Agriculture, forestry, and fishing, value added (current US$)",
+  "derivation": null,
+  "license": "World Bank Data Terms of Use - free with attribution (https://dataproducts.worldbank.org/help/data-policy)",
+  "retrieved_at": "2026-12-06",
+  "source": "World Bank",
+  "url": "https://api.worldbank.org/v2/country/all/indicator/NV.AGR.TOTL.CD?date=2023&format=json&per_page=400",
+  "version": "WDI v2 API snapshot (lastupdated 2026-11-11 per phase-0 audit)",
+  "year": 2023
+ },
+ "wdi:NV.IND.MANF.CD:2023": {
+  "dataset": "WDI NV.IND.MANF.CD - Manufacturing, value added (current US$)",
+  "derivation": null,
+  "license": "World Bank Data Terms of Use - free with attribution (https://dataproducts.worldbank.org/help/data-policy)",
+  "notes": "NV.IND.MANF.CD is a SUBSET of NV.IND.TOTL.CD; fetched for completeness, never summed with NV.IND (double counting).",
+  "retrieved_at": "2026-12-06",
+  "source": "World Bank",
+  "url": "https://api.worldbank.org/v2/country/all/indicator/NV.IND.MANF.CD?date=2023&format=json&per_page=400",
+  "version": "WDI v2 API snapshot (lastupdated 2026-11-11 per phase-0 audit)",
+  "year": 2023
+ },
+ "wdi:NV.IND.TOTL.CD:2023": {
+  "dataset": "WDI NV.IND.TOTL.CD - Industry (including construction), value added (current US$)",
+  "derivation": null,
+  "license": "World Bank Data Terms of Use - free with attribution (https://dataproducts.worldbank.org/help/data-policy)",
+  "retrieved_at": "2026-12-06",
+  "source": "World Bank",
+  "url": "https://api.worldbank.org/v2/country/all/indicator/NV.IND.TOTL.CD?date=2023&format=json&per_page=400",
+  "version": "WDI v2 API snapshot (lastupdated 2026-11-11 per phase-0 audit)",
+  "year": 2023
+ },
+ "wdi:NV.SRV.TOTL.CD:2023": {
+  "dataset": "WDI NV.SRV.TOTL.CD - Services, value added (current US$)",
+  "derivation": null,
+  "license": "World Bank Data Terms of Use - free with attribution (https://dataproducts.worldbank.org/help/data-policy)",
+  "retrieved_at": "2026-12-06",
+  "source": "World Bank",
+  "url": "https://api.worldbank.org/v2/country/all/indicator/NV.SRV.TOTL.CD?date=2023&format=json&per_page=400",
+  "version": "WDI v2 API snapshot (lastupdated 2026-11-11 per phase-0 audit)",
+  "year": 2023
+ },
+ "wdi:NY.GDP.MKTP.CD:2023": {
+  "dataset": "WDI NY.GDP.MKTP.CD - GDP (current US$)",
+  "derivation": null,
+  "license": "World Bank Data Terms of Use - free with attribution (https://dataproducts.worldbank.org/help/data-policy)",
+  "retrieved_at": "2026-12-06",
+  "source": "World Bank",
+  "url": "https://api.worldbank.org/v2/country/all/indicator/NY.GDP.MKTP.CD?date=2023&format=json&per_page=400",
+  "version": "WDI v2 API snapshot (lastupdated 2026-11-11 per phase-0 audit)",
+  "year": 2023
+ },
+ "wdi:SP.POP.TOTL:2023": {
+  "dataset": "WDI SP.POP.TOTL - Population, total",
+  "derivation": null,
+  "license": "World Bank Data Terms of Use - free with attribution (https://dataproducts.worldbank.org/help/data-policy)",
+  "retrieved_at": "2026-12-06",
+  "source": "World Bank",
+  "url": "https://api.worldbank.org/v2/country/all/indicator/SP.POP.TOTL?date=2023&format=json&per_page=400",
+  "version": "WDI v2 API snapshot (lastupdated 2026-11-11 per phase-0 audit)",
+  "year": 2023
+ }
+}

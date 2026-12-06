@@ -1,0 +1,35 @@
+{
+ "edges": [],
+ "granularity": "wdi_nv_fallback",
+ "io_available": false,
+ "iso3": "MYS",
+ "label": "Malaysia",
+ "lod": 2,
+ "nodes": [
+  {
+   "id": "industry:MYS:AGR",
+   "isic_section": "AGR",
+   "label": "Agriculture",
+   "pid": "wdi:NV.AGR.TOTL.CD:2023",
+   "share": 0.077653,
+   "va_usd": 31057309494.78
+  },
+  {
+   "id": "industry:MYS:IND",
+   "isic_section": "IND",
+   "label": "Industry",
+   "pid": "wdi:NV.IND.TOTL.CD:2023",
+   "share": 0.375649,
+   "va_usd": 150240428555.48
+  },
+  {
+   "id": "industry:MYS:SRV",
+   "isic_section": "SRV",
+   "label": "Services",
+   "pid": "wdi:NV.SRV.TOTL.CD:2023",
+   "share": 0.535467,
+   "va_usd": 214159517679.93
+  }
+ ],
+ "year": 2023
+}

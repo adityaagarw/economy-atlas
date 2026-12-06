@@ -1,0 +1,35 @@
+{
+ "edges": [],
+ "granularity": "wdi_nv_fallback",
+ "io_available": false,
+ "iso3": "ARE",
+ "label": "United Arab Emirates",
+ "lod": 2,
+ "nodes": [
+  {
+   "id": "industry:ARE:AGR",
+   "isic_section": "AGR",
+   "label": "Agriculture",
+   "pid": "wdi:NV.AGR.TOTL.CD:2023",
+   "share": 0.007641,
+   "va_usd": 3993207376.5
+  },
+  {
+   "id": "industry:ARE:IND",
+   "isic_section": "IND",
+   "label": "Industry",
+   "pid": "wdi:NV.IND.TOTL.CD:2023",
+   "share": 0.454007,
+   "va_usd": 237274190171.15
+  },
+  {
+   "id": "industry:ARE:SRV",
+   "isic_section": "SRV",
+   "label": "Services",
+   "pid": "wdi:NV.SRV.TOTL.CD:2023",
+   "share": 0.538352,
+   "va_usd": 281354870853.47
+  }
+ ],
+ "year": 2023
+}

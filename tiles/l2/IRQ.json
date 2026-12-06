@@ -1,0 +1,35 @@
+{
+ "edges": [],
+ "granularity": "wdi_nv_fallback",
+ "io_available": false,
+ "iso3": "IRQ",
+ "label": "Iraq",
+ "lod": 2,
+ "nodes": [
+  {
+   "id": "industry:IRQ:AGR",
+   "isic_section": "AGR",
+   "label": "Agriculture",
+   "pid": "wdi:NV.AGR.TOTL.CD:2023",
+   "share": 0.03106,
+   "va_usd": 8351529393.88
+  },
+  {
+   "id": "industry:IRQ:IND",
+   "isic_section": "IND",
+   "label": "Industry",
+   "pid": "wdi:NV.IND.TOTL.CD:2023",
+   "share": 0.539605,
+   "va_usd": 145089519969.6
+  },
+  {
+   "id": "industry:IRQ:SRV",
+   "isic_section": "SRV",
+   "label": "Services",
+   "pid": "wdi:NV.SRV.TOTL.CD:2023",
+   "share": 0.436679,
+   "va_usd": 117414818696.56
+  }
+ ],
+ "year": 2023
+}

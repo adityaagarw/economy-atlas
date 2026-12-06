@@ -1,0 +1,145 @@
+[
+  {
+    "aliases": ["North America", "NA"],
+    "id": "continent:NAM",
+    "iso3": null,
+    "label": "North America",
+    "lat": 45.0,
+    "lon": -100.0,
+    "type": "continent",
+    "x": 222.2,
+    "y": 125.0
+  },
+  {
+    "aliases": ["Europe", "EU"],
+    "id": "continent:EUR",
+    "iso3": null,
+    "label": "Europe",
+    "lat": 54.0,
+    "lon": 15.0,
+    "type": "continent",
+    "x": 541.7,
+    "y": 100.0
+  },
+  {
+    "aliases": ["Asia"],
+    "id": "continent:ASN",
+    "iso3": null,
+    "label": "Asia",
+    "lat": 40.0,
+    "lon": 90.0,
+    "type": "continent",
+    "x": 750.0,
+    "y": 138.9
+  },
+  {
+    "aliases": ["Brasil", "Brazil", "BR"],
+    "id": "country:BRA",
+    "iso3": "BRA",
+    "label": "Brazil",
+    "lat": -10.8,
+    "lon": -52.9,
+    "type": "country",
+    "x": 353.1,
+    "y": 280.0
+  },
+  {
+    "aliases": ["Canada", "CA"],
+    "id": "country:CAN",
+    "iso3": "CAN",
+    "label": "Canada",
+    "lat": 56.1,
+    "lon": -106.3,
+    "type": "country",
+    "x": 204.7,
+    "y": 94.2
+  },
+  {
+    "aliases": ["China", "CN", "PRC"],
+    "id": "country:CHN",
+    "iso3": "CHN",
+    "label": "China",
+    "lat": 35.9,
+    "lon": 104.2,
+    "type": "country",
+    "x": 789.4,
+    "y": 150.3
+  },
+  {
+    "aliases": ["Deutschland", "Germany", "DE"],
+    "id": "country:DEU",
+    "iso3": "DEU",
+    "label": "Germany",
+    "lat": 51.1,
+    "lon": 10.4,
+    "type": "country",
+    "x": 528.9,
+    "y": 108.1
+  },
+  {
+    "aliases": ["France", "FR"],
+    "id": "country:FRA",
+    "iso3": "FRA",
+    "label": "France",
+    "lat": 46.6,
+    "lon": 2.2,
+    "type": "country",
+    "x": 506.1,
+    "y": 120.6
+  },
+  {
+    "aliases": ["UK", "United Kingdom", "GB"],
+    "id": "country:GBR",
+    "iso3": "GBR",
+    "label": "United Kingdom",
+    "lat": 54.0,
+    "lon": -2.5,
+    "type": "country",
+    "x": 493.1,
+    "y": 100.0
+  },
+  {
+    "aliases": ["Bharat", "India", "IN"],
+    "id": "country:IND",
+    "iso3": "IND",
+    "label": "India",
+    "lat": 22.0,
+    "lon": 79.0,
+    "type": "country",
+    "x": 719.4,
+    "y": 188.9
+  },
+  {
+    "aliases": ["Mexico", "MX"],
+    "id": "country:MEX",
+    "iso3": "MEX",
+    "label": "Mexico",
+    "lat": 23.6,
+    "lon": -102.5,
+    "type": "country",
+    "x": 215.3,
+    "y": 184.4
+  },
+  {
+    "aliases": ["RSA", "South Africa", "ZA"],
+    "id": "country:ZAF",
+    "iso3": "ZAF",
+    "label": "South Africa",
+    "lat": -29.0,
+    "lon": 25.1,
+    "type": "country",
+    "x": 569.7,
+    "y": 330.6
+  },
+  {
+    "aliases": ["America", "USA", "US", "United States"],
+    "id": "country:USA",
+    "iso3": "USA",
+    "label": "United States",
+    "lat": 39.8,
+    "lon": -98.6,
+    "type": "country",
+    "x": 226.1,
+    "y": 139.4
+  }
+]

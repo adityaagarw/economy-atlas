@@ -1,0 +1,35 @@
+{
+ "edges": [],
+ "granularity": "wdi_nv_fallback",
+ "io_available": false,
+ "iso3": "IRN",
+ "label": "Iran, Islamic Rep.",
+ "lod": 2,
+ "nodes": [
+  {
+   "id": "industry:IRN:AGR",
+   "isic_section": "AGR",
+   "label": "Agriculture",
+   "pid": "wdi:NV.AGR.TOTL.CD:2023",
+   "share": 0.107509,
+   "va_usd": 49186368658.21
+  },
+  {
+   "id": "industry:IRN:IND",
+   "isic_section": "IND",
+   "label": "Industry",
+   "pid": "wdi:NV.IND.TOTL.CD:2023",
+   "share": 0.387762,
+   "va_usd": 177404988158.28
+  },
+  {
+   "id": "industry:IRN:SRV",
+   "isic_section": "SRV",
+   "label": "Services",
+   "pid": "wdi:NV.SRV.TOTL.CD:2023",
+   "share": 0.476289,
+   "va_usd": 217907285935.5
+  }
+ ],
+ "year": 2023
+}

@@ -1,0 +1,35 @@
+{
+ "edges": [],
+ "granularity": "wdi_nv_fallback",
+ "io_available": false,
+ "iso3": "BGD",
+ "label": "Bangladesh",
+ "lod": 2,
+ "nodes": [
+  {
+   "id": "industry:BGD:AGR",
+   "isic_section": "AGR",
+   "label": "Agriculture",
+   "pid": "wdi:NV.AGR.TOTL.CD:2023",
+   "share": 0.110037,
+   "va_usd": 48131827349.48
+  },
+  {
+   "id": "industry:BGD:IND",
+   "isic_section": "IND",
+   "label": "Industry",
+   "pid": "wdi:NV.IND.TOTL.CD:2023",
+   "share": 0.345943,
+   "va_usd": 151320650776.57
+  },
+  {
+   "id": "industry:BGD:SRV",
+   "isic_section": "SRV",
+   "label": "Services",
+   "pid": "wdi:NV.SRV.TOTL.CD:2023",
+   "share": 0.511119,
+   "va_usd": 223571344200.74
+  }
+ ],
+ "year": 2023
+}

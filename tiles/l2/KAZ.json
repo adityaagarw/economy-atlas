@@ -1,0 +1,35 @@
+{
+ "edges": [],
+ "granularity": "wdi_nv_fallback",
+ "io_available": false,
+ "iso3": "KAZ",
+ "label": "Kazakhstan",
+ "lod": 2,
+ "nodes": [
+  {
+   "id": "industry:KAZ:AGR",
+   "isic_section": "AGR",
+   "label": "Agriculture",
+   "pid": "wdi:NV.AGR.TOTL.CD:2023",
+   "share": 0.03825,
+   "va_usd": 10015392018.24
+  },
+  {
+   "id": "industry:KAZ:IND",
+   "isic_section": "IND",
+   "label": "Industry",
+   "pid": "wdi:NV.IND.TOTL.CD:2023",
+   "share": 0.324285,
+   "va_usd": 84910776144.6
+  },
+  {
+   "id": "industry:KAZ:SRV",
+   "isic_section": "SRV",
+   "label": "Services",
+   "pid": "wdi:NV.SRV.TOTL.CD:2023",
+   "share": 0.563445,
+   "va_usd": 147532413709.95
+  }
+ ],
+ "year": 2023
+}

@@ -1,0 +1,35 @@
+{
+ "edges": [],
+ "granularity": "wdi_nv_fallback",
+ "io_available": false,
+ "iso3": "THA",
+ "label": "Thailand",
+ "lod": 2,
+ "nodes": [
+  {
+   "id": "industry:THA:AGR",
+   "isic_section": "AGR",
+   "label": "Agriculture",
+   "pid": "wdi:NV.AGR.TOTL.CD:2023",
+   "share": 0.085552,
+   "va_usd": 44231269475.61
+  },
+  {
+   "id": "industry:THA:IND",
+   "isic_section": "IND",
+   "label": "Industry",
+   "pid": "wdi:NV.IND.TOTL.CD:2023",
+   "share": 0.329143,
+   "va_usd": 170171537198.42
+  },
+  {
+   "id": "industry:THA:SRV",
+   "isic_section": "SRV",
+   "label": "Services",
+   "pid": "wdi:NV.SRV.TOTL.CD:2023",
+   "share": 0.585305,
+   "va_usd": 302610562801.09
+  }
+ ],
+ "year": 2023
+}

@@ -1,0 +1,31 @@
+{
+  "budgets": {
+    "l0_edges": 6000,
+    "l0_nodes": 10,
+    "l1_edges": 6000,
+    "l1_nodes": 250,
+    "l2_max_edges": 120,
+    "l2_max_nodes": 25
+  },
+  "country_count": 10,
+  "exiobase_covered_countries": 1,
+  "export_reconcile_delta_pct": -0.2,
+  "export_total_baci_usd": 2371000000000,
+  "export_total_graph_usd": 2367000000000,
+  "fixture": true,
+  "gdp_coverage_pct": 62.9,
+  "generated_at": "2026-12-07T00:00:00Z",
+  "notes": [
+    "Fixture placeholders - not real data. Replaced by pipeline output at integration.",
+    "world_gdp_* fields reconcile graph aggregates against WDI for the covered country set."
+  ],
+  "provenance_coverage_pct": 100.0,
+  "sector_sum_worst": {
+    "delta_pct": 0.4,
+    "iso3": "DEU"
+  },
+  "world_gdp_delta_pct": 0.3,
+  "world_gdp_graph_usd": 66010000000000,
+  "world_gdp_wdi_usd": 65800000000000,
+  "year": 2023
+}

@@ -1,0 +1,9 @@
+node_modules/
+dist/
+pipeline/cache/
+pipeline/warehouse/
+*.duckdb
+*.parquet
+__pycache__/
+.venv/
+web/public/tiles/

@@ -1,0 +1,35 @@
+{
+ "edges": [],
+ "granularity": "wdi_nv_fallback",
+ "io_available": false,
+ "iso3": "COL",
+ "label": "Colombia",
+ "lod": 2,
+ "nodes": [
+  {
+   "id": "industry:COL:AGR",
+   "isic_section": "AGR",
+   "label": "Agriculture",
+   "pid": "wdi:NV.AGR.TOTL.CD:2023",
+   "share": 0.087959,
+   "va_usd": 32272180362.49
+  },
+  {
+   "id": "industry:COL:IND",
+   "isic_section": "IND",
+   "label": "Industry",
+   "pid": "wdi:NV.IND.TOTL.CD:2023",
+   "share": 0.247568,
+   "va_usd": 90833122397.25
+  },
+  {
+   "id": "industry:COL:SRV",
+   "isic_section": "SRV",
+   "label": "Services",
+   "pid": "wdi:NV.SRV.TOTL.CD:2023",
+   "share": 0.567043,
+   "va_usd": 208048858575.74
+  }
+ ],
+ "year": 2023
+}

@@ -1,0 +1,42 @@
+{
+  "generated_at": "2026-12-07T00:00:00Z",
+  "pipeline_version": "0.0.0-fixture",
+  "fixture": true,
+  "country_count": 10,
+  "gdp_coverage_pct": 62.9,
+  "layout": {
+    "centroid_source": "Natural Earth 110m centroids (fixture placeholder)"
+  },
+  "projection": "equirectangular",
+  "sources": [
+    {
+      "dataset": "BACIHS 2023 (bilateral trade, HS classification)",
+      "license": "CEPII academic terms",
+      "retrieved_at": "2026-12-07",
+      "source": "CEPII",
+      "url": "https://www.cepii.fr/CEPII/en/bdd_modele/presentation.asp?id=37",
+      "version": "2024",
+      "vintage_year": 2023
+    },
+    {
+      "dataset": "EXIOBASE v3.9 (input-output tables, ISIC sections)",
+      "license": "EXIOBASE EULA (non-commercial)",
+      "retrieved_at": "2026-12-07",
+      "source": "EXIOBASE",
+      "url": "https://www.exiobase.eu/",
+      "version": "3.9",
+      "vintage_year": 2023
+    },
+    {
+      "dataset": "WDI - GDP (current US$), NY.GDP.MKTP.CD",
+      "license": "CC BY 4.0",
+      "retrieved_at": "2026-12-07",
+      "source": "World Bank",
+      "url": "https://data.worldbank.org/indicator/NY.GDP.MKTP.CD",
+      "version": "2025",
+      "vintage_year": 2023
+    }
+  ],
+  "units": "USD nominal (current US$); pop in persons",
+  "year": 2023
+}

@@ -1,0 +1,320 @@
+{
+ "edges": [
+  {
+   "is_estimate": false,
+   "pid": "baci:HS17:2023:continent-export-sum",
+   "source": "continent:ASN",
+   "target": "continent:EUR",
+   "value_usd": 1707935399999.0,
+   "year": 2023
+  },
+  {
+   "is_estimate": false,
+   "pid": "baci:HS17:2023:continent-export-sum",
+   "source": "continent:EUR",
+   "target": "continent:ASN",
+   "value_usd": 1374177034369.0,
+   "year": 2023
+  },
+  {
+   "is_estimate": false,
+   "pid": "baci:HS17:2023:continent-export-sum",
+   "source": "continent:ASN",
+   "target": "continent:NAM",
+   "value_usd": 1269494932095.0,
+   "year": 2023
+  },
+  {
+   "is_estimate": false,
+   "pid": "baci:HS17:2023:continent-export-sum",
+   "source": "continent:EUR",
+   "target": "continent:NAM",
+   "value_usd": 704752685933.0,
+   "year": 2023
+  },
+  {
+   "is_estimate": false,
+   "pid": "baci:HS17:2023:continent-export-sum",
+   "source": "continent:NAM",
+   "target": "continent:ASN",
+   "value_usd": 620229270174.0,
+   "year": 2023
+  },
+  {
+   "is_estimate": false,
+   "pid": "baci:HS17:2023:continent-export-sum",
+   "source": "continent:SAM",
+   "target": "continent:NAM",
+   "value_usd": 589339358946.0,
+   "year": 2023
+  },
+  {
+   "is_estimate": false,
+   "pid": "baci:HS17:2023:continent-export-sum",
+   "source": "continent:NAM",
+   "target": "continent:EUR",
+   "value_usd": 534094361475.0,
+   "year": 2023
+  },
+  {
+   "is_estimate": false,
+   "pid": "baci:HS17:2023:continent-export-sum",
+   "source": "continent:NAM",
+   "target": "continent:SAM",
+   "value_usd": 394576587260.0,
+   "year": 2023
+  },
+  {
+   "is_estimate": false,
+   "pid": "baci:HS17:2023:continent-export-sum",
+   "source": "continent:ASN",
+   "target": "continent:SAM",
+   "value_usd": 346816290223.0,
+   "year": 2023
+  },
+  {
+   "is_estimate": false,
+   "pid": "baci:HS17:2023:continent-export-sum",
+   "source": "continent:OCE",
+   "target": "continent:ASN",
+   "value_usd": 341668626484.0,
+   "year": 2023
+  },
+  {
+   "is_estimate": false,
+   "pid": "baci:HS17:2023:continent-export-sum",
+   "source": "continent:SAM",
+   "target": "continent:ASN",
+   "value_usd": 329273131928.0,
+   "year": 2023
+  },
+  {
+   "is_estimate": false,
+   "pid": "baci:HS17:2023:continent-export-sum",
+   "source": "continent:ASN",
+   "target": "continent:OCE",
+   "value_usd": 199489108712.0,
+   "year": 2023
+  },
+  {
+   "is_estimate": false,
+   "pid": "baci:HS17:2023:continent-export-sum",
+   "source": "continent:EUR",
+   "target": "continent:SAM",
+   "value_usd": 168373458550.0,
+   "year": 2023
+  },
+  {
+   "is_estimate": false,
+   "pid": "baci:HS17:2023:continent-export-sum",
+   "source": "continent:ASN",
+   "target": "continent:AFR",
+   "value_usd": 143651575736.0,
+   "year": 2023
+  },
+  {
+   "is_estimate": false,
+   "pid": "baci:HS17:2023:continent-export-sum",
+   "source": "continent:SAM",
+   "target": "continent:EUR",
+   "value_usd": 138854027614.0,
+   "year": 2023
+  },
+  {
+   "is_estimate": false,
+   "pid": "baci:HS17:2023:continent-export-sum",
+   "source": "continent:AFR",
+   "target": "continent:EUR",
+   "value_usd": 119429467840.0,
+   "year": 2023
+  },
+  {
+   "is_estimate": false,
+   "pid": "baci:HS17:2023:continent-export-sum",
+   "source": "continent:AFR",
+   "target": "continent:ASN",
+   "value_usd": 105347604014.0,
+   "year": 2023
+  },
+  {
+   "is_estimate": false,
+   "pid": "baci:HS17:2023:continent-export-sum",
+   "source": "continent:EUR",
+   "target": "continent:AFR",
+   "value_usd": 88006745145.0,
+   "year": 2023
+  },
+  {
+   "is_estimate": false,
+   "pid": "baci:HS17:2023:continent-export-sum",
+   "source": "continent:EUR",
+   "target": "continent:OCE",
+   "value_usd": 60117140807.0,
+   "year": 2023
+  },
+  {
+   "is_estimate": false,
+   "pid": "baci:HS17:2023:continent-export-sum",
+   "source": "continent:NAM",
+   "target": "continent:OCE",
+   "value_usd": 39668997198.0,
+   "year": 2023
+  },
+  {
+   "is_estimate": false,
+   "pid": "baci:HS17:2023:continent-export-sum",
+   "source": "continent:OCE",
+   "target": "continent:EUR",
+   "value_usd": 29104053045.0,
+   "year": 2023
+  },
+  {
+   "is_estimate": false,
+   "pid": "baci:HS17:2023:continent-export-sum",
+   "source": "continent:AFR",
+   "target": "continent:NAM",
+   "value_usd": 26843414732.0,
+   "year": 2023
+  },
+  {
+   "is_estimate": false,
+   "pid": "baci:HS17:2023:continent-export-sum",
+   "source": "continent:OCE",
+   "target": "continent:NAM",
+   "value_usd": 21473634881.0,
+   "year": 2023
+  },
+  {
+   "is_estimate": false,
+   "pid": "baci:HS17:2023:continent-export-sum",
+   "source": "continent:NAM",
+   "target": "continent:AFR",
+   "value_usd": 17968349152.0,
+   "year": 2023
+  },
+  {
+   "is_estimate": false,
+   "pid": "baci:HS17:2023:continent-export-sum",
+   "source": "continent:SAM",
+   "target": "continent:AFR",
+   "value_usd": 11842607121.0,
+   "year": 2023
+  },
+  {
+   "is_estimate": false,
+   "pid": "baci:HS17:2023:continent-export-sum",
+   "source": "continent:AFR",
+   "target": "continent:SAM",
+   "value_usd": 6659659347.0,
+   "year": 2023
+  },
+  {
+   "is_estimate": false,
+   "pid": "baci:HS17:2023:continent-export-sum",
+   "source": "continent:SAM",
+   "target": "continent:OCE",
+   "value_usd": 5226189068.0,
+   "year": 2023
+  },
+  {
+   "is_estimate": false,
+   "pid": "baci:HS17:2023:continent-export-sum",
+   "source": "continent:OCE",
+   "target": "continent:SAM",
+   "value_usd": 4673775303.0,
+   "year": 2023
+  },
+  {
+   "is_estimate": false,
+   "pid": "baci:HS17:2023:continent-export-sum",
+   "source": "continent:OCE",
+   "target": "continent:AFR",
+   "value_usd": 2697616382.0,
+   "year": 2023
+  },
+  {
+   "is_estimate": false,
+   "pid": "baci:HS17:2023:continent-export-sum",
+   "source": "continent:AFR",
+   "target": "continent:OCE",
+   "value_usd": 1624089213.0,
+   "year": 2023
+  }
+ ],
+ "lod": 0,
+ "nodes": [
+  {
+   "gdp_usd": 37210028970120.66,
+   "hue_key": "ASN",
+   "id": "continent:ASN",
+   "label": "Asia",
+   "lat": 33.484478,
+   "lon": 105.752381,
+   "pid": "derived:continent-gdp:2023",
+   "pop": 4356070596,
+   "x": 793.756614,
+   "y": 156.987562
+  },
+  {
+   "gdp_usd": 30008110836347.42,
+   "hue_key": "NAM",
+   "id": "continent:NAM",
+   "label": "North America",
+   "lat": 39.367642,
+   "lon": -76.933905,
+   "pid": "derived:continent-gdp:2023",
+   "pop": 376804140,
+   "x": 286.294709,
+   "y": 140.645438
+  },
+  {
+   "gdp_usd": 24855237685363.8,
+   "hue_key": "EUR",
+   "id": "continent:EUR",
+   "label": "Europe",
+   "lat": 50.035202,
+   "lon": 10.244801,
+   "pid": "derived:continent-gdp:2023",
+   "pop": 649114881,
+   "x": 528.457782,
+   "y": 111.013326
+  },
+  {
+   "gdp_usd": 5605733200121.05,
+   "hue_key": "SAM",
+   "id": "continent:SAM",
+   "label": "South America",
+   "lat": -6.241144,
+   "lon": -69.997873,
+   "pid": "derived:continent-gdp:2023",
+   "pop": 492244493,
+   "x": 305.561463,
+   "y": 267.336511
+  },
+  {
+   "gdp_usd": 1990823442413.36,
+   "hue_key": "OCE",
+   "id": "continent:OCE",
+   "label": "Oceania",
+   "lat": -36.055241,
+   "lon": 152.431743,
+   "pid": "derived:continent-gdp:2023",
+   "pop": 31859922,
+   "x": 923.421507,
+   "y": 350.153448
+  },
+  {
+   "gdp_usd": 1512678485031.28,
+   "hue_key": "AFR",
+   "id": "continent:AFR",
+   "label": "Africa",
+   "lat": 10.325735,
+   "lon": 18.199068,
+   "pid": "derived:continent-gdp:2023",
+   "pop": 451795320,
+   "x": 550.552966,
+   "y": 221.317404
+  }
+ ],
+ "year": 2023
+}

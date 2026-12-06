@@ -1,0 +1,344 @@
+{
+  "edges": [
+    {
+      "is_estimate": false,
+      "pid": "prov-baci-trade",
+      "source": "country:USA",
+      "target": "country:MEX",
+      "value_usd": 452000000000,
+      "year": 2023
+    },
+    {
+      "is_estimate": false,
+      "pid": "prov-baci-trade",
+      "source": "country:CHN",
+      "target": "country:USA",
+      "value_usd": 427000000000,
+      "year": 2023
+    },
+    {
+      "is_estimate": false,
+      "pid": "prov-baci-trade",
+      "source": "country:USA",
+      "target": "country:CAN",
+      "value_usd": 420000000000,
+      "year": 2023
+    },
+    {
+      "is_estimate": false,
+      "pid": "prov-baci-trade",
+      "source": "country:MEX",
+      "target": "country:USA",
+      "value_usd": 325000000000,
+      "year": 2023
+    },
+    {
+      "is_estimate": false,
+      "pid": "prov-baci-trade",
+      "source": "country:USA",
+      "target": "country:CHN",
+      "value_usd": 148000000000,
+      "year": 2023
+    },
+    {
+      "is_estimate": false,
+      "pid": "prov-baci-trade",
+      "source": "country:CHN",
+      "target": "country:DEU",
+      "value_usd": 105000000000,
+      "year": 2023
+    },
+    {
+      "is_estimate": false,
+      "pid": "prov-baci-trade",
+      "source": "country:DEU",
+      "target": "country:FRA",
+      "value_usd": 90000000000,
+      "year": 2023
+    },
+    {
+      "is_estimate": false,
+      "pid": "prov-baci-trade",
+      "source": "country:CHN",
+      "target": "country:BRA",
+      "value_usd": 80000000000,
+      "year": 2023
+    },
+    {
+      "is_estimate": false,
+      "pid": "prov-baci-trade",
+      "source": "country:IND",
+      "target": "country:USA",
+      "value_usd": 75000000000,
+      "year": 2023
+    },
+    {
+      "is_estimate": false,
+      "pid": "prov-baci-trade",
+      "source": "country:DEU",
+      "target": "country:GBR",
+      "value_usd": 70000000000,
+      "year": 2023
+    },
+    {
+      "is_estimate": true,
+      "method": "Mirror-statistics gap filled from reporter residuals (fixture placeholder)",
+      "pid": "prov-imputed-trade",
+      "source": "country:FRA",
+      "target": "country:GBR",
+      "value_usd": 55000000000,
+      "year": 2023
+    },
+    {
+      "is_estimate": true,
+      "method": "Partial reporter coverage; residual imputation (fixture placeholder)",
+      "pid": "prov-imputed-trade",
+      "source": "country:USA",
+      "target": "country:GBR",
+      "value_usd": 80000000000,
+      "year": 2023
+    },
+    {
+      "is_estimate": false,
+      "pid": "prov-baci-trade",
+      "source": "country:ZAF",
+      "target": "country:CHN",
+      "value_usd": 40000000000,
+      "year": 2023
+    }
+  ],
+  "lod": 1,
+  "nodes": [
+    {
+      "gdp_usd": 27360000000000,
+      "hue_key": "NAM",
+      "id": "country:USA",
+      "iso3": "USA",
+      "label": "United States",
+      "lat": 39.8,
+      "lon": -98.6,
+      "pid": "prov-wdi-gdp",
+      "pop": 334900000,
+      "region": "NAM",
+      "sectors": [
+        { "code": "C", "label": "Manufacturing", "pid": "prov-exio-v10", "share": 0.176, "va_usd": 4815000000000 },
+        { "code": "G", "label": "Wholesale & retail trade", "pid": "prov-exio-v10", "share": 0.108, "va_usd": 2955000000000 },
+        { "code": "M", "label": "Administrative & support services", "pid": "prov-exio-v10", "share": 0.072, "va_usd": 1970000000000 },
+        { "code": "J", "label": "Finance & insurance", "pid": "prov-exio-v10", "share": 0.066, "va_usd": 1806000000000 },
+        { "code": "F", "label": "Construction", "pid": "prov-exio-v10", "share": 0.041, "va_usd": 1122000000000 },
+        { "code": "H", "label": "Transport & storage", "pid": "prov-exio-v10", "share": 0.032, "va_usd": 876000000000 },
+        { "code": "*", "label": "Other sections", "pid": "prov-exio-v10", "share": 0.505, "va_usd": 13817000000000 }
+      ],
+      "x": 226.1,
+      "y": 139.4
+    },
+    {
+      "gdp_usd": 17790000000000,
+      "hue_key": "ASN",
+      "id": "country:CHN",
+      "iso3": "CHN",
+      "label": "China",
+      "lat": 35.9,
+      "lon": 104.2,
+      "pid": "prov-wdi-gdp",
+      "pop": 1410000000,
+      "region": "ASN",
+      "sectors": [
+        { "code": "C", "label": "Manufacturing", "pid": "prov-exio-v10", "share": 0.269, "va_usd": 4786000000000 },
+        { "code": "*", "label": "Other sections", "pid": "prov-exio-v10", "share": 0.445, "va_usd": 7917000000000 },
+        { "code": "G", "label": "Wholesale & retail trade", "pid": "prov-exio-v10", "share": 0.088, "va_usd": 1565000000000 },
+        { "code": "A", "label": "Agriculture, forestry & fishing", "pid": "prov-exio-v10", "share": 0.072, "va_usd": 1281000000000 },
+        { "code": "F", "label": "Construction", "pid": "prov-exio-v10", "share": 0.069, "va_usd": 1228000000000 },
+        { "code": "H", "label": "Transport & storage", "pid": "prov-exio-v10", "share": 0.041, "va_usd": 730000000000 },
+        { "code": "B", "label": "Mining & quarrying", "pid": "prov-exio-v10", "share": 0.016, "va_usd": 285000000000 }
+      ],
+      "x": 789.4,
+      "y": 150.3
+    },
+    {
+      "gdp_usd": 4460000000000,
+      "hue_key": "EUR",
+      "id": "country:DEU",
+      "iso3": "DEU",
+      "label": "Germany",
+      "lat": 51.1,
+      "lon": 10.4,
+      "pid": "prov-wdi-gdp",
+      "pop": 84500000,
+      "region": "EUR",
+      "sectors": [
+        { "code": "C", "label": "Manufacturing", "pid": "prov-exio-v10", "share": 0.212, "va_usd": 946000000000 },
+        { "code": "*", "label": "Other sections", "pid": "prov-exio-v10", "share": 0.532, "va_usd": 2373000000000 },
+        { "code": "G", "label": "Wholesale & retail trade", "pid": "prov-exio-v10", "share": 0.098, "va_usd": 437000000000 },
+        { "code": "L", "label": "Professional, scientific & technical", "pid": "prov-exio-v10", "share": 0.045, "va_usd": 201000000000 },
+        { "code": "F", "label": "Construction", "pid": "prov-exio-v10", "share": 0.049, "va_usd": 219000000000 },
+        { "code": "H", "label": "Transport & storage", "pid": "prov-exio-v10", "share": 0.033, "va_usd": 147000000000 },
+        { "code": "J", "label": "Finance & insurance", "pid": "prov-exio-v10", "share": 0.031, "va_usd": 138000000000 }
+      ],
+      "x": 528.9,
+      "y": 108.1
+    },
+    {
+      "gdp_usd": 3550000000000,
+      "hue_key": "ASN",
+      "id": "country:IND",
+      "iso3": "IND",
+      "label": "India",
+      "lat": 22.0,
+      "lon": 79.0,
+      "pid": "prov-wdi-gdp",
+      "pop": 1428000000,
+      "region": "ASN",
+      "sectors": [
+        { "code": "*", "label": "Other sections", "pid": "prov-exio-v10", "share": 0.451, "va_usd": 1601000000000 },
+        { "code": "A", "label": "Agriculture, forestry & fishing", "pid": "prov-exio-v10", "share": 0.172, "va_usd": 611000000000 },
+        { "code": "C", "label": "Manufacturing", "pid": "prov-exio-v10", "share": 0.138, "va_usd": 490000000000 },
+        { "code": "G", "label": "Wholesale & retail trade", "pid": "prov-exio-v10", "share": 0.098, "va_usd": 348000000000 },
+        { "code": "F", "label": "Construction", "pid": "prov-exio-v10", "share": 0.072, "va_usd": 256000000000 },
+        { "code": "H", "label": "Transport & storage", "pid": "prov-exio-v10", "share": 0.041, "va_usd": 146000000000 },
+        { "code": "J", "label": "Finance & insurance", "pid": "prov-exio-v10", "share": 0.028, "va_usd": 99000000000 }
+      ],
+      "x": 719.4,
+      "y": 188.9
+    },
+    {
+      "gdp_usd": 3340000000000,
+      "hue_key": "EUR",
+      "id": "country:GBR",
+      "iso3": "GBR",
+      "label": "United Kingdom",
+      "lat": 54.0,
+      "lon": -2.5,
+      "pid": "prov-wdi-gdp",
+      "pop": 68400000,
+      "region": "EUR",
+      "sectors": [
+        { "code": "*", "label": "Other sections", "pid": "prov-exio-v10", "share": 0.597, "va_usd": 1994000000000 },
+        { "code": "G", "label": "Wholesale & retail trade", "pid": "prov-exio-v10", "share": 0.104, "va_usd": 347000000000 },
+        { "code": "C", "label": "Manufacturing", "pid": "prov-exio-v10", "share": 0.092, "va_usd": 307000000000 },
+        { "code": "J", "label": "Finance & insurance", "pid": "prov-exio-v10", "share": 0.086, "va_usd": 287000000000 },
+        { "code": "L", "label": "Professional, scientific & technical", "pid": "prov-exio-v10", "share": 0.052, "va_usd": 174000000000 },
+        { "code": "F", "label": "Construction", "pid": "prov-exio-v10", "share": 0.038, "va_usd": 127000000000 },
+        { "code": "H", "label": "Transport & storage", "pid": "prov-exio-v10", "share": 0.031, "va_usd": 104000000000 }
+      ],
+      "x": 493.1,
+      "y": 100.0
+    },
+    {
+      "gdp_usd": 3030000000000,
+      "hue_key": "EUR",
+      "id": "country:FRA",
+      "iso3": "FRA",
+      "label": "France",
+      "lat": 46.6,
+      "lon": 2.2,
+      "pid": "prov-wdi-gdp",
+      "pop": 64600000,
+      "region": "EUR",
+      "sectors": [
+        { "code": "*", "label": "Other sections", "pid": "prov-exio-v10", "share": 0.675, "va_usd": 2045000000000 },
+        { "code": "C", "label": "Manufacturing", "pid": "prov-exio-v10", "share": 0.108, "va_usd": 327000000000 },
+        { "code": "G", "label": "Wholesale & retail trade", "pid": "prov-exio-v10", "share": 0.097, "va_usd": 294000000000 },
+        { "code": "J", "label": "Finance & insurance", "pid": "prov-exio-v10", "share": 0.034, "va_usd": 103000000000 },
+        { "code": "F", "label": "Construction", "pid": "prov-exio-v10", "share": 0.037, "va_usd": 112000000000 },
+        { "code": "H", "label": "Transport & storage", "pid": "prov-exio-v10", "share": 0.032, "va_usd": 97000000000 },
+        { "code": "A", "label": "Agriculture, forestry & fishing", "pid": "prov-exio-v10", "share": 0.017, "va_usd": 52000000000 }
+      ],
+      "x": 506.1,
+      "y": 120.6
+    },
+    {
+      "gdp_usd": 2170000000000,
+      "hue_key": "SAM",
+      "id": "country:BRA",
+      "iso3": "BRA",
+      "label": "Brazil",
+      "lat": -10.8,
+      "lon": -52.9,
+      "pid": "prov-wdi-gdp",
+      "pop": 216400000,
+      "region": "SAM",
+      "sectors": [
+        { "code": "*", "label": "Other sections", "pid": "prov-exio-v10", "share": 0.586, "va_usd": 1272000000000 },
+        { "code": "G", "label": "Wholesale & retail trade", "pid": "prov-exio-v10", "share": 0.112, "va_usd": 243000000000 },
+        { "code": "C", "label": "Manufacturing", "pid": "prov-exio-v10", "share": 0.108, "va_usd": 234000000000 },
+        { "code": "A", "label": "Agriculture, forestry & fishing", "pid": "prov-exio-v10", "share": 0.068, "va_usd": 148000000000 },
+        { "code": "J", "label": "Finance & insurance", "pid": "prov-exio-v10", "share": 0.048, "va_usd": 104000000000 },
+        { "code": "F", "label": "Construction", "pid": "prov-exio-v10", "share": 0.041, "va_usd": 89000000000 },
+        { "code": "H", "label": "Transport & storage", "pid": "prov-exio-v10", "share": 0.037, "va_usd": 80000000000 }
+      ],
+      "x": 353.1,
+      "y": 280.0
+    },
+    {
+      "gdp_usd": 2140000000000,
+      "hue_key": "NAM",
+      "id": "country:CAN",
+      "iso3": "CAN",
+      "label": "Canada",
+      "lat": 56.1,
+      "lon": -106.3,
+      "pid": "prov-wdi-gdp",
+      "pop": 40100000,
+      "region": "NAM",
+      "sectors": [
+        { "code": "*", "label": "Other sections", "pid": "prov-exio-v10", "share": 0.616, "va_usd": 1318000000000 },
+        { "code": "G", "label": "Wholesale & retail trade", "pid": "prov-exio-v10", "share": 0.098, "va_usd": 210000000000 },
+        { "code": "C", "label": "Manufacturing", "pid": "prov-exio-v10", "share": 0.092, "va_usd": 197000000000 },
+        { "code": "B", "label": "Mining & quarrying", "pid": "prov-exio-v10", "share": 0.068, "va_usd": 146000000000 },
+        { "code": "F", "label": "Construction", "pid": "prov-exio-v10", "share": 0.048, "va_usd": 103000000000 },
+        { "code": "H", "label": "Transport & storage", "pid": "prov-exio-v10", "share": 0.041, "va_usd": 88000000000 },
+        { "code": "J", "label": "Finance & insurance", "pid": "prov-exio-v10", "share": 0.037, "va_usd": 79000000000 }
+      ],
+      "x": 204.7,
+      "y": 94.2
+    },
+    {
+      "gdp_usd": 1790000000000,
+      "hue_key": "NAM",
+      "id": "country:MEX",
+      "iso3": "MEX",
+      "label": "Mexico",
+      "lat": 23.6,
+      "lon": -102.5,
+      "pid": "prov-wdi-gdp",
+      "pop": 128500000,
+      "region": "NAM",
+      "sectors": [
+        { "code": "*", "label": "Other sections", "pid": "prov-exio-v10", "share": 0.577, "va_usd": 1033000000000 },
+        { "code": "C", "label": "Manufacturing", "pid": "prov-exio-v10", "share": 0.181, "va_usd": 324000000000 },
+        { "code": "G", "label": "Wholesale & retail trade", "pid": "prov-exio-v10", "share": 0.089, "va_usd": 159000000000 },
+        { "code": "F", "label": "Construction", "pid": "prov-exio-v10", "share": 0.052, "va_usd": 93000000000 },
+        { "code": "H", "label": "Transport & storage", "pid": "prov-exio-v10", "share": 0.041, "va_usd": 73000000000 },
+        { "code": "A", "label": "Agriculture, forestry & fishing", "pid": "prov-exio-v10", "share": 0.034, "va_usd": 61000000000 },
+        { "code": "B", "label": "Mining & quarrying", "pid": "prov-exio-v10", "share": 0.026, "va_usd": 47000000000 }
+      ],
+      "x": 215.3,
+      "y": 184.4
+    },
+    {
+      "gdp_usd": 380000000000,
+      "hue_key": "AFR",
+      "id": "country:ZAF",
+      "iso3": "ZAF",
+      "label": "South Africa",
+      "lat": -29.0,
+      "lon": 25.1,
+      "pid": "prov-wdi-gdp",
+      "pop": 60400000,
+      "region": "AFR",
+      "sectors": [
+        { "code": "*", "label": "Other sections", "pid": "prov-exio-v10", "share": 0.597, "va_usd": 227000000000 },
+        { "code": "G", "label": "Wholesale & retail trade", "pid": "prov-exio-v10", "share": 0.142, "va_usd": 54000000000 },
+        { "code": "C", "label": "Manufacturing", "pid": "prov-exio-v10", "share": 0.108, "va_usd": 41000000000 },
+        { "code": "B", "label": "Mining & quarrying", "pid": "prov-exio-v10", "share": 0.068, "va_usd": 26000000000 },
+        { "code": "H", "label": "Transport & storage", "pid": "prov-exio-v10", "share": 0.031, "va_usd": 12000000000 },
+        { "code": "F", "label": "Construction", "pid": "prov-exio-v10", "share": 0.028, "va_usd": 11000000000 },
+        { "code": "J", "label": "Finance & insurance", "pid": "prov-exio-v10", "share": 0.026, "va_usd": 10000000000 }
+      ],
+      "x": 569.7,
+      "y": 330.6
+    }
+  ],
+  "year": 2023
+}
