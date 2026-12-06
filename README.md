@@ -3,8 +3,9 @@
 An interactive, zoomable map of the world economy: countries, industries, trade and
 input-output flows — every number traceable to a provenance record.
 
-**Status:** Phase 1 (MVP) in build. Phase 0 approved 2026-12-07 (visual language:
-Option A geo-anchored hybrid; EXIOBASE non-commercial posture; scope approved).
+**Status:** Phase 1 (MVP) deployed 2026-12-07 — https://adityaagarw.github.io/economy-atlas/
+(55 countries, 94.3% of world GDP; 6 continents; WDI + BACI + EXIOBASE v3.11.2, year 2023).
+Phase 0 approved 2026-12-07 (visual language: Option A geo-anchored hybrid).
 
 ## Layout
 
@@ -27,3 +28,13 @@ Option A geo-anchored hybrid; EXIOBASE non-commercial posture; scope approved).
 - Pipeline: see `pipeline/README.md` (one-command idempotent refresh).
 - Frontend: `cd web && npm install && npm run dev` (renders fixture tiles until real
   tiles exist; `npm run build` syncs `../tiles` → `web/public/tiles`).
+
+## Refresh & deploy
+
+- Data: `py pipeline/run.py` — idempotent; writes canonical `tiles/`, runs the contract
+  validator, and promotes to `web/public/tiles/` only on PASS (`pipeline/README.md`).
+- App: `cd web && npm run build` (copies `public/`, incl. promoted tiles, into `dist/`).
+- Pages: the `pages` branch holds the built site (served at repo root `/`). Redeploy:
+  rebuild, then push `web/dist` to that branch, e.g.
+  `git worktree add -b deploy-tmp /tmp/p HEAD && cd /tmp/p && git rm -rq . && cp -r <repo>/web/dist/. . && git add -A && git commit -m deploy && git push -f origin HEAD:pages`.
+- Contract gate (run any time): `node scripts/verify-tiles.mjs web/public/tiles`.
