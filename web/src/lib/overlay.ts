@@ -15,6 +15,7 @@ import type { RegionCode } from "../types";
 import { clamp, hexToRgba } from "./format";
 import { graphY, WORLD } from "./geo";
 import { LOD_ENTER_ZOOM, type RenderState } from "./renderState";
+import { formatUsd } from "./format";
 
 type Pt = { x: number; y: number };
 
@@ -458,6 +459,7 @@ interface LabelSpec {
   y: number;
   r: number;
   text: string;
+  sub?: string; // value line drawn under the name when there is room
   size: number;
   weight: number;
   color: string;
@@ -498,7 +500,8 @@ function collectLabels(sigma: Sigma, rs: RenderState): LabelSpec[] {
     n: { id: string; x: number; y: number; label: string },
     value: number,
     alpha: number,
-    size: number
+    size: number,
+    sub?: string
   ) => {
     if (alpha <= 0.05) return;
     const p = sigma.graphToViewport({ x: n.x, y: graphY(n.y) });
@@ -514,21 +517,30 @@ function collectLabels(sigma: Sigma, rs: RenderState): LabelSpec[] {
       alpha,
       priority: value,
       forced: false,
+      sub,
     });
   };
 
   const sel = rs.selectedId;
   if (rs.l0)
-    for (const n of rs.l0.nodes) if (n.id !== sel) push(n, n.gdp_usd, rs.alpha0, 13);
+    for (const n of rs.l0.nodes) if (n.id !== sel) push(n, n.gdp_usd, rs.alpha0, 13, formatUsd(n.gdp_usd));
   if (rs.l1) {
     const size = 11 + clamp((rs.zoomFactor - LOD_ENTER_ZOOM) * 0.7, 0, 3);
-    for (const n of rs.l1.nodes) if (n.id !== sel) push(n, n.gdp_usd, rs.alpha1, size);
+    for (const n of rs.l1.nodes)
+      if (n.id !== sel)
+        push(
+          n,
+          n.gdp_usd,
+          rs.alpha1,
+          size,
+          rs.zoomFactor > LOD_ENTER_ZOOM + 0.4 ? formatUsd(n.gdp_usd) : undefined
+        );
   }
   if (rs.l2 && rs.l2Layout)
     for (const n of rs.l2.nodes) {
       if (n.id === sel) continue;
       const p = rs.l2Layout.positions.get(n.id);
-      if (p) push({ id: n.id, x: p.x, y: p.y, label: n.label }, n.va_usd, rs.alpha2, 11);
+      if (p) push({ id: n.id, x: p.x, y: p.y, label: n.label }, n.va_usd, rs.alpha2, 11, formatUsd(n.va_usd));
     }
 
   // selected node label is forced (drawn first, placed even on collision)
@@ -537,7 +549,13 @@ function collectLabels(sigma: Sigma, rs: RenderState): LabelSpec[] {
     if (node) {
       const alpha =
         node.id.startsWith("continent:") ? rs.alpha0 : node.id.startsWith("country:") ? Math.max(rs.alpha1, rs.alpha2) : rs.alpha2;
-      push(node, Number.MAX_SAFE_INTEGER, alpha, 12);
+      const v =
+        node.id.startsWith("continent:")
+          ? rs.l0?.nodes.find((x) => x.id === node.id)?.gdp_usd
+          : node.id.startsWith("country:")
+            ? rs.l1?.nodes.find((x) => x.id === node.id)?.gdp_usd
+            : rs.l2?.nodes.find((x) => x.id === node.id)?.va_usd;
+      push(node, Number.MAX_SAFE_INTEGER, alpha, 12, v != null ? formatUsd(v) : undefined);
       const spec = specs[specs.length - 1];
       if (spec) spec.forced = true;
     }
@@ -570,7 +588,7 @@ function drawLabels(ctx: CanvasRenderingContext2D, sigma: Sigma, rs: RenderState
   for (const s of specs) {
     ctx.font = `${s.weight} ${s.size}px "Inter Variable", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif`;
     const tw = ctx.measureText(s.text).width + 8;
-    const th = s.size + 6;
+    const th = s.size + 6 + (s.sub ? s.size + 2 : 0);
     const candidates: Pt[] = [
       { x: s.x, y: s.y + s.r + 4 + th / 2 },
       { x: s.x, y: s.y - s.r - 4 - th / 2 },
@@ -596,6 +614,15 @@ function drawLabels(ctx: CanvasRenderingContext2D, sigma: Sigma, rs: RenderState
     ctx.strokeText(s.text, placed.x, placed.y);
     ctx.fillStyle = s.color;
     ctx.fillText(s.text, placed.x, placed.y);
+    if (s.sub) {
+      const sy = placed.y + s.size + 3;
+      ctx.font = `500 ${s.size - 2}px "Inter Variable", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif`;
+      ctx.strokeStyle = hexToRgba(THEME.bg, 0.92);
+      ctx.lineWidth = 3;
+      ctx.strokeText(s.sub, placed.x, sy);
+      ctx.fillStyle = THEME.muted;
+      ctx.fillText(s.sub, placed.x, sy);
+    }
   }
   ctx.restore();
 }

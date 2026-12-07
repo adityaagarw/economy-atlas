@@ -4,7 +4,7 @@
 
 import { ISIC_SECTION_LABELS, sectionColor, REGION_COLORS, REGION_LABELS } from "../palette";
 import { formatPeople, formatShare, formatUsd } from "../lib/format";
-import { useL0, useL1, useL2, useProvenance } from "../lib/tiles";
+import { useL0, useL1, useL2, useOcc, useProvenance, useWages } from "../lib/tiles";
 import { useStore } from "../store";
 import type { ProvenanceRecord, RegionCode } from "../types";
 
@@ -48,6 +48,28 @@ export function Inspector() {
   const l1 = useL1().data;
   const l2 = useL2(focusedIso3).data;
   const provenance = useProvenance().data;
+  const occ = useOcc().data;
+  const wages = useWages().data;
+  // job titles + headcounts live in the ILOSTAT tile; show them for any
+  // country the inspector is about (focused, or the selected country node)
+  const occIso3 =
+    focusedIso3 ?? (selectedId?.startsWith("country:") ? selectedId.slice(8) : null);
+  const occEntry = occIso3 ? occ?.countries.find((c) => c.iso3 === occIso3) : undefined;
+  const topOcc =
+    occ && occEntry
+      ? occEntry.by_occ
+          .map((s) => ({
+            code: s.occ_id.slice(4),
+            def: occ.occupations.find((o) => o.code === s.occ_id.slice(4)),
+            persons: s.persons,
+            wage: wages?.countries
+              .find((c) => c.iso3 === occIso3)
+              ?.by_occ.find((o) => o.occ_id === s.occ_id)?.monthly_usd_ppp,
+          }))
+          .filter((r) => r.def)
+          .sort((a, b) => b.persons - a.persons)
+          .slice(0, 6)
+      : [];
 
   if (!selectedId) return null;
 
@@ -225,6 +247,25 @@ export function Inspector() {
                 <span className="sector-label">{s.label}</span>
                 <span className="sector-value">
                   {formatShare(s.share)} · {formatUsd(s.va_usd)}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {topOcc.length > 0 && (
+        <section className="inspector-section">
+          <h3>Top occupations · {occ?.year}</h3>
+          <ul className="sector-list">
+            {topOcc.map((r) => (
+              <li key={r.code}>
+                <span className="sector-label">{r.def!.label}</span>
+                <span className="sector-value">
+                  {formatPeople(r.persons)}
+                  {r.wage != null
+                    ? ` · ${Math.round(r.wage).toLocaleString("en-US")} USD PPP/mo`
+                    : ""}
                 </span>
               </li>
             ))}
