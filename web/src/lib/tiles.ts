@@ -9,8 +9,10 @@ import type {
   L1Tile,
   L2Tile,
   Manifest,
+  OccTile,
   ProvenanceTable,
   SearchEntry,
+  WagesTile,
 } from "../types";
 
 const base = import.meta.env.BASE_URL; // always ends with "/"
@@ -54,5 +56,7 @@ export const useL1 = () => useTileQuery<L1Tile>(["l1"], "l1.json");
 export const useSearchIndex = () =>
   useTileQuery<SearchEntry[]>(["search-index"], "search-index.json");
 export const useChecks = () => useTileQuery<Checks>(["checks"], "checks.json");
+export const useOcc = () => useTileQuery<OccTile>(["occ"], "occ.json");
+export const useWages = () => useTileQuery<WagesTile>(["wages"], "wages.json");
 export const useL2 = (iso3: string | null) =>
   useTileQuery<L2Tile>(["l2", iso3 ?? ""], `l2/${iso3}.json`, !!iso3);

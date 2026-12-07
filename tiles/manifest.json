@@ -58,7 +58,7 @@
  ],
  "country_count": 55,
  "gdp_coverage_pct": 94.2561,
- "generated_at": "2026-12-06T21:59:44Z",
+ "generated_at": "2026-12-07T04:24:01Z",
  "layout": {
   "centroid_source": "World Bank WDI country API latitude/longitude fields (https://api.worldbank.org/v2/country), retrieved 2026-12-06; WDI centroids are approximate country anchors"
  },
@@ -118,6 +118,42 @@
    "url": "https://data-api.ecb.europa.eu/service/data/EXR/A.USD.EUR.SP00.A?format=csvdata",
    "version": "series EXR.A.USD.EUR.SP00.A",
    "vintage_year": 2024
+  },
+  {
+   "dataset": "ILOSTAT DF_EMP_TEMP_SEX_OCU_NB_A - Employment by sex and occupation (thousands), ILO-harmonized national sources, ISCO-08 major groups",
+   "license": "CC BY 4.0 (ILO Open Access policy, IGDS 607, effective 2023-05-03; https://www.ilo.org/rights-and-permissions) - attribution to ILOSTAT required",
+   "retrieved_at": "2026-12-07",
+   "source": "ILOSTAT (International Labour Organization)",
+   "url": "https://rplumber.ilo.org/sdmx/v2/data/dataflow/ILO/EMP_TEMP_SEX_OCU_NB_A/1.0?startPeriod=2019&endPeriod=2026&format=csv",
+   "version": "ILOSTAT API snapshot 2026-12-07 (rplumber.ilo.org, ILOSTAT API 1.1.0)",
+   "vintage_year": 2025
+  },
+  {
+   "dataset": "ILOSTAT DF_EMP_TEMP_ECO_OCU_NB_A - Employment by economic activity and occupation (thousands), ISCO-08 major groups x ISIC Rev.4 sections / ILO sectors",
+   "license": "CC BY 4.0 (ILO Open Access policy, IGDS 607, effective 2023-05-03; https://www.ilo.org/rights-and-permissions) - attribution to ILOSTAT required",
+   "retrieved_at": "2026-12-07",
+   "source": "ILOSTAT (International Labour Organization)",
+   "url": "https://rplumber.ilo.org/sdmx/v2/data/dataflow/ILO/EMP_TEMP_ECO_OCU_NB_A/1.0?startPeriod=2021&endPeriod=2026&format=csv",
+   "version": "ILOSTAT API snapshot 2026-12-07 (rplumber.ilo.org, ILOSTAT API 1.1.0)",
+   "vintage_year": 2025
+  },
+  {
+   "dataset": "ILOSTAT DF_EMP_2EMP_SEX_AGE_NB_A - Employment by sex and age - ILO modelled estimates (Nov-2026 vintage, thousands)",
+   "license": "CC BY 4.0 (ILO Open Access policy, IGDS 607, effective 2023-05-03; https://www.ilo.org/rights-and-permissions) - attribution to ILOSTAT required",
+   "retrieved_at": "2026-12-07",
+   "source": "ILOSTAT (International Labour Organization)",
+   "url": "https://rplumber.ilo.org/sdmx/v2/data/dataflow/ILO/EMP_2EMP_SEX_AGE_NB_A/1.0?startPeriod=2023&endPeriod=2026&format=csv",
+   "version": "Nov-2026 modelled-estimates vintage",
+   "vintage_year": 2025
+  },
+  {
+   "dataset": "ILOSTAT DF_EAR_EMTA_SEX_OCU_CUR_NB_A - Average monthly earnings of employees by sex, occupation and currency (LCU / USD / USD PPP)",
+   "license": "CC BY 4.0 (ILO Open Access policy, IGDS 607, effective 2023-05-03; https://www.ilo.org/rights-and-permissions) - attribution to ILOSTAT required",
+   "retrieved_at": "2026-12-07",
+   "source": "ILOSTAT (International Labour Organization)",
+   "url": "https://rplumber.ilo.org/sdmx/v2/data/dataflow/ILO/EAR_EMTA_SEX_OCU_CUR_NB_A/1.0?startPeriod=2018&endPeriod=2026&format=csv",
+   "version": "ILOSTAT API snapshot 2026-12-07 (rplumber.ilo.org, ILOSTAT API 1.1.0)",
+   "vintage_year": 2025
   }
  ],
  "units": "USD nominal",

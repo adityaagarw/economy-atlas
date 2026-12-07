@@ -3,7 +3,7 @@
 // read data through the query hooks; this object only feeds the imperative
 // render loop. Mutations are followed by explicit sigma.refresh()/redraws.
 
-import type { L0Tile, L1Tile, L2Tile, Lod, RegionCode } from "../types";
+import type { L0Tile, L1Tile, L2Tile, Lod, OccTile, RegionCode, WagesTile } from "../types";
 
 export interface L2Layout {
   /** World-space position of each domestic industry node. */
@@ -40,6 +40,7 @@ export interface RenderState {
   showEstimates: boolean;
   showTrade: boolean;
   showIO: boolean;
+  showOcc: boolean;
 
   reducedMotion: boolean;
   // hover (Atlas mousemove pick; drives the hover ring + tooltip)
@@ -50,6 +51,8 @@ export interface RenderState {
   l1: L1Tile | null;
   l2: L2Tile | null;
   l2Layout: L2Layout | null;
+  occ: OccTile | null;
+  wages: WagesTile | null;
 
   // precomputed value scales (max in current tiles)
   maxContinentGdp: number;
@@ -76,6 +79,7 @@ export const rs: RenderState = {
   showEstimates: true,
   showTrade: true,
   showIO: true,
+  showOcc: false,
 
   reducedMotion: false,
   hoverId: null,
@@ -84,6 +88,8 @@ export const rs: RenderState = {
   l1: null,
   l2: null,
   l2Layout: null,
+  occ: null,
+  wages: null,
 
   maxContinentGdp: 1,
   maxCountryGdp: 1,

@@ -16,11 +16,11 @@ import { regionColor, sectionColor, THEME } from "../palette";
 import { useStore } from "../store";
 import type { CountryNode, L2Tile, RegionCode } from "../types";
 import { cameraApi, registerCameraApi } from "../lib/cameraApi";
-import { clamp, easeInOutCubic, formatUsd, hexToRgba, lerp } from "../lib/format";
+import { clamp, easeInOutCubic, formatPeople, formatUsd, hexToRgba, lerp } from "../lib/format";
 import { framedFromWorld, graphY, pxPerWorldUnit, WORLD } from "../lib/geo";
-import { drawOver, drawUnder } from "../lib/overlay";
+import { drawOver, drawUnder, occPickAt } from "../lib/overlay";
 import { LOD_ENTER_ZOOM, LOD_EXIT_ZOOM, L2_RATIO, rs, type L2Layout } from "../lib/renderState";
-import { useL0, useL1, useL2 } from "../lib/tiles";
+import { useL0, useL1, useL2, useOcc, useWages } from "../lib/tiles";
 
 // ---------------------------------------------------------------------------
 // node display (sigma reducers)
@@ -126,6 +126,8 @@ export function Atlas() {
   const l1Query = useL1();
   const focusedIso3 = useStore((s) => s.focusedIso3);
   const l2Query = useL2(focusedIso3);
+  const occQuery = useOcc();
+  const wagesQuery = useWages();
   const lod = useStore((s) => s.lod);
   focusedIso3Ref.current = focusedIso3;
   const selectedId = useStore((s) => s.selectedId);
@@ -142,10 +144,29 @@ export function Atlas() {
     rs.showEstimates = filters.showEstimates;
     rs.showTrade = filters.showTrade;
     rs.showIO = filters.showIO;
+    rs.showOcc = filters.showOcc;
     rs.reducedMotion = reducedMotion;
     sigmaRef.current?.refresh();
     redrawRef.current();
   }, [filters, reducedMotion]);
+
+  useEffect(() => {
+    rs.occ = occQuery.data ?? null;
+    redrawRef.current();
+  }, [occQuery.data]);
+
+  // Mirror focus/lod into renderState: overlay draws (L2 occ stubs, L2 picks)
+  // read these every frame and the store is React-side only.
+  useEffect(() => {
+    rs.focusedIso3 = focusedIso3;
+    rs.lod = lod;
+    redrawRef.current();
+  }, [focusedIso3, lod]);
+
+  useEffect(() => {
+    rs.wages = wagesQuery.data ?? null;
+    redrawRef.current();
+  }, [wagesQuery.data]);
 
 
   function updateL2() {
@@ -455,6 +476,25 @@ export function Atlas() {
         const n = rs.l2.nodes.find((x) => x.id === id);
         return n ? { label: n.label, sub: `${formatUsd(n.va_usd)} value added` } : null;
       }
+      if (id.startsWith("occ:") && rs.occ) {
+        const [, iso3, code] = id.split(":");
+        const entry = rs.occ.countries.find((c) => c.iso3 === iso3);
+        const def = rs.occ.occupations.find((o) => o.code === code);
+        const share = entry?.by_occ.find((o) => o.occ_id === `occ:${code}`);
+        if (entry && def && share) {
+          const w = rs.wages?.countries
+            .find((c) => c.iso3 === iso3)
+            ?.by_occ.find((o) => o.occ_id === `occ:${code}`);
+          const wage =
+            w?.monthly_usd_ppp != null
+              ? ` · ${Math.round(w.monthly_usd_ppp).toLocaleString("en-US")} USD PPP/mo`
+              : "";
+          return {
+            label: def.label,
+            sub: `${formatPeople(share.persons)} · ${rs.occ.year} · ${share.pid}${wage}`,
+          };
+        }
+      }
       return null;
     };
     let hoverLast: string | null = null;
@@ -492,7 +532,7 @@ export function Atlas() {
       const rect = containerEl.getBoundingClientRect();
       const cx = e.clientX - rect.left;
       const cy = e.clientY - rect.top;
-      setHover(pickAt(cx, cy), cx, cy);
+      setHover(occPickAt(sigma, rs, cx, cy) ?? pickAt(cx, cy), cx, cy);
     };
     const onLeave = () => setHover(null, 0, 0);
     containerEl.addEventListener("mousemove", onMove);

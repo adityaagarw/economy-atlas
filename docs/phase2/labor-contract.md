@@ -11,7 +11,7 @@ empties beat fabrications. Reference year: latest ILOSTAT final year with data
 ```ts
 {
   year: number,                       // latest common ILOSTAT employment year
-  occupations: [                      // ISCO-08 major groups (9 incl. armed forces)
+  occupations: [                      // ISCO-08 major groups (10: codes 0-9, 0 = armed forces)
     { id: "occ:1", code: "1", label: "Managers", pid: string }
   ],
   countries: [                        // MVP country set (subset of l1), ordered by GDP

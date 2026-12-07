@@ -1,4 +1,4 @@
-"""Economy Atlas Phase 1 data pipeline - one-command runner.
+"""Economy Atlas data pipeline (phase 1 tiles + phase 2 labor layer) - one-command runner.
 
 Usage:  py pipeline/run.py
 
@@ -9,7 +9,7 @@ derived tables are cached as parquet keyed on source-file sha256.
 
 Outputs (repo-root tiles/):
   manifest.json  provenance.json  l0.json  l1.json  l2/<ISO3>.json (55)
-  search-index.json  checks.json
+  search-index.json  checks.json  occ.json  wages.json (optional, phase 2)
 
 After writing, the bundle is gated by `node scripts/verify-tiles.mjs tiles`
 (the independent contract validator) and, only on PASS, promoted to
@@ -30,6 +30,8 @@ import duckdb
 
 import baci
 import exio
+import ilo
+import labor
 import tiles
 import wdi
 from util import (TILES_DIR, WAREHOUSE_DIR, dump_json, utcnow_iso)
@@ -108,6 +110,21 @@ def main() -> int:
     }
     out = tiles.build(con, ctx)
 
+    # 5b. Phase 2 labor layer (ILOSTAT) -------------------------------------
+    log("ILOSTAT: fetching occupation/earnings flows ...")
+    ilo_data = ilo.fetch()
+    lab = labor.build(ctx, ilo_data, out["l2"])
+    out["occ"] = lab["occ"]
+    out["wages"] = lab["wages"]
+    out["prov"].update(lab["prov"])
+    out["checks"].update(lab["checks"])
+    out["checks"]["notes"].extend(lab["notes"])
+    out["manifest"]["sources"].extend(lab["sources"])
+    log(f"    occ: year {lab['occ']['year']}, "
+        f"{len(lab['occ']['countries'])}/{len(mvp)} countries, "
+        f"{len(lab['occ']['labor_supply'])} labor_supply edges; "
+        f"wages.json: {'included' if lab['wages'] else 'omitted'}")
+
     # 6. Provenance coverage assert ---------------------------------------------
     referenced = set()
 
@@ -123,6 +140,9 @@ def main() -> int:
                 walk(v)
 
     walk(out["l0"]); walk(out["l1"]); walk(out["l2"]); walk(out["checks"])
+    walk(out["occ"])
+    if out["wages"] is not None:
+        walk(out["wages"])
     unresolved = sorted(p for p in referenced if p not in out["prov"])
     assert not unresolved, f"unresolved pids: {unresolved}"
     coverage = 100.0 if referenced else 0.0
@@ -145,9 +165,13 @@ def main() -> int:
     dump_json(TILES_DIR / "l1.json", out["l1"])
     dump_json(TILES_DIR / "search-index.json", out["search"])
     dump_json(TILES_DIR / "checks.json", out["checks"])
+    dump_json(TILES_DIR / "occ.json", out["occ"])
+    if out["wages"] is not None:
+        dump_json(TILES_DIR / "wages.json", out["wages"])
     for iso3, tile in out["l2"].items():
         dump_json(TILES_DIR / "l2" / f"{iso3}.json", tile)
-    log(f"    wrote {len(out['l2'])} l2 files + 6 top-level tiles")
+    log(f"    wrote {len(out['l2'])} l2 files + 7 top-level tiles"
+        + (" + wages.json" if out["wages"] is not None else ""))
 
     # 8b. Contract gate + promote ---------------------------------------------
     # The dev server serves web/public/tiles; promote only when the independent
@@ -183,6 +207,10 @@ def main() -> int:
         f"${c['export_total_baci_usd'] / 1e12:.2f}T)")
     log(f"  EXIOBASE-covered       : {c['exiobase_covered_countries']} "
         f"of {c['country_count']}")
+    log(f"  occ coverage           : {c['occ_coverage_countries']} of "
+        f"{c['country_count']} countries ({len(c['occ_missing_countries'])} "
+        "missing, never imputed)")
+    log(f"  employment delta vs ILO modelled : {c['employment_delta_pct']}%")
     con.close()
     return 0
 

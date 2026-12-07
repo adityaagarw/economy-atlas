@@ -147,6 +147,99 @@ notes.push(`worst sector-sum country: ${worstSector.iso3} (${worstSector.delta.t
 notes.push(`l1 export total (recomputed): $${(exportTotal / 1e12).toFixed(2)} trn`);
 notes.push(`EXIOBASE-covered: ${exioCount}/${l2files.length}; fallback: ${l2files.length - exioCount}`);
 
+
+// ---------- occ.json (phase 2 labor contract, docs/phase2/labor-contract.md v1.0) ----------
+const occPath = join(dir, "occ.json");
+if (existsSync(occPath)) {
+  const occ = load("occ.json");
+  const l2ids = new Set();
+  for (const f of l2files) for (const n of load(`l2/${f}`).nodes) l2ids.add(n.id);
+  ok(typeof occ.year === "number", "occ.year missing");
+  const occIds = new Set((occ.occupations ?? []).map((o) => o.id));
+  ok(occIds.size >= 9, `occ occupations ${occIds.size} < 9`);
+  for (const o of occ.occupations ?? []) {
+    ok(o.id === `occ:${o.code}`, `occ id/code mismatch: ${o.id} vs ${o.code}`);
+    ok(typeof o.label === "string" && o.label.length > 0, `occ ${o.id} missing label`);
+    ok(pidKeys.has(o.pid), `occ ${o.id} pid unresolved: ${o.pid}`);
+  }
+  const gdpOrder = l1.nodes.map((n) => n.iso3);
+  const orderIdx = new Map(gdpOrder.map((iso3, i) => [iso3, i]));
+  let prevG = -1;
+  for (const c of occ.countries ?? []) {
+    ok(l1ids.has(`country:${c.iso3}`), `occ country not in MVP/l1: ${c.iso3}`);
+    ok(["ilo", "derived"].includes(c.coverage), `occ ${c.iso3}: bad coverage ${c.coverage}`);
+    ok(typeof c.total_persons === "number" && c.total_persons > 0, `occ ${c.iso3}: bad total_persons ${c.total_persons}`);
+    ok(pidKeys.has(c.pid), `occ ${c.iso3}: pid unresolved ${c.pid}`);
+    const oi = orderIdx.get(c.iso3);
+    ok(oi !== undefined && oi > prevG, `occ countries not in GDP order at ${c.iso3}`);
+    if (oi !== undefined) prevG = oi;
+    let sum = 0;
+    for (const o of c.by_occ ?? []) {
+      ok(occIds.has(o.occ_id), `occ ${c.iso3}: unknown occ_id ${o.occ_id}`);
+      ok(pidKeys.has(o.pid), `occ ${c.iso3}: by_occ pid unresolved ${o.pid}`);
+      ok(o.is_estimate === undefined || o.is_estimate === true, `occ ${c.iso3}: by_occ is_estimate must be true when present`);
+      sum += o.persons;
+    }
+    ok(
+      Math.abs(sum - c.total_persons) / Math.max(c.total_persons, 1) <= 0.01,
+      `by_occ sum ${c.iso3} off total by >1% (${sum} vs ${c.total_persons})`
+    );
+  }
+  for (const e of occ.labor_supply ?? []) {
+    ok(occIds.has(e.source), `labor_supply unknown source ${e.source}`);
+    ok(l2ids.has(e.target), `labor_supply target not in l2: ${e.target}`);
+    ok(pidKeys.has(e.pid), `labor_supply pid unresolved ${e.pid}`);
+    ok(typeof e.is_estimate === "boolean", `labor_supply is_estimate missing for ${e.source}->${e.target}`);
+    ok(typeof e.persons === "number" && e.persons > 0, `labor_supply bad persons for ${e.source}->${e.target}`);
+    ok(typeof e.year === "number", `labor_supply bad year for ${e.source}->${e.target}`);
+  }
+  // checks.json labor block vs recomputation
+  const totalEmp = (occ.countries ?? []).reduce((a, c) => a + c.total_persons, 0);
+  ok(checks.employment_total_persons === totalEmp,
+    `checks.employment_total_persons ${checks.employment_total_persons} != recomputed ${totalEmp}`);
+  ok(checks.occ_coverage_countries === (occ.countries ?? []).length,
+    "checks.occ_coverage_countries != occ.countries.length");
+  const occSet = new Set((occ.countries ?? []).map((c) => c.iso3));
+  const missingExpected = gdpOrder.filter((i) => !occSet.has(i));
+  ok(JSON.stringify(checks.occ_missing_countries ?? []) === JSON.stringify(missingExpected),
+    "checks.occ_missing_countries != recomputed missing list");
+  if (checks.ilo_published_total_persons != null && checks.employment_delta_pct != null) {
+    const delta = (totalEmp - checks.ilo_published_total_persons)
+      / checks.ilo_published_total_persons * 100;
+    ok(Math.abs(delta - checks.employment_delta_pct) < 0.001,
+      `checks.employment_delta_pct ${checks.employment_delta_pct} != recomputed ${delta.toFixed(4)}`);
+    if (Math.abs(checks.employment_delta_pct) > 5)
+      ok((checks.notes ?? []).some((n) => String(n).includes("FLAG")),
+        "employment delta >5% target but no FLAG in checks notes");
+    const flag = Math.abs(checks.employment_delta_pct) > 5
+      ? " (FLAG: >5% target; definition/method difference between series)" : "";
+    notes.push(`employment vs ILO modelled headline: ${checks.employment_delta_pct.toFixed(2)}% delta${flag}`);
+  }
+  const estEdges = (occ.labor_supply ?? []).filter((e) => e.is_estimate).length;
+  notes.push(`occ coverage: ${occ.countries?.length ?? 0} countries (${occ.year}); labor_supply ${(occ.labor_supply ?? []).length} edges (${estEdges} imputed)`);
+} else {
+  notes.push("occ.json absent (labor layer not generated)");
+}
+
+// ---------- wages.json (optional phase 2 file) ----------
+if (existsSync(join(dir, "wages.json"))) {
+  const w = load("wages.json");
+  const hasOcc = existsSync(occPath);
+  const occIdsW = hasOcc ? new Set(load("occ.json").occupations.map((o) => o.id)) : null;
+  ok(typeof w.year === "number", "wages.year missing");
+  for (const c of w.countries ?? []) {
+    ok(l1ids.has(`country:${c.iso3}`), `wages country not in l1: ${c.iso3}`);
+    ok(typeof c.year === "number", `wages ${c.iso3}: bad year`);
+    for (const e of [c.total, ...(c.by_occ ?? [])].filter(Boolean)) {
+      ok(pidKeys.has(e.pid), `wages ${c.iso3}: pid unresolved ${e.pid}`);
+      for (const k of ["monthly_lcu", "monthly_usd_ppp"])
+        ok(e[k] === null || (typeof e[k] === "number" && e[k] >= 0), `wages ${c.iso3}: bad ${k}`);
+      if (e.occ_id !== undefined)
+        ok(occIdsW === null || occIdsW.has(e.occ_id), `wages ${c.iso3}: unknown occ_id ${e.occ_id}`);
+    }
+  }
+  notes.push(`wages.json: ${(w.countries ?? []).length} countries with earnings data`);
+}
 report();
 
 function report() {

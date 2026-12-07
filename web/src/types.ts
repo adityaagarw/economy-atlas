@@ -17,6 +17,59 @@ export interface ProvenanceRecord {
 }
 export type ProvenanceTable = Record<string, ProvenanceRecord>;
 
+// ---- occ.json (phase 2 labor contract v1.0) ---------------------------------
+export interface OccDefinition {
+  id: string;
+  code: string;
+  label: string;
+  pid: string;
+}
+export interface OccShare {
+  occ_id: string;
+  persons: number;
+  pid: string;
+  is_estimate?: boolean;
+}
+export interface OccCountryEntry {
+  iso3: string;
+  total_persons: number;
+  pid: string;
+  by_occ: OccShare[];
+  coverage: "ilo" | "derived";
+}
+export interface LaborSupplyEdge {
+  source: string;
+  target: string;
+  persons: number;
+  year: number;
+  pid: string;
+  is_estimate: boolean;
+}
+export interface OccTile {
+  year: number;
+  occupations: OccDefinition[];
+  countries: OccCountryEntry[];
+  labor_supply: LaborSupplyEdge[];
+}
+
+// ---- wages.json (phase 2 labor contract; optional tile) ---------------------
+export interface WageShare {
+  occ_id: string;
+  monthly_lcu: number | null;
+  monthly_usd_ppp: number | null;
+  pid: string;
+}
+export interface WageCountryEntry {
+  iso3: string;
+  year: number;
+  total?: number;
+  by_occ: WageShare[];
+}
+export interface WagesTile {
+  year: number;
+  countries: WageCountryEntry[];
+}
+
 // ---- l0.json (§4) -----------------------------------------------------------
 export interface ContinentNode {
   id: string; // "continent:<CODE>"
@@ -167,4 +220,10 @@ export interface Checks {
   exiobase_covered_countries: number;
   notes: string[];
   fixture?: boolean;
+  // phase 2 labor contract (optional until the labor layer ships)
+  employment_total_persons?: number;
+  ilo_published_total_persons?: number;
+  employment_delta_pct?: number;
+  occ_coverage_countries?: number;
+  occ_missing_countries?: string[];
 }

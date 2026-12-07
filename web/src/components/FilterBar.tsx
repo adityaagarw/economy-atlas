@@ -3,11 +3,13 @@
 
 import { REGION_CODES, REGION_COLORS, REGION_LABELS } from "../palette";
 import { useStore } from "../store";
+import { useOcc } from "../lib/tiles";
 
 export function FilterBar() {
   const filters = useStore((s) => s.filters);
   const toggleRegion = useStore((s) => s.toggleRegion);
   const setFilters = useStore((s) => s.setFilters);
+  const occQuery = useOcc();
 
   return (
     <div className="filterbar" role="group" aria-label="Map filters">
@@ -50,6 +52,21 @@ export function FilterBar() {
         />
         IO flows (L2)
       </label>
+      <label className="filter-toggle">
+        <input
+          type="checkbox"
+          checked={filters.showOcc}
+          onChange={(e) => setFilters({ showOcc: e.target.checked })}
+        />
+        Occupations (L1+)
+      </label>
+      {occQuery.error &&
+        "status" in occQuery.error &&
+        occQuery.error.status === 404 && (
+          <span className="filter-note" role="status">
+            no occupation data yet
+          </span>
+        )}
     </div>
   );
 }

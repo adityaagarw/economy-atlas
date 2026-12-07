@@ -97,3 +97,23 @@ export const ISIC_SECTION_LABELS: Record<string, string> = {
   SRV: "Services (WDI NV.SRV)",
   "*": "Other sections",
 };
+
+// ---- ISCO-08 major-group colors (phase 2 labor contract) --------------------
+// Okabe-Ito + Tol brights brightened for dark theme; consecutive majors get
+// maximally distinct hues. Fallback: muted.
+const OCC_COLORS: Record<string, string> = {
+  "0": "#BB77EE", // armed forces (ISCO major 0)
+  "1": "#E69F00",
+  "2": "#56B4E9",
+  "3": "#009E73",
+  "4": "#CC79A7",
+  "5": "#F0E442",
+  "6": "#0072B2",
+  "7": "#D55E00",
+  "8": "#BBBBBB",
+  "9": "#AA3377",
+};
+
+export function occColor(code: string): string {
+  return OCC_COLORS[code] ?? FALLBACK_COLOR;
+}

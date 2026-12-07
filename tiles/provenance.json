@@ -24,7 +24,7 @@
   "dataset": "continent aggregation of WDI GDP/population + BACI exports",
   "derivation": "gdp_usd = sum of member MVP countries' WDI 2023 GDP; pop = sum of member populations; lat/lon = GDP-weighted centroid of member centroids; edges = BACI pair exports summed by continent pair (inter-continental only, MVP members); continent mapping: pipeline/xwalk/continent.tsv (UN M49 conventions)",
   "license": "MIT (pipeline code); underlying data licenses apply",
-  "retrieved_at": "2026-12-06",
+  "retrieved_at": "2026-12-07",
   "source": "EconomyAtlas pipeline (derived)",
   "url": "https://github.com/adityaagarw/EconomyAtlas",
   "version": "0.1.0",
@@ -34,7 +34,7 @@
   "dataset": "country node assembly (WDI GDP/pop + WDI centroid + sector ring)",
   "derivation": "gdp_usd/pop from WDI 2023; lat/lon from WDI country metadata; sector ring: EXIOBASE ISIC sections where covered, WDI NV.AGR/NV.IND/NV.SRV fallback otherwise (+ '*' rest aggregate when positive)",
   "license": "MIT (pipeline code); underlying data licenses apply",
-  "retrieved_at": "2026-12-06",
+  "retrieved_at": "2026-12-07",
   "source": "EconomyAtlas pipeline (derived)",
   "url": "https://github.com/adityaagarw/EconomyAtlas",
   "version": "0.1.0",
@@ -55,7 +55,7 @@
   "dataset": "WDI sector rest aggregate for fallback countries",
   "derivation": "rest segment = WDI GDP 2023 - (NV.AGR.TOTL.CD + NV.IND.TOTL.CD + NV.SRV.TOTL.CD); emitted only when positive; covers taxes on products, statistical discrepancy and activity outside the three NV aggregates",
   "license": "MIT (pipeline code); underlying data licenses apply",
-  "retrieved_at": "2026-12-06",
+  "retrieved_at": "2026-12-07",
   "source": "EconomyAtlas pipeline (derived)",
   "url": "https://github.com/adityaagarw/EconomyAtlas",
   "version": "0.1.0",
@@ -102,6 +102,126 @@
   "url": "https://zenodo.org/records/23039074",
   "version": "3.11.2 (released September 2026)",
   "year": 2023
+ },
+ "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2020:monthly-earnings": {
+  "dataset": "ILOSTAT DF_EAR_EMTA_SEX_OCU_CUR_NB_A - Average monthly earnings of employees by sex, occupation and currency (LCU / USD / USD PPP)",
+  "derivation": "SEX_T average monthly earnings of employees by ISCO-08 major group, 2020; local currency (CUR_TYPE_LCU) and USD PPP (CUR_TYPE_PPP) as published by ILOSTAT. Employees scope; gross earnings concept per ILOSTAT earnings definitions.",
+  "license": "CC BY 4.0 (ILO Open Access policy, IGDS 607, effective 2023-05-03; https://www.ilo.org/rights-and-permissions) - attribution to ILOSTAT required",
+  "retrieved_at": "2026-12-07",
+  "source": "ILOSTAT (International Labour Organization)",
+  "url": "https://rplumber.ilo.org/sdmx/v2/data/dataflow/ILO/EAR_EMTA_SEX_OCU_CUR_NB_A/1.0?startPeriod=2018&endPeriod=2026&format=csv",
+  "version": "database vintage as accessed 2026-12-07; per-country source vintages vary (SOURCE column)",
+  "year": 2020
+ },
+ "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2021:monthly-earnings": {
+  "dataset": "ILOSTAT DF_EAR_EMTA_SEX_OCU_CUR_NB_A - Average monthly earnings of employees by sex, occupation and currency (LCU / USD / USD PPP)",
+  "derivation": "SEX_T average monthly earnings of employees by ISCO-08 major group, 2021; local currency (CUR_TYPE_LCU) and USD PPP (CUR_TYPE_PPP) as published by ILOSTAT. Employees scope; gross earnings concept per ILOSTAT earnings definitions.",
+  "license": "CC BY 4.0 (ILO Open Access policy, IGDS 607, effective 2023-05-03; https://www.ilo.org/rights-and-permissions) - attribution to ILOSTAT required",
+  "retrieved_at": "2026-12-07",
+  "source": "ILOSTAT (International Labour Organization)",
+  "url": "https://rplumber.ilo.org/sdmx/v2/data/dataflow/ILO/EAR_EMTA_SEX_OCU_CUR_NB_A/1.0?startPeriod=2018&endPeriod=2026&format=csv",
+  "version": "database vintage as accessed 2026-12-07; per-country source vintages vary (SOURCE column)",
+  "year": 2021
+ },
+ "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2022:monthly-earnings": {
+  "dataset": "ILOSTAT DF_EAR_EMTA_SEX_OCU_CUR_NB_A - Average monthly earnings of employees by sex, occupation and currency (LCU / USD / USD PPP)",
+  "derivation": "SEX_T average monthly earnings of employees by ISCO-08 major group, 2022; local currency (CUR_TYPE_LCU) and USD PPP (CUR_TYPE_PPP) as published by ILOSTAT. Employees scope; gross earnings concept per ILOSTAT earnings definitions.",
+  "license": "CC BY 4.0 (ILO Open Access policy, IGDS 607, effective 2023-05-03; https://www.ilo.org/rights-and-permissions) - attribution to ILOSTAT required",
+  "retrieved_at": "2026-12-07",
+  "source": "ILOSTAT (International Labour Organization)",
+  "url": "https://rplumber.ilo.org/sdmx/v2/data/dataflow/ILO/EAR_EMTA_SEX_OCU_CUR_NB_A/1.0?startPeriod=2018&endPeriod=2026&format=csv",
+  "version": "database vintage as accessed 2026-12-07; per-country source vintages vary (SOURCE column)",
+  "year": 2022
+ },
+ "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2024:monthly-earnings": {
+  "dataset": "ILOSTAT DF_EAR_EMTA_SEX_OCU_CUR_NB_A - Average monthly earnings of employees by sex, occupation and currency (LCU / USD / USD PPP)",
+  "derivation": "SEX_T average monthly earnings of employees by ISCO-08 major group, 2024; local currency (CUR_TYPE_LCU) and USD PPP (CUR_TYPE_PPP) as published by ILOSTAT. Employees scope; gross earnings concept per ILOSTAT earnings definitions.",
+  "license": "CC BY 4.0 (ILO Open Access policy, IGDS 607, effective 2023-05-03; https://www.ilo.org/rights-and-permissions) - attribution to ILOSTAT required",
+  "retrieved_at": "2026-12-07",
+  "source": "ILOSTAT (International Labour Organization)",
+  "url": "https://rplumber.ilo.org/sdmx/v2/data/dataflow/ILO/EAR_EMTA_SEX_OCU_CUR_NB_A/1.0?startPeriod=2018&endPeriod=2026&format=csv",
+  "version": "database vintage as accessed 2026-12-07; per-country source vintages vary (SOURCE column)",
+  "year": 2024
+ },
+ "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings": {
+  "dataset": "ILOSTAT DF_EAR_EMTA_SEX_OCU_CUR_NB_A - Average monthly earnings of employees by sex, occupation and currency (LCU / USD / USD PPP)",
+  "derivation": "SEX_T average monthly earnings of employees by ISCO-08 major group, 2025; local currency (CUR_TYPE_LCU) and USD PPP (CUR_TYPE_PPP) as published by ILOSTAT. Employees scope; gross earnings concept per ILOSTAT earnings definitions.",
+  "license": "CC BY 4.0 (ILO Open Access policy, IGDS 607, effective 2023-05-03; https://www.ilo.org/rights-and-permissions) - attribution to ILOSTAT required",
+  "retrieved_at": "2026-12-07",
+  "source": "ILOSTAT (International Labour Organization)",
+  "url": "https://rplumber.ilo.org/sdmx/v2/data/dataflow/ILO/EAR_EMTA_SEX_OCU_CUR_NB_A/1.0?startPeriod=2018&endPeriod=2026&format=csv",
+  "version": "database vintage as accessed 2026-12-07; per-country source vintages vary (SOURCE column)",
+  "year": 2025
+ },
+ "ilo:DF_EMP_TEMP_ECO_OCU_NB_A:2021:measured": {
+  "dataset": "ILOSTAT DF_EMP_TEMP_ECO_OCU_NB_A - Employment by economic activity and occupation (thousands), ISCO-08 major groups x ISIC Rev.4 sections / ILO sectors",
+  "derivation": "Measured occupation x industry employment (thousands x 1000): ISCO-08 major group x ISIC Rev.4 section edges target l2 industry nodes directly; for IRQ the l2 ring uses WDI fallback sectors, so ILOSTAT ECO_SECTOR_AGR/IND/SER map onto l2 nodes AGR/IND/SRV. Each country at its latest published cross-tab year (2021 here).",
+  "license": "CC BY 4.0 (ILO Open Access policy, IGDS 607, effective 2023-05-03; https://www.ilo.org/rights-and-permissions) - attribution to ILOSTAT required",
+  "retrieved_at": "2026-12-07",
+  "source": "ILOSTAT (International Labour Organization)",
+  "url": "https://rplumber.ilo.org/sdmx/v2/data/dataflow/ILO/EMP_TEMP_ECO_OCU_NB_A/1.0?startPeriod=2021&endPeriod=2026&format=csv",
+  "version": "database vintage as accessed 2026-12-07; per-country source vintages vary (SOURCE column)",
+  "year": 2021
+ },
+ "ilo:DF_EMP_TEMP_ECO_OCU_NB_A:2023:measured": {
+  "dataset": "ILOSTAT DF_EMP_TEMP_ECO_OCU_NB_A - Employment by economic activity and occupation (thousands), ISCO-08 major groups x ISIC Rev.4 sections / ILO sectors",
+  "derivation": "Measured occupation x industry employment (thousands x 1000): ISCO-08 major group x ISIC Rev.4 section edges target l2 industry nodes directly; for no fallback-ring countries the l2 ring uses WDI fallback sectors, so ILOSTAT ECO_SECTOR_AGR/IND/SER map onto l2 nodes AGR/IND/SRV. Each country at its latest published cross-tab year (2023 here).",
+  "license": "CC BY 4.0 (ILO Open Access policy, IGDS 607, effective 2023-05-03; https://www.ilo.org/rights-and-permissions) - attribution to ILOSTAT required",
+  "retrieved_at": "2026-12-07",
+  "source": "ILOSTAT (International Labour Organization)",
+  "url": "https://rplumber.ilo.org/sdmx/v2/data/dataflow/ILO/EMP_TEMP_ECO_OCU_NB_A/1.0?startPeriod=2021&endPeriod=2026&format=csv",
+  "version": "database vintage as accessed 2026-12-07; per-country source vintages vary (SOURCE column)",
+  "year": 2023
+ },
+ "ilo:DF_EMP_TEMP_ECO_OCU_NB_A:2024:measured": {
+  "dataset": "ILOSTAT DF_EMP_TEMP_ECO_OCU_NB_A - Employment by economic activity and occupation (thousands), ISCO-08 major groups x ISIC Rev.4 sections / ILO sectors",
+  "derivation": "Measured occupation x industry employment (thousands x 1000): ISCO-08 major group x ISIC Rev.4 section edges target l2 industry nodes directly; for BGD, EGY, IRN, ISR, PHL, VNM the l2 ring uses WDI fallback sectors, so ILOSTAT ECO_SECTOR_AGR/IND/SER map onto l2 nodes AGR/IND/SRV. Each country at its latest published cross-tab year (2024 here).",
+  "license": "CC BY 4.0 (ILO Open Access policy, IGDS 607, effective 2023-05-03; https://www.ilo.org/rights-and-permissions) - attribution to ILOSTAT required",
+  "retrieved_at": "2026-12-07",
+  "source": "ILOSTAT (International Labour Organization)",
+  "url": "https://rplumber.ilo.org/sdmx/v2/data/dataflow/ILO/EMP_TEMP_ECO_OCU_NB_A/1.0?startPeriod=2021&endPeriod=2026&format=csv",
+  "version": "database vintage as accessed 2026-12-07; per-country source vintages vary (SOURCE column)",
+  "year": 2024
+ },
+ "ilo:DF_EMP_TEMP_ECO_OCU_NB_A:2025:measured": {
+  "dataset": "ILOSTAT DF_EMP_TEMP_ECO_OCU_NB_A - Employment by economic activity and occupation (thousands), ISCO-08 major groups x ISIC Rev.4 sections / ILO sectors",
+  "derivation": "Measured occupation x industry employment (thousands x 1000): ISCO-08 major group x ISIC Rev.4 section edges target l2 industry nodes directly; for ARE, ARG, CHL, COL, HKG, NGA, PAK, PER, SGP, THA the l2 ring uses WDI fallback sectors, so ILOSTAT ECO_SECTOR_AGR/IND/SER map onto l2 nodes AGR/IND/SRV. Each country at its latest published cross-tab year (2025 here).",
+  "license": "CC BY 4.0 (ILO Open Access policy, IGDS 607, effective 2023-05-03; https://www.ilo.org/rights-and-permissions) - attribution to ILOSTAT required",
+  "retrieved_at": "2026-12-07",
+  "source": "ILOSTAT (International Labour Organization)",
+  "url": "https://rplumber.ilo.org/sdmx/v2/data/dataflow/ILO/EMP_TEMP_ECO_OCU_NB_A/1.0?startPeriod=2021&endPeriod=2026&format=csv",
+  "version": "database vintage as accessed 2026-12-07; per-country source vintages vary (SOURCE column)",
+  "year": 2025
+ },
+ "ilo:DF_EMP_TEMP_SEX_OCU_NB_A:2025:by-occ": {
+  "dataset": "ILOSTAT DF_EMP_TEMP_SEX_OCU_NB_A - Employment by sex and occupation (thousands), ILO-harmonized national sources, ISCO-08 major groups",
+  "derivation": "SEX_T x OCU_ISCO08_0..9 employment (thousands x 1000) for 2025. Residual = total - sum(published majors); where ILOSTAT publishes the X ('Not elsewhere classified') cell it equals that cell, folded into the largest major group per contract; per-country X shares >0.5% listed in checks notes.",
+  "license": "CC BY 4.0 (ILO Open Access policy, IGDS 607, effective 2023-05-03; https://www.ilo.org/rights-and-permissions) - attribution to ILOSTAT required",
+  "retrieved_at": "2026-12-07",
+  "source": "ILOSTAT (International Labour Organization)",
+  "url": "https://rplumber.ilo.org/sdmx/v2/data/dataflow/ILO/EMP_TEMP_SEX_OCU_NB_A/1.0?startPeriod=2019&endPeriod=2026&format=csv",
+  "version": "database vintage as accessed 2026-12-07; per-country source vintages vary (SOURCE column)",
+  "year": 2025
+ },
+ "ilo:DF_EMP_TEMP_SEX_OCU_NB_A:2025:total": {
+  "dataset": "ILOSTAT DF_EMP_TEMP_SEX_OCU_NB_A - Employment by sex and occupation (thousands), ILO-harmonized national sources, ISCO-08 major groups",
+  "derivation": "SEX_T x OCU_ISCO08_TOTAL employment (thousands x 1000) for 2025, MVP countries passing the contract's reconciliation gate.",
+  "license": "CC BY 4.0 (ILO Open Access policy, IGDS 607, effective 2023-05-03; https://www.ilo.org/rights-and-permissions) - attribution to ILOSTAT required",
+  "retrieved_at": "2026-12-07",
+  "source": "ILOSTAT (International Labour Organization)",
+  "url": "https://rplumber.ilo.org/sdmx/v2/data/dataflow/ILO/EMP_TEMP_SEX_OCU_NB_A/1.0?startPeriod=2019&endPeriod=2026&format=csv",
+  "version": "database vintage as accessed 2026-12-07; per-country source vintages vary (SOURCE column)",
+  "year": 2025
+ },
+ "ilo:isco08-majors:defs": {
+  "dataset": "ILOSTAT DF_EMP_TEMP_SEX_OCU_NB_A - Employment by sex and occupation (thousands), ILO-harmonized national sources, ISCO-08 major groups",
+  "derivation": "ISCO-08 major-group definitions; labels as published by ILOSTAT in the flow's OCU_LABEL (codelist CL_OCU_ISCO08).",
+  "license": "CC BY 4.0 (ILO Open Access policy, IGDS 607, effective 2023-05-03; https://www.ilo.org/rights-and-permissions) - attribution to ILOSTAT required",
+  "retrieved_at": "2026-12-07",
+  "source": "ILOSTAT (International Labour Organization)",
+  "url": "https://rplumber.ilo.org/sdmx/v2/data/dataflow/ILO/EMP_TEMP_SEX_OCU_NB_A/1.0?startPeriod=2019&endPeriod=2026&format=csv",
+  "version": "CL_OCU_ISCO08 as served in the flow metadata, accessed 2026-12-07",
+  "year": 2025
  },
  "wdi:NV.AGR.TOTL.CD:2023": {
   "dataset": "WDI NV.AGR.TOTL.CD - Agriculture, forestry, and fishing, value added (current US$)",

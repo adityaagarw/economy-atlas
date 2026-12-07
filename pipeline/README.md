@@ -1,7 +1,10 @@
-# Economy Atlas — Phase 1 data pipeline
+# Economy Atlas — data pipeline (Phase 1 tiles + Phase 2 labor layer)
 
 Builds the zoomable world-economy tiles (`tiles/` at repo root) per
-`docs/phase1/tile-contract.md` v1.0. Reference year **2023**, units **USD nominal**.
+`docs/phase1/tile-contract.md` v1.0 (reference year **2023**, units **USD
+nominal**) and the Phase 2 labor overlay per `docs/phase2/labor-contract.md`
+v1.0 (`occ.json` + optional `wages.json`; reference year = latest ILOSTAT
+year with data, not forced to 2023).
 
 ## One-command refresh
 
@@ -43,6 +46,8 @@ pipeline/
   baci.py           CEPII BACI trade adapter
   exio.py           EXIOBASE MRIO adapter
   tiles.py          tile assembly + checks (contract v1.0)
+  ilo.py            ILOSTAT adapter (Phase 2 labor flows, cache-aware)
+  labor.py          labor tile assembly (occ.json / wages.json, contract v1.0)
   xwalk/
     continent.tsv       ISO3 -> 6-continent map (UN M49 conventions, committed)
     exiobase_isic.tsv   EXIOBASE-3 activity -> ISIC Rev.4 section crosswalk (committed)
@@ -63,6 +68,7 @@ cache/
   exio/IOT_2023_ixi.zip                                      EXIOBASE 2023 IOT (~302 MB)
   exio/derived/exio_x|exio_va|exio_sec_flow.parquet          keyed on zip sha256
   ecb/EXR_A_USD_EUR_2022_2024.csv                            ECB annual average rate
+  ilo/EMP_TEMP_SEX_OCU_NB_A_2019_2026.csv   ILOSTAT flow CSVs (+ 4 more flows)
 ```
 
 Each cached artifact has a `<name>.meta.json` sidecar with `url`, `retrieved_at`,
@@ -100,6 +106,24 @@ converted to USD at the ECB 2023 annual average reference rate
 flagged provisional in the Zenodo record; recent EXIOBASE years incorporate
 now-casting (noted in provenance).
 
+**ILOSTAT (`ilo.py` + `labor.py`, Phase 2)** — the ILOSTAT public API at
+`rplumber.ilo.org` (ILOSTAT API 1.1.0, a proxy over the ILOSTAT SDMX database;
+the `sdmx.ilo.org` NSI service collapses wildcard/keyless queries to the last
+observation per series, so the proxy with explicit `startPeriod`/`endPeriod`
+windowing is used). Five flows, cached as CSV: employment by ISCO-08 major
+group (`EMP_TEMP_SEX_OCU_NB_A`), the occupation x industry cross-tab
+(`EMP_TEMP_ECO_OCU_NB_A`), ILO modelled estimates (`EMP_2EMP_SEX_AGE_NB_A`,
+checks headline comparison only), average monthly earnings by occupation and
+currency (`EAR_EMTA_SEX_OCU_CUR_NB_A`), and sector employment for the
+contract's imputation fallback (`EMP_TEMP_SEX_ECO_NB_A`). `labor.py`
+assembles `occ.json` (+ `wages.json` when the earnings series has coverage):
+reference year = latest year with published total employment (2025 on the
+2026-12 access); countries are included or listed in `occ_missing_countries`,
+never imputed; the X "not elsewhere classified" residual is folded into the
+largest major group per contract; `labor_supply` edges are measured wherever
+the cross-tab exists (each at its country's latest published year) and only
+fall back to the contract's global-share-matrix imputation otherwise.
+
 **Crosswalks (`xwalk/`)** — `continent.tsv` maps each MVP country to one of six
 continents per UN M49 conventions (documented in the file header).
 `exiobase_isic.tsv` maps the 163 EXIOBASE-3 activities to ISIC Rev.4 sections:
@@ -122,7 +146,9 @@ when positive.
 
 > Data: World Bank WDI (free, attribution required); CEPII BACI v202601
 > (Etalab Open Licence 2.0); EXIOBASE 3 v3.11.2 (Zenodo record 23039074, customized
-> CC-BY-SA-NC derivative, non-commercial); ECB euro reference exchange rates (attribution).
+> CC-BY-SA-NC derivative, non-commercial); ECB euro reference exchange rates (attribution);
+> ILOSTAT / International Labour Organization (CC BY 4.0, ILO Open Access policy
+> IGDS 607; attribution required).
 > Built with the Economy Atlas pipeline. Non-commercial use only (EXIOBASE license).
 
 The full per-source license strings are in `tiles/manifest.json` (`sources[].license`)

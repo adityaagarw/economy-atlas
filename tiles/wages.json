@@ -1,0 +1,2969 @@
+{
+ "countries": [
+  {
+   "by_occ": [
+    {
+     "monthly_lcu": 10342.45,
+     "monthly_usd_ppp": 10342.45,
+     "occ_id": "occ:1",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 8638.15,
+     "monthly_usd_ppp": 8638.15,
+     "occ_id": "occ:2",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 6509.18,
+     "monthly_usd_ppp": 6509.18,
+     "occ_id": "occ:3",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 4486.98,
+     "monthly_usd_ppp": 4486.98,
+     "occ_id": "occ:4",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 3698.8,
+     "monthly_usd_ppp": 3698.8,
+     "occ_id": "occ:5",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 3565.18,
+     "monthly_usd_ppp": 3565.18,
+     "occ_id": "occ:6",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 5381.99,
+     "monthly_usd_ppp": 5381.99,
+     "occ_id": "occ:7",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 4735.72,
+     "monthly_usd_ppp": 4735.72,
+     "occ_id": "occ:8",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 3623.48,
+     "monthly_usd_ppp": 3623.48,
+     "occ_id": "occ:9",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    }
+   ],
+   "iso3": "USA",
+   "total": {
+    "monthly_lcu": 6272.93,
+    "monthly_usd_ppp": 6272.93,
+    "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+   },
+   "year": 2025
+  },
+  {
+   "by_occ": [
+    {
+     "monthly_lcu": 4677.99,
+     "monthly_usd_ppp": 6503.78,
+     "occ_id": "occ:0",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2022:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 8800.16,
+     "monthly_usd_ppp": 12234.82,
+     "occ_id": "occ:1",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2022:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 6012.28,
+     "monthly_usd_ppp": 8358.84,
+     "occ_id": "occ:2",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2022:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 4532.11,
+     "monthly_usd_ppp": 6300.97,
+     "occ_id": "occ:3",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2022:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 3803.98,
+     "monthly_usd_ppp": 5288.65,
+     "occ_id": "occ:4",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2022:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 2769.43,
+     "monthly_usd_ppp": 3850.32,
+     "occ_id": "occ:5",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2022:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 3149.85,
+     "monthly_usd_ppp": 4379.22,
+     "occ_id": "occ:6",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2022:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 3933.74,
+     "monthly_usd_ppp": 5469.06,
+     "occ_id": "occ:7",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2022:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 3678.86,
+     "monthly_usd_ppp": 5114.7,
+     "occ_id": "occ:8",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2022:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 2354.43,
+     "monthly_usd_ppp": 3273.34,
+     "occ_id": "occ:9",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2022:monthly-earnings"
+    }
+   ],
+   "iso3": "DEU",
+   "total": {
+    "monthly_lcu": 4412.67,
+    "monthly_usd_ppp": 6134.91,
+    "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2022:monthly-earnings"
+   },
+   "year": 2022
+  },
+  {
+   "by_occ": [
+    {
+     "monthly_lcu": 50472.87,
+     "monthly_usd_ppp": 2544.13,
+     "occ_id": "occ:1",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 38297.88,
+     "monthly_usd_ppp": 1930.44,
+     "occ_id": "occ:2",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 26151.55,
+     "monthly_usd_ppp": 1318.19,
+     "occ_id": "occ:3",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 24252.18,
+     "monthly_usd_ppp": 1222.45,
+     "occ_id": "occ:4",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 15574.58,
+     "monthly_usd_ppp": 785.05,
+     "occ_id": "occ:5",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 13145.09,
+     "monthly_usd_ppp": 662.59,
+     "occ_id": "occ:6",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 16824.51,
+     "monthly_usd_ppp": 848.06,
+     "occ_id": "occ:7",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 17328.96,
+     "monthly_usd_ppp": 873.48,
+     "occ_id": "occ:8",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 11529.9,
+     "monthly_usd_ppp": 581.18,
+     "occ_id": "occ:9",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    }
+   ],
+   "iso3": "IND",
+   "total": {
+    "monthly_lcu": 22219.99,
+    "monthly_usd_ppp": 1120.02,
+    "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+   },
+   "year": 2025
+  },
+  {
+   "by_occ": [
+    {
+     "monthly_lcu": 4977.91,
+     "monthly_usd_ppp": 7095.8,
+     "occ_id": "occ:0",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 4576.21,
+     "monthly_usd_ppp": 6523.19,
+     "occ_id": "occ:1",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 3870.99,
+     "monthly_usd_ppp": 5517.93,
+     "occ_id": "occ:2",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 3167.99,
+     "monthly_usd_ppp": 4515.83,
+     "occ_id": "occ:3",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 2280.33,
+     "monthly_usd_ppp": 3250.52,
+     "occ_id": "occ:4",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 1953.37,
+     "monthly_usd_ppp": 2784.45,
+     "occ_id": "occ:5",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 2151.67,
+     "monthly_usd_ppp": 3067.12,
+     "occ_id": "occ:6",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 2973.69,
+     "monthly_usd_ppp": 4238.87,
+     "occ_id": "occ:7",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 2732.59,
+     "monthly_usd_ppp": 3895.19,
+     "occ_id": "occ:8",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 1503.75,
+     "monthly_usd_ppp": 2143.53,
+     "occ_id": "occ:9",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    }
+   ],
+   "iso3": "GBR",
+   "total": {
+    "monthly_lcu": 3156.79,
+    "monthly_usd_ppp": 4499.88,
+    "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+   },
+   "year": 2025
+  },
+  {
+   "by_occ": [
+    {
+     "monthly_lcu": 2872.91,
+     "monthly_usd_ppp": 3922.06,
+     "occ_id": "occ:0",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 3717.34,
+     "monthly_usd_ppp": 5074.86,
+     "occ_id": "occ:1",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 3020.21,
+     "monthly_usd_ppp": 4123.15,
+     "occ_id": "occ:2",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 2171.1,
+     "monthly_usd_ppp": 2963.95,
+     "occ_id": "occ:3",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 1859.53,
+     "monthly_usd_ppp": 2538.61,
+     "occ_id": "occ:4",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 1563.29,
+     "monthly_usd_ppp": 2134.19,
+     "occ_id": "occ:5",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 1517.51,
+     "monthly_usd_ppp": 2071.68,
+     "occ_id": "occ:6",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 2030.16,
+     "monthly_usd_ppp": 2771.55,
+     "occ_id": "occ:7",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 1961.45,
+     "monthly_usd_ppp": 2677.75,
+     "occ_id": "occ:8",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 1332.87,
+     "monthly_usd_ppp": 1819.61,
+     "occ_id": "occ:9",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    }
+   ],
+   "iso3": "FRA",
+   "total": {
+    "monthly_lcu": 2258.73,
+    "monthly_usd_ppp": 3083.59,
+    "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+   },
+   "year": 2025
+  },
+  {
+   "by_occ": [
+    {
+     "monthly_lcu": 4909.43,
+     "monthly_usd_ppp": 7613.59,
+     "occ_id": "occ:0",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 10415.15,
+     "monthly_usd_ppp": 16151.92,
+     "occ_id": "occ:1",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 4456.96,
+     "monthly_usd_ppp": 6911.9,
+     "occ_id": "occ:2",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 4133.95,
+     "monthly_usd_ppp": 6410.98,
+     "occ_id": "occ:3",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 3452.79,
+     "monthly_usd_ppp": 5354.63,
+     "occ_id": "occ:4",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 2526.79,
+     "monthly_usd_ppp": 3918.58,
+     "occ_id": "occ:5",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 2121.24,
+     "monthly_usd_ppp": 3289.64,
+     "occ_id": "occ:6",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 3049.78,
+     "monthly_usd_ppp": 4729.63,
+     "occ_id": "occ:7",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 3283.81,
+     "monthly_usd_ppp": 5092.56,
+     "occ_id": "occ:8",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 2182.81,
+     "monthly_usd_ppp": 3385.13,
+     "occ_id": "occ:9",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    }
+   ],
+   "iso3": "ITA",
+   "total": {
+    "monthly_lcu": 3534.35,
+    "monthly_usd_ppp": 5481.1,
+    "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+   },
+   "year": 2025
+  },
+  {
+   "by_occ": [
+    {
+     "monthly_lcu": 7313.9,
+     "monthly_usd_ppp": 2833.21,
+     "occ_id": "occ:0",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 8000.59,
+     "monthly_usd_ppp": 3099.21,
+     "occ_id": "occ:1",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 6551.79,
+     "monthly_usd_ppp": 2537.99,
+     "occ_id": "occ:2",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 4332.05,
+     "monthly_usd_ppp": 1678.12,
+     "occ_id": "occ:3",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 2762.83,
+     "monthly_usd_ppp": 1070.25,
+     "occ_id": "occ:4",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 2302.45,
+     "monthly_usd_ppp": 891.91,
+     "occ_id": "occ:5",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 1981.89,
+     "monthly_usd_ppp": 767.73,
+     "occ_id": "occ:6",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 2642.7,
+     "monthly_usd_ppp": 1023.71,
+     "occ_id": "occ:7",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 2809.37,
+     "monthly_usd_ppp": 1088.28,
+     "occ_id": "occ:8",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 1624.75,
+     "monthly_usd_ppp": 629.38,
+     "occ_id": "occ:9",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    }
+   ],
+   "iso3": "BRA",
+   "total": {
+    "monthly_lcu": 3393.15,
+    "monthly_usd_ppp": 1314.42,
+    "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+   },
+   "year": 2025
+  },
+  {
+   "by_occ": [
+    {
+     "monthly_lcu": 112269.0,
+     "monthly_usd_ppp": 4359.02,
+     "occ_id": "occ:1",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2021:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 63573.0,
+     "monthly_usd_ppp": 2468.32,
+     "occ_id": "occ:2",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2021:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 53596.0,
+     "monthly_usd_ppp": 2080.95,
+     "occ_id": "occ:3",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2021:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 37276.0,
+     "monthly_usd_ppp": 1447.3,
+     "occ_id": "occ:4",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2021:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 35399.0,
+     "monthly_usd_ppp": 1374.42,
+     "occ_id": "occ:5",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2021:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 37134.0,
+     "monthly_usd_ppp": 1441.79,
+     "occ_id": "occ:6",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2021:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 51733.0,
+     "monthly_usd_ppp": 2008.62,
+     "occ_id": "occ:7",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2021:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 52965.0,
+     "monthly_usd_ppp": 2056.45,
+     "occ_id": "occ:8",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2021:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 28664.0,
+     "monthly_usd_ppp": 1112.93,
+     "occ_id": "occ:9",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2021:monthly-earnings"
+    }
+   ],
+   "iso3": "RUS",
+   "total": {
+    "monthly_lcu": 57240.0,
+    "monthly_usd_ppp": 2222.43,
+    "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2021:monthly-earnings"
+   },
+   "year": 2021
+  },
+  {
+   "by_occ": [
+    {
+     "monthly_lcu": 11902000.0,
+     "monthly_usd_ppp": 13165.94,
+     "occ_id": "occ:1",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2022:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 4639000.0,
+     "monthly_usd_ppp": 5131.64,
+     "occ_id": "occ:2",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2022:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 4556000.0,
+     "monthly_usd_ppp": 5039.83,
+     "occ_id": "occ:4",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2022:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 2787000.0,
+     "monthly_usd_ppp": 3082.97,
+     "occ_id": "occ:5",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2022:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 2793000.0,
+     "monthly_usd_ppp": 3089.61,
+     "occ_id": "occ:6",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2022:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 3709000.0,
+     "monthly_usd_ppp": 4102.88,
+     "occ_id": "occ:7",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2022:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 3793000.0,
+     "monthly_usd_ppp": 4195.8,
+     "occ_id": "occ:8",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2022:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 2389000.0,
+     "monthly_usd_ppp": 2642.7,
+     "occ_id": "occ:9",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2022:monthly-earnings"
+    }
+   ],
+   "iso3": "KOR",
+   "total": {
+    "monthly_lcu": 4091000.0,
+    "monthly_usd_ppp": 4525.45,
+    "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2022:monthly-earnings"
+   },
+   "year": 2022
+  },
+  {
+   "by_occ": [
+    {
+     "monthly_lcu": 17633.16,
+     "monthly_usd_ppp": 1559.24,
+     "occ_id": "occ:0",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 22174.04,
+     "monthly_usd_ppp": 1960.78,
+     "occ_id": "occ:1",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 17339.48,
+     "monthly_usd_ppp": 1533.28,
+     "occ_id": "occ:2",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 13745.68,
+     "monthly_usd_ppp": 1215.49,
+     "occ_id": "occ:3",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 11659.07,
+     "monthly_usd_ppp": 1030.97,
+     "occ_id": "occ:4",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 8861.93,
+     "monthly_usd_ppp": 783.63,
+     "occ_id": "occ:5",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 7611.66,
+     "monthly_usd_ppp": 673.08,
+     "occ_id": "occ:6",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 11075.98,
+     "monthly_usd_ppp": 979.41,
+     "occ_id": "occ:7",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 11185.46,
+     "monthly_usd_ppp": 989.1,
+     "occ_id": "occ:8",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 7057.24,
+     "monthly_usd_ppp": 624.05,
+     "occ_id": "occ:9",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    }
+   ],
+   "iso3": "MEX",
+   "total": {
+    "monthly_lcu": 10608.91,
+    "monthly_usd_ppp": 938.11,
+    "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+   },
+   "year": 2025
+  },
+  {
+   "by_occ": [
+    {
+     "monthly_lcu": 3631.64,
+     "monthly_usd_ppp": 5974.51,
+     "occ_id": "occ:0",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 6644.23,
+     "monthly_usd_ppp": 10930.6,
+     "occ_id": "occ:1",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 4423.01,
+     "monthly_usd_ppp": 7276.41,
+     "occ_id": "occ:2",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 3381.4,
+     "monthly_usd_ppp": 5562.82,
+     "occ_id": "occ:3",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 3008.52,
+     "monthly_usd_ppp": 4949.4,
+     "occ_id": "occ:4",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 2197.04,
+     "monthly_usd_ppp": 3614.41,
+     "occ_id": "occ:5",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 2003.71,
+     "monthly_usd_ppp": 3296.36,
+     "occ_id": "occ:6",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 2752.74,
+     "monthly_usd_ppp": 4528.61,
+     "occ_id": "occ:7",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 2837.15,
+     "monthly_usd_ppp": 4667.47,
+     "occ_id": "occ:8",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 1979.83,
+     "monthly_usd_ppp": 3257.07,
+     "occ_id": "occ:9",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    }
+   ],
+   "iso3": "ESP",
+   "total": {
+    "monthly_lcu": 3162.95,
+    "monthly_usd_ppp": 5203.46,
+    "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+   },
+   "year": 2025
+  },
+  {
+   "by_occ": [
+    {
+     "monthly_lcu": 5925228.05,
+     "monthly_usd_ppp": 1160.67,
+     "occ_id": "occ:0",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2024:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 7870609.2,
+     "monthly_usd_ppp": 1541.75,
+     "occ_id": "occ:1",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2024:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 3728765.43,
+     "monthly_usd_ppp": 730.42,
+     "occ_id": "occ:2",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2024:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 4672745.13,
+     "monthly_usd_ppp": 915.33,
+     "occ_id": "occ:3",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2024:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 3610019.12,
+     "monthly_usd_ppp": 707.16,
+     "occ_id": "occ:4",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2024:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 2462064.25,
+     "monthly_usd_ppp": 482.29,
+     "occ_id": "occ:5",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2024:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 1856648.68,
+     "monthly_usd_ppp": 363.69,
+     "occ_id": "occ:6",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2024:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 2563345.34,
+     "monthly_usd_ppp": 502.13,
+     "occ_id": "occ:7",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2024:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 3254963.89,
+     "monthly_usd_ppp": 637.61,
+     "occ_id": "occ:8",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2024:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 1943578.39,
+     "monthly_usd_ppp": 380.72,
+     "occ_id": "occ:9",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2024:monthly-earnings"
+    }
+   ],
+   "iso3": "IDN",
+   "total": {
+    "monthly_lcu": 2861252.44,
+    "monthly_usd_ppp": 560.48,
+    "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2024:monthly-earnings"
+   },
+   "year": 2024
+  },
+  {
+   "by_occ": [
+    {
+     "monthly_lcu": 15654.0,
+     "monthly_usd_ppp": 8067.56,
+     "occ_id": "occ:1",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2022:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 11696.0,
+     "monthly_usd_ppp": 6027.74,
+     "occ_id": "occ:2",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2022:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 8205.0,
+     "monthly_usd_ppp": 4228.59,
+     "occ_id": "occ:3",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2022:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 6456.0,
+     "monthly_usd_ppp": 3327.21,
+     "occ_id": "occ:4",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2022:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 3826.0,
+     "monthly_usd_ppp": 1971.8,
+     "occ_id": "occ:5",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2022:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 1840.0,
+     "monthly_usd_ppp": 948.28,
+     "occ_id": "occ:6",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2022:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 2818.0,
+     "monthly_usd_ppp": 1452.31,
+     "occ_id": "occ:7",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2022:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 2506.0,
+     "monthly_usd_ppp": 1291.51,
+     "occ_id": "occ:8",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2022:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 2291.0,
+     "monthly_usd_ppp": 1180.71,
+     "occ_id": "occ:9",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2022:monthly-earnings"
+    }
+   ],
+   "iso3": "SAU",
+   "total": {
+    "monthly_lcu": 6748.0,
+    "monthly_usd_ppp": 3477.7,
+    "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2022:monthly-earnings"
+   },
+   "year": 2022
+  },
+  {
+   "by_occ": [
+    {
+     "monthly_lcu": 70778.6,
+     "monthly_usd_ppp": 3988.79,
+     "occ_id": "occ:1",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 63271.27,
+     "monthly_usd_ppp": 3565.71,
+     "occ_id": "occ:2",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 46228.73,
+     "monthly_usd_ppp": 2605.26,
+     "occ_id": "occ:3",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 36999.52,
+     "monthly_usd_ppp": 2085.14,
+     "occ_id": "occ:4",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 29187.41,
+     "monthly_usd_ppp": 1644.88,
+     "occ_id": "occ:5",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 26242.8,
+     "monthly_usd_ppp": 1478.94,
+     "occ_id": "occ:6",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 30823.11,
+     "monthly_usd_ppp": 1737.06,
+     "occ_id": "occ:7",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 32857.19,
+     "monthly_usd_ppp": 1851.7,
+     "occ_id": "occ:8",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 27025.82,
+     "monthly_usd_ppp": 1523.06,
+     "occ_id": "occ:9",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    }
+   ],
+   "iso3": "TUR",
+   "total": {
+    "monthly_lcu": 39486.8,
+    "monthly_usd_ppp": 2225.31,
+    "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+   },
+   "year": 2025
+  },
+  {
+   "by_occ": [
+    {
+     "monthly_lcu": 6245.67,
+     "monthly_usd_ppp": 8139.33,
+     "occ_id": "occ:0",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 9724.43,
+     "monthly_usd_ppp": 12672.85,
+     "occ_id": "occ:1",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 6797.25,
+     "monthly_usd_ppp": 8858.15,
+     "occ_id": "occ:2",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 5479.55,
+     "monthly_usd_ppp": 7140.93,
+     "occ_id": "occ:3",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 4372.61,
+     "monthly_usd_ppp": 5698.37,
+     "occ_id": "occ:4",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 3346.65,
+     "monthly_usd_ppp": 4361.34,
+     "occ_id": "occ:5",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 3520.96,
+     "monthly_usd_ppp": 4588.5,
+     "occ_id": "occ:6",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 4748.69,
+     "monthly_usd_ppp": 6188.48,
+     "occ_id": "occ:7",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 4818.04,
+     "monthly_usd_ppp": 6278.85,
+     "occ_id": "occ:8",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 3049.22,
+     "monthly_usd_ppp": 3973.74,
+     "occ_id": "occ:9",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    }
+   ],
+   "iso3": "NLD",
+   "total": {
+    "monthly_lcu": 5665.61,
+    "monthly_usd_ppp": 7383.4,
+    "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+   },
+   "year": 2025
+  },
+  {
+   "by_occ": [
+    {
+     "monthly_lcu": 10033.6,
+     "monthly_usd_ppp": 9416.41,
+     "occ_id": "occ:0",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 11397.24,
+     "monthly_usd_ppp": 10696.17,
+     "occ_id": "occ:1",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 7994.85,
+     "monthly_usd_ppp": 7503.07,
+     "occ_id": "occ:2",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 6548.23,
+     "monthly_usd_ppp": 6145.44,
+     "occ_id": "occ:3",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 5583.74,
+     "monthly_usd_ppp": 5240.27,
+     "occ_id": "occ:4",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 3766.0,
+     "monthly_usd_ppp": 3534.35,
+     "occ_id": "occ:5",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 4166.63,
+     "monthly_usd_ppp": 3910.33,
+     "occ_id": "occ:6",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 5280.82,
+     "monthly_usd_ppp": 4955.99,
+     "occ_id": "occ:7",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 5571.78,
+     "monthly_usd_ppp": 5229.05,
+     "occ_id": "occ:8",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 3604.34,
+     "monthly_usd_ppp": 3382.62,
+     "occ_id": "occ:9",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    }
+   ],
+   "iso3": "CHE",
+   "total": {
+    "monthly_lcu": 6467.85,
+    "monthly_usd_ppp": 6069.99,
+    "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+   },
+   "year": 2025
+  },
+  {
+   "by_occ": [
+    {
+     "monthly_lcu": 2878.15,
+     "monthly_usd_ppp": 5928.01,
+     "occ_id": "occ:0",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 2963.48,
+     "monthly_usd_ppp": 6103.77,
+     "occ_id": "occ:1",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 2544.12,
+     "monthly_usd_ppp": 5240.04,
+     "occ_id": "occ:2",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 2077.01,
+     "monthly_usd_ppp": 4277.95,
+     "occ_id": "occ:3",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 1718.25,
+     "monthly_usd_ppp": 3539.02,
+     "occ_id": "occ:4",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 1437.0,
+     "monthly_usd_ppp": 2959.73,
+     "occ_id": "occ:5",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 1398.37,
+     "monthly_usd_ppp": 2880.16,
+     "occ_id": "occ:6",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 1754.65,
+     "monthly_usd_ppp": 3614.0,
+     "occ_id": "occ:7",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 1988.42,
+     "monthly_usd_ppp": 4095.47,
+     "occ_id": "occ:8",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 1349.12,
+     "monthly_usd_ppp": 2778.74,
+     "occ_id": "occ:9",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    }
+   ],
+   "iso3": "POL",
+   "total": {
+    "monthly_lcu": 2037.09,
+    "monthly_usd_ppp": 4195.73,
+    "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+   },
+   "year": 2025
+  },
+  {
+   "by_occ": [
+    {
+     "monthly_lcu": 8062.53,
+     "monthly_usd_ppp": 10446.97,
+     "occ_id": "occ:0",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 9578.65,
+     "monthly_usd_ppp": 12411.46,
+     "occ_id": "occ:1",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 7164.15,
+     "monthly_usd_ppp": 9282.9,
+     "occ_id": "occ:2",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 6447.52,
+     "monthly_usd_ppp": 8354.33,
+     "occ_id": "occ:3",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 5710.67,
+     "monthly_usd_ppp": 7399.56,
+     "occ_id": "occ:4",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 4474.57,
+     "monthly_usd_ppp": 5797.89,
+     "occ_id": "occ:5",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 4557.66,
+     "monthly_usd_ppp": 5905.56,
+     "occ_id": "occ:6",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 5701.2,
+     "monthly_usd_ppp": 7387.28,
+     "occ_id": "occ:7",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 5591.05,
+     "monthly_usd_ppp": 7244.57,
+     "occ_id": "occ:8",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 3803.1,
+     "monthly_usd_ppp": 4927.84,
+     "occ_id": "occ:9",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    }
+   ],
+   "iso3": "BEL",
+   "total": {
+    "monthly_lcu": 6233.68,
+    "monthly_usd_ppp": 8077.25,
+    "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+   },
+   "year": 2025
+  },
+  {
+   "by_occ": [
+    {
+     "monthly_lcu": 1146533.46,
+     "monthly_usd_ppp": 1733.79,
+     "occ_id": "occ:0",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 2836318.91,
+     "monthly_usd_ppp": 4289.08,
+     "occ_id": "occ:1",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 1325568.26,
+     "monthly_usd_ppp": 2004.52,
+     "occ_id": "occ:2",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 1232938.96,
+     "monthly_usd_ppp": 1864.45,
+     "occ_id": "occ:3",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 1192411.31,
+     "monthly_usd_ppp": 1803.16,
+     "occ_id": "occ:4",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 800591.93,
+     "monthly_usd_ppp": 1210.65,
+     "occ_id": "occ:5",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 797945.88,
+     "monthly_usd_ppp": 1206.65,
+     "occ_id": "occ:6",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 957135.4,
+     "monthly_usd_ppp": 1447.38,
+     "occ_id": "occ:7",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 1078248.93,
+     "monthly_usd_ppp": 1630.53,
+     "occ_id": "occ:8",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 508921.13,
+     "monthly_usd_ppp": 769.59,
+     "occ_id": "occ:9",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    }
+   ],
+   "iso3": "ARG",
+   "total": {
+    "monthly_lcu": 1006879.14,
+    "monthly_usd_ppp": 1522.6,
+    "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+   },
+   "year": 2025
+  },
+  {
+   "by_occ": [
+    {
+     "monthly_lcu": 4962.07,
+     "monthly_usd_ppp": 6194.85,
+     "occ_id": "occ:0",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 7125.72,
+     "monthly_usd_ppp": 8896.04,
+     "occ_id": "occ:1",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 4773.42,
+     "monthly_usd_ppp": 5959.33,
+     "occ_id": "occ:2",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 4523.51,
+     "monthly_usd_ppp": 5647.34,
+     "occ_id": "occ:3",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 3373.12,
+     "monthly_usd_ppp": 4211.14,
+     "occ_id": "occ:4",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 3051.87,
+     "monthly_usd_ppp": 3810.08,
+     "occ_id": "occ:5",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 2847.36,
+     "monthly_usd_ppp": 3554.76,
+     "occ_id": "occ:6",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 3711.11,
+     "monthly_usd_ppp": 4633.1,
+     "occ_id": "occ:7",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 3619.34,
+     "monthly_usd_ppp": 4518.53,
+     "occ_id": "occ:8",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 2525.05,
+     "monthly_usd_ppp": 3152.38,
+     "occ_id": "occ:9",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    }
+   ],
+   "iso3": "SWE",
+   "total": {
+    "monthly_lcu": 4232.52,
+    "monthly_usd_ppp": 5284.05,
+    "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+   },
+   "year": 2025
+  },
+  {
+   "by_occ": [
+    {
+     "monthly_lcu": 6159.62,
+     "monthly_usd_ppp": 6814.01,
+     "occ_id": "occ:0",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 7761.93,
+     "monthly_usd_ppp": 8586.55,
+     "occ_id": "occ:1",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 7076.0,
+     "monthly_usd_ppp": 7827.76,
+     "occ_id": "occ:2",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 5049.4,
+     "monthly_usd_ppp": 5585.85,
+     "occ_id": "occ:3",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 3953.59,
+     "monthly_usd_ppp": 4373.62,
+     "occ_id": "occ:4",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 2877.78,
+     "monthly_usd_ppp": 3183.52,
+     "occ_id": "occ:5",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 2985.92,
+     "monthly_usd_ppp": 3303.14,
+     "occ_id": "occ:6",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 4170.26,
+     "monthly_usd_ppp": 4613.31,
+     "occ_id": "occ:7",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 4044.91,
+     "monthly_usd_ppp": 4474.64,
+     "occ_id": "occ:8",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 2645.68,
+     "monthly_usd_ppp": 2926.76,
+     "occ_id": "occ:9",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    }
+   ],
+   "iso3": "IRL",
+   "total": {
+    "monthly_lcu": 5041.26,
+    "monthly_usd_ppp": 5576.85,
+    "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+   },
+   "year": 2025
+  },
+  {
+   "by_occ": [
+    {
+     "monthly_lcu": 28203.22,
+     "monthly_usd_ppp": 2659.11,
+     "occ_id": "occ:0",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 30503.2,
+     "monthly_usd_ppp": 2875.96,
+     "occ_id": "occ:1",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 29576.36,
+     "monthly_usd_ppp": 2788.58,
+     "occ_id": "occ:2",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 23875.31,
+     "monthly_usd_ppp": 2251.06,
+     "occ_id": "occ:3",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 17070.19,
+     "monthly_usd_ppp": 1609.44,
+     "occ_id": "occ:4",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 13721.34,
+     "monthly_usd_ppp": 1293.7,
+     "occ_id": "occ:5",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 8765.51,
+     "monthly_usd_ppp": 826.45,
+     "occ_id": "occ:6",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 13650.45,
+     "monthly_usd_ppp": 1287.02,
+     "occ_id": "occ:7",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 14591.04,
+     "monthly_usd_ppp": 1375.7,
+     "occ_id": "occ:8",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 9945.45,
+     "monthly_usd_ppp": 937.7,
+     "occ_id": "occ:9",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    }
+   ],
+   "iso3": "THA",
+   "total": {
+    "monthly_lcu": 16698.52,
+    "monthly_usd_ppp": 1574.4,
+    "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+   },
+   "year": 2025
+  },
+  {
+   "by_occ": [
+    {
+     "monthly_lcu": 8277.93,
+     "monthly_usd_ppp": 11032.06,
+     "occ_id": "occ:0",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 8669.17,
+     "monthly_usd_ppp": 11553.47,
+     "occ_id": "occ:1",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 6930.03,
+     "monthly_usd_ppp": 9235.7,
+     "occ_id": "occ:2",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 5474.89,
+     "monthly_usd_ppp": 7296.43,
+     "occ_id": "occ:3",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 4354.19,
+     "monthly_usd_ppp": 5802.86,
+     "occ_id": "occ:4",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 3502.94,
+     "monthly_usd_ppp": 4668.39,
+     "occ_id": "occ:5",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 3801.68,
+     "monthly_usd_ppp": 5066.52,
+     "occ_id": "occ:6",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 4850.04,
+     "monthly_usd_ppp": 6463.69,
+     "occ_id": "occ:7",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 4810.22,
+     "monthly_usd_ppp": 6410.62,
+     "occ_id": "occ:8",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 3390.66,
+     "monthly_usd_ppp": 4518.76,
+     "occ_id": "occ:9",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    }
+   ],
+   "iso3": "AUT",
+   "total": {
+    "monthly_lcu": 5446.93,
+    "monthly_usd_ppp": 7259.17,
+    "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+   },
+   "year": 2025
+  },
+  {
+   "by_occ": [
+    {
+     "monthly_lcu": 20464.0,
+     "monthly_usd_ppp": 5055.29,
+     "occ_id": "occ:1",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2021:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 15500.0,
+     "monthly_usd_ppp": 3829.02,
+     "occ_id": "occ:2",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2021:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 11029.0,
+     "monthly_usd_ppp": 2724.53,
+     "occ_id": "occ:3",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2021:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 7398.0,
+     "monthly_usd_ppp": 1827.55,
+     "occ_id": "occ:4",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2021:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 5875.0,
+     "monthly_usd_ppp": 1451.32,
+     "occ_id": "occ:5",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2021:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 8185.0,
+     "monthly_usd_ppp": 2021.97,
+     "occ_id": "occ:6",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2021:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 9487.0,
+     "monthly_usd_ppp": 2343.61,
+     "occ_id": "occ:7",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2021:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 9285.0,
+     "monthly_usd_ppp": 2293.7,
+     "occ_id": "occ:8",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2021:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 5128.0,
+     "monthly_usd_ppp": 1266.79,
+     "occ_id": "occ:9",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2021:monthly-earnings"
+    }
+   ],
+   "iso3": "ISR",
+   "total": {
+    "monthly_lcu": 10928.0,
+    "monthly_usd_ppp": 2699.58,
+    "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2021:monthly-earnings"
+   },
+   "year": 2021
+  },
+  {
+   "by_occ": [
+    {
+     "monthly_lcu": 9620.0,
+     "monthly_usd_ppp": 9084.8,
+     "occ_id": "occ:1",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2021:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 6971.0,
+     "monthly_usd_ppp": 6583.17,
+     "occ_id": "occ:2",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2021:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 4120.0,
+     "monthly_usd_ppp": 3890.79,
+     "occ_id": "occ:3",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2021:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 3042.0,
+     "monthly_usd_ppp": 2872.76,
+     "occ_id": "occ:4",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2021:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 2598.0,
+     "monthly_usd_ppp": 2453.46,
+     "occ_id": "occ:5",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2021:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 2819.0,
+     "monthly_usd_ppp": 2662.17,
+     "occ_id": "occ:7",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2021:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 2155.0,
+     "monthly_usd_ppp": 2035.11,
+     "occ_id": "occ:8",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2021:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 1638.0,
+     "monthly_usd_ppp": 1546.87,
+     "occ_id": "occ:9",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2021:monthly-earnings"
+    }
+   ],
+   "iso3": "SGP",
+   "total": {
+    "monthly_lcu": 4680.0,
+    "monthly_usd_ppp": 4419.63,
+    "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2021:monthly-earnings"
+   },
+   "year": 2021
+  },
+  {
+   "by_occ": [
+    {
+     "monthly_lcu": 9150.63,
+     "monthly_usd_ppp": 10748.1,
+     "occ_id": "occ:0",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 9054.46,
+     "monthly_usd_ppp": 10635.13,
+     "occ_id": "occ:1",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 6362.9,
+     "monthly_usd_ppp": 7473.7,
+     "occ_id": "occ:2",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 6527.32,
+     "monthly_usd_ppp": 7666.82,
+     "occ_id": "occ:3",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 4424.33,
+     "monthly_usd_ppp": 5196.7,
+     "occ_id": "occ:4",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 3477.87,
+     "monthly_usd_ppp": 4085.01,
+     "occ_id": "occ:5",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 3288.78,
+     "monthly_usd_ppp": 3862.92,
+     "occ_id": "occ:6",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 5218.85,
+     "monthly_usd_ppp": 6129.93,
+     "occ_id": "occ:7",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 5063.58,
+     "monthly_usd_ppp": 5947.55,
+     "occ_id": "occ:8",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 3450.06,
+     "monthly_usd_ppp": 4052.35,
+     "occ_id": "occ:9",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    }
+   ],
+   "iso3": "NOR",
+   "total": {
+    "monthly_lcu": 5698.92,
+    "monthly_usd_ppp": 6693.8,
+    "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+   },
+   "year": 2025
+  },
+  {
+   "by_occ": [
+    {
+     "monthly_lcu": 106454.16,
+     "monthly_usd_ppp": 400.9,
+     "occ_id": "occ:1",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2024:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 75811.15,
+     "monthly_usd_ppp": 285.5,
+     "occ_id": "occ:2",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2024:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 93785.34,
+     "monthly_usd_ppp": 353.19,
+     "occ_id": "occ:3",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2024:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 73343.31,
+     "monthly_usd_ppp": 276.2,
+     "occ_id": "occ:4",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2024:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 58952.13,
+     "monthly_usd_ppp": 222.01,
+     "occ_id": "occ:5",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2024:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 53935.02,
+     "monthly_usd_ppp": 203.11,
+     "occ_id": "occ:6",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2024:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 72955.37,
+     "monthly_usd_ppp": 274.74,
+     "occ_id": "occ:7",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2024:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 91001.2,
+     "monthly_usd_ppp": 342.7,
+     "occ_id": "occ:8",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2024:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 56609.82,
+     "monthly_usd_ppp": 213.19,
+     "occ_id": "occ:9",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2024:monthly-earnings"
+    }
+   ],
+   "iso3": "NGA",
+   "total": {
+    "monthly_lcu": 76488.79,
+    "monthly_usd_ppp": 288.05,
+    "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2024:monthly-earnings"
+   },
+   "year": 2024
+  },
+  {
+   "by_occ": [
+    {
+     "monthly_lcu": 28908.24,
+     "monthly_usd_ppp": 876.26,
+     "occ_id": "occ:0",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2024:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 37690.28,
+     "monthly_usd_ppp": 1142.46,
+     "occ_id": "occ:1",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2024:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 23052.79,
+     "monthly_usd_ppp": 698.77,
+     "occ_id": "occ:2",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2024:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 22516.85,
+     "monthly_usd_ppp": 682.52,
+     "occ_id": "occ:3",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2024:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 22677.55,
+     "monthly_usd_ppp": 687.4,
+     "occ_id": "occ:4",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2024:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 14455.17,
+     "monthly_usd_ppp": 438.16,
+     "occ_id": "occ:5",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2024:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 12943.57,
+     "monthly_usd_ppp": 392.34,
+     "occ_id": "occ:6",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2024:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 14625.06,
+     "monthly_usd_ppp": 443.31,
+     "occ_id": "occ:7",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2024:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 15503.69,
+     "monthly_usd_ppp": 469.94,
+     "occ_id": "occ:8",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2024:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 10647.29,
+     "monthly_usd_ppp": 322.74,
+     "occ_id": "occ:9",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2024:monthly-earnings"
+    }
+   ],
+   "iso3": "BGD",
+   "total": {
+    "monthly_lcu": 15516.52,
+    "monthly_usd_ppp": 470.33,
+    "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2024:monthly-earnings"
+   },
+   "year": 2024
+  },
+  {
+   "by_occ": [
+    {
+     "monthly_lcu": 19938.49,
+     "monthly_usd_ppp": 971.02,
+     "occ_id": "occ:0",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    }
+   ],
+   "iso3": "PHL",
+   "total": {
+    "monthly_lcu": 19938.49,
+    "monthly_usd_ppp": 971.02,
+    "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+   },
+   "year": 2025
+  },
+  {
+   "by_occ": [
+    {
+     "monthly_lcu": 13696709.51,
+     "monthly_usd_ppp": 1912.76,
+     "occ_id": "occ:0",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2024:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 13968720.86,
+     "monthly_usd_ppp": 1950.74,
+     "occ_id": "occ:1",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2024:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 11938148.53,
+     "monthly_usd_ppp": 1667.17,
+     "occ_id": "occ:2",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2024:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 10018383.18,
+     "monthly_usd_ppp": 1399.08,
+     "occ_id": "occ:3",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2024:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 9085475.62,
+     "monthly_usd_ppp": 1268.8,
+     "occ_id": "occ:4",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2024:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 7256172.85,
+     "monthly_usd_ppp": 1013.33,
+     "occ_id": "occ:5",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2024:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 6222393.52,
+     "monthly_usd_ppp": 868.96,
+     "occ_id": "occ:6",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2024:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 8147159.3,
+     "monthly_usd_ppp": 1137.76,
+     "occ_id": "occ:7",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2024:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 8689595.27,
+     "monthly_usd_ppp": 1213.51,
+     "occ_id": "occ:8",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2024:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 6351259.62,
+     "monthly_usd_ppp": 886.96,
+     "occ_id": "occ:9",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2024:monthly-earnings"
+    }
+   ],
+   "iso3": "VNM",
+   "total": {
+    "monthly_lcu": 8579562.37,
+    "monthly_usd_ppp": 1198.14,
+    "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2024:monthly-earnings"
+   },
+   "year": 2024
+  },
+  {
+   "by_occ": [
+    {
+     "monthly_lcu": 11808.76,
+     "monthly_usd_ppp": 12765.85,
+     "occ_id": "occ:1",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 7152.16,
+     "monthly_usd_ppp": 7731.85,
+     "occ_id": "occ:2",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 6882.3,
+     "monthly_usd_ppp": 7440.1,
+     "occ_id": "occ:3",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 5370.82,
+     "monthly_usd_ppp": 5806.12,
+     "occ_id": "occ:4",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 4121.66,
+     "monthly_usd_ppp": 4455.72,
+     "occ_id": "occ:5",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 4780.35,
+     "monthly_usd_ppp": 5167.79,
+     "occ_id": "occ:6",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 5637.56,
+     "monthly_usd_ppp": 6094.48,
+     "occ_id": "occ:7",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 5666.47,
+     "monthly_usd_ppp": 6125.73,
+     "occ_id": "occ:8",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 4033.6,
+     "monthly_usd_ppp": 4360.52,
+     "occ_id": "occ:9",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    }
+   ],
+   "iso3": "DNK",
+   "total": {
+    "monthly_lcu": 6187.68,
+    "monthly_usd_ppp": 6689.19,
+    "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+   },
+   "year": 2025
+  },
+  {
+   "by_occ": [
+    {
+     "monthly_lcu": 6479.0,
+     "monthly_usd_ppp": 4121.75,
+     "occ_id": "occ:1",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2020:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 5301.0,
+     "monthly_usd_ppp": 3372.34,
+     "occ_id": "occ:2",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2020:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 3313.0,
+     "monthly_usd_ppp": 2107.63,
+     "occ_id": "occ:3",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2020:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 2370.0,
+     "monthly_usd_ppp": 1507.72,
+     "occ_id": "occ:4",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2020:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 1926.0,
+     "monthly_usd_ppp": 1225.27,
+     "occ_id": "occ:5",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2020:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 1547.0,
+     "monthly_usd_ppp": 984.16,
+     "occ_id": "occ:6",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2020:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 1891.0,
+     "monthly_usd_ppp": 1203.0,
+     "occ_id": "occ:7",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2020:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 1918.0,
+     "monthly_usd_ppp": 1220.18,
+     "occ_id": "occ:8",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2020:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 1727.0,
+     "monthly_usd_ppp": 1098.67,
+     "occ_id": "occ:9",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2020:monthly-earnings"
+    }
+   ],
+   "iso3": "MYS",
+   "total": {
+    "monthly_lcu": 2933.0,
+    "monthly_usd_ppp": 1865.89,
+    "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2020:monthly-earnings"
+   },
+   "year": 2020
+  },
+  {
+   "by_occ": [
+    {
+     "monthly_lcu": 6400.48,
+     "monthly_usd_ppp": 920.69,
+     "occ_id": "occ:1",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2024:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 5304.18,
+     "monthly_usd_ppp": 762.99,
+     "occ_id": "occ:2",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2024:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 5088.29,
+     "monthly_usd_ppp": 731.94,
+     "occ_id": "occ:3",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2024:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 5003.02,
+     "monthly_usd_ppp": 719.67,
+     "occ_id": "occ:4",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2024:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 4179.87,
+     "monthly_usd_ppp": 601.26,
+     "occ_id": "occ:5",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2024:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 4762.35,
+     "monthly_usd_ppp": 685.05,
+     "occ_id": "occ:6",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2024:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 5260.37,
+     "monthly_usd_ppp": 756.69,
+     "occ_id": "occ:7",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2024:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 5033.51,
+     "monthly_usd_ppp": 724.06,
+     "occ_id": "occ:8",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2024:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 4381.21,
+     "monthly_usd_ppp": 630.23,
+     "occ_id": "occ:9",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2024:monthly-earnings"
+    }
+   ],
+   "iso3": "EGY",
+   "total": {
+    "monthly_lcu": 4953.56,
+    "monthly_usd_ppp": 712.55,
+    "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2024:monthly-earnings"
+   },
+   "year": 2024
+  },
+  {
+   "by_occ": [
+    {
+     "monthly_lcu": 14528.0,
+     "monthly_usd_ppp": 1958.87,
+     "occ_id": "occ:1",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2020:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 18131.62,
+     "monthly_usd_ppp": 2444.76,
+     "occ_id": "occ:2",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2020:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 10456.5,
+     "monthly_usd_ppp": 1409.9,
+     "occ_id": "occ:3",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2020:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 6232.4,
+     "monthly_usd_ppp": 840.34,
+     "occ_id": "occ:4",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2020:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 5914.54,
+     "monthly_usd_ppp": 797.48,
+     "occ_id": "occ:5",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2020:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 2213.16,
+     "monthly_usd_ppp": 298.41,
+     "occ_id": "occ:6",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2020:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 6896.0,
+     "monthly_usd_ppp": 929.82,
+     "occ_id": "occ:7",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2020:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 9411.26,
+     "monthly_usd_ppp": 1268.96,
+     "occ_id": "occ:8",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2020:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 3417.73,
+     "monthly_usd_ppp": 460.83,
+     "occ_id": "occ:9",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2020:monthly-earnings"
+    }
+   ],
+   "iso3": "ZAF",
+   "total": {
+    "monthly_lcu": 10020.47,
+    "monthly_usd_ppp": 1351.1,
+    "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2020:monthly-earnings"
+   },
+   "year": 2020
+  },
+  {
+   "by_occ": [
+    {
+     "monthly_lcu": 3712469.05,
+     "monthly_usd_ppp": 2228.92,
+     "occ_id": "occ:0",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 3527583.62,
+     "monthly_usd_ppp": 2117.91,
+     "occ_id": "occ:1",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 3858795.81,
+     "monthly_usd_ppp": 2316.77,
+     "occ_id": "occ:2",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 2513615.36,
+     "monthly_usd_ppp": 1509.14,
+     "occ_id": "occ:3",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 1878418.17,
+     "monthly_usd_ppp": 1127.78,
+     "occ_id": "occ:4",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 1537543.2,
+     "monthly_usd_ppp": 923.12,
+     "occ_id": "occ:5",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 1358444.86,
+     "monthly_usd_ppp": 815.59,
+     "occ_id": "occ:6",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 1584285.62,
+     "monthly_usd_ppp": 951.18,
+     "occ_id": "occ:7",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 1684184.94,
+     "monthly_usd_ppp": 1011.16,
+     "occ_id": "occ:8",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 1260127.89,
+     "monthly_usd_ppp": 756.56,
+     "occ_id": "occ:9",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    }
+   ],
+   "iso3": "COL",
+   "total": {
+    "monthly_lcu": 2022657.14,
+    "monthly_usd_ppp": 1214.38,
+    "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+   },
+   "year": 2025
+  },
+  {
+   "by_occ": [
+    {
+     "monthly_lcu": 2325.78,
+     "monthly_usd_ppp": 5388.17,
+     "occ_id": "occ:1",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 1972.21,
+     "monthly_usd_ppp": 4569.03,
+     "occ_id": "occ:2",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 1625.02,
+     "monthly_usd_ppp": 3764.71,
+     "occ_id": "occ:3",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 1489.82,
+     "monthly_usd_ppp": 3451.49,
+     "occ_id": "occ:4",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 1219.67,
+     "monthly_usd_ppp": 2825.62,
+     "occ_id": "occ:5",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 1301.54,
+     "monthly_usd_ppp": 3015.29,
+     "occ_id": "occ:6",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 1433.47,
+     "monthly_usd_ppp": 3320.94,
+     "occ_id": "occ:7",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 1445.78,
+     "monthly_usd_ppp": 3349.45,
+     "occ_id": "occ:8",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 1180.96,
+     "monthly_usd_ppp": 2735.94,
+     "occ_id": "occ:9",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    }
+   ],
+   "iso3": "ROU",
+   "total": {
+    "monthly_lcu": 1524.25,
+    "monthly_usd_ppp": 3531.25,
+    "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+   },
+   "year": 2025
+  },
+  {
+   "by_occ": [
+    {
+     "monthly_lcu": 2723.85,
+     "monthly_usd_ppp": 4594.96,
+     "occ_id": "occ:0",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 3822.63,
+     "monthly_usd_ppp": 6448.54,
+     "occ_id": "occ:1",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 3054.84,
+     "monthly_usd_ppp": 5153.33,
+     "occ_id": "occ:2",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 2550.17,
+     "monthly_usd_ppp": 4301.99,
+     "occ_id": "occ:3",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 2119.56,
+     "monthly_usd_ppp": 3575.57,
+     "occ_id": "occ:4",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 1813.35,
+     "monthly_usd_ppp": 3059.01,
+     "occ_id": "occ:5",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 1748.58,
+     "monthly_usd_ppp": 2949.74,
+     "occ_id": "occ:6",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 2141.03,
+     "monthly_usd_ppp": 3611.8,
+     "occ_id": "occ:7",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 2181.12,
+     "monthly_usd_ppp": 3679.42,
+     "occ_id": "occ:8",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 1537.43,
+     "monthly_usd_ppp": 2593.55,
+     "occ_id": "occ:9",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    }
+   ],
+   "iso3": "CZE",
+   "total": {
+    "monthly_lcu": 2403.91,
+    "monthly_usd_ppp": 4055.25,
+    "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+   },
+   "year": 2025
+  },
+  {
+   "by_occ": [
+    {
+     "monthly_lcu": 37894.12,
+     "monthly_usd_ppp": 579.46,
+     "occ_id": "occ:1",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 35824.32,
+     "monthly_usd_ppp": 547.8,
+     "occ_id": "occ:2",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 39413.13,
+     "monthly_usd_ppp": 602.68,
+     "occ_id": "occ:3",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 26533.37,
+     "monthly_usd_ppp": 405.73,
+     "occ_id": "occ:4",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 32527.58,
+     "monthly_usd_ppp": 497.39,
+     "occ_id": "occ:5",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 27153.45,
+     "monthly_usd_ppp": 415.21,
+     "occ_id": "occ:6",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 28884.63,
+     "monthly_usd_ppp": 441.69,
+     "occ_id": "occ:7",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 28884.29,
+     "monthly_usd_ppp": 441.68,
+     "occ_id": "occ:8",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 25157.89,
+     "monthly_usd_ppp": 384.7,
+     "occ_id": "occ:9",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    }
+   ],
+   "iso3": "PAK",
+   "total": {
+    "monthly_lcu": 26628.5,
+    "monthly_usd_ppp": 407.19,
+    "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+   },
+   "year": 2025
+  },
+  {
+   "by_occ": [
+    {
+     "monthly_lcu": 2363310.33,
+     "monthly_usd_ppp": 5083.74,
+     "occ_id": "occ:1",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2024:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 1518474.18,
+     "monthly_usd_ppp": 3266.41,
+     "occ_id": "occ:2",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2024:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 996524.29,
+     "monthly_usd_ppp": 2143.63,
+     "occ_id": "occ:3",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2024:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 783678.99,
+     "monthly_usd_ppp": 1685.78,
+     "occ_id": "occ:4",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2024:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 639436.72,
+     "monthly_usd_ppp": 1375.5,
+     "occ_id": "occ:5",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2024:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 603983.1,
+     "monthly_usd_ppp": 1299.23,
+     "occ_id": "occ:6",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2024:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 749356.6,
+     "monthly_usd_ppp": 1611.95,
+     "occ_id": "occ:7",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2024:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 796012.58,
+     "monthly_usd_ppp": 1712.31,
+     "occ_id": "occ:8",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2024:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 500382.71,
+     "monthly_usd_ppp": 1076.38,
+     "occ_id": "occ:9",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2024:monthly-earnings"
+    }
+   ],
+   "iso3": "CHL",
+   "total": {
+    "monthly_lcu": 966377.6,
+    "monthly_usd_ppp": 2078.79,
+    "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2024:monthly-earnings"
+   },
+   "year": 2024
+  },
+  {
+   "by_occ": [
+    {
+     "monthly_lcu": 6441.72,
+     "monthly_usd_ppp": 8031.97,
+     "occ_id": "occ:0",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 10562.11,
+     "monthly_usd_ppp": 13169.55,
+     "occ_id": "occ:1",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 6315.06,
+     "monthly_usd_ppp": 7874.04,
+     "occ_id": "occ:2",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 5078.04,
+     "monthly_usd_ppp": 6331.64,
+     "occ_id": "occ:3",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 4100.67,
+     "monthly_usd_ppp": 5112.99,
+     "occ_id": "occ:4",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 3704.15,
+     "monthly_usd_ppp": 4618.58,
+     "occ_id": "occ:5",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 3454.01,
+     "monthly_usd_ppp": 4306.69,
+     "occ_id": "occ:6",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 4298.64,
+     "monthly_usd_ppp": 5359.83,
+     "occ_id": "occ:7",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 4218.57,
+     "monthly_usd_ppp": 5260.0,
+     "occ_id": "occ:8",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 3328.22,
+     "monthly_usd_ppp": 4149.85,
+     "occ_id": "occ:9",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    }
+   ],
+   "iso3": "FIN",
+   "total": {
+    "monthly_lcu": 5097.39,
+    "monthly_usd_ppp": 6355.76,
+    "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+   },
+   "year": 2025
+  },
+  {
+   "by_occ": [
+    {
+     "monthly_lcu": 1731.55,
+     "monthly_usd_ppp": 3012.9,
+     "occ_id": "occ:0",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 1932.27,
+     "monthly_usd_ppp": 3362.14,
+     "occ_id": "occ:1",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 1702.69,
+     "monthly_usd_ppp": 2962.68,
+     "occ_id": "occ:2",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 1349.56,
+     "monthly_usd_ppp": 2348.22,
+     "occ_id": "occ:3",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 1067.61,
+     "monthly_usd_ppp": 1857.64,
+     "occ_id": "occ:4",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 974.92,
+     "monthly_usd_ppp": 1696.37,
+     "occ_id": "occ:5",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 930.07,
+     "monthly_usd_ppp": 1618.32,
+     "occ_id": "occ:6",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 1054.46,
+     "monthly_usd_ppp": 1834.77,
+     "occ_id": "occ:7",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 1104.6,
+     "monthly_usd_ppp": 1922.0,
+     "occ_id": "occ:8",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 789.82,
+     "monthly_usd_ppp": 1374.28,
+     "occ_id": "occ:9",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    }
+   ],
+   "iso3": "PRT",
+   "total": {
+    "monthly_lcu": 1262.16,
+    "monthly_usd_ppp": 2196.15,
+    "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+   },
+   "year": 2025
+  },
+  {
+   "by_occ": [
+    {
+     "monthly_lcu": 3499.54,
+     "monthly_usd_ppp": 1816.02,
+     "occ_id": "occ:0",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 6814.72,
+     "monthly_usd_ppp": 3536.38,
+     "occ_id": "occ:1",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 3772.26,
+     "monthly_usd_ppp": 1957.55,
+     "occ_id": "occ:2",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 2341.87,
+     "monthly_usd_ppp": 1215.27,
+     "occ_id": "occ:3",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 2086.72,
+     "monthly_usd_ppp": 1082.87,
+     "occ_id": "occ:4",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 1265.18,
+     "monthly_usd_ppp": 656.54,
+     "occ_id": "occ:5",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 1948.36,
+     "monthly_usd_ppp": 1011.07,
+     "occ_id": "occ:6",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 1664.14,
+     "monthly_usd_ppp": 863.58,
+     "occ_id": "occ:7",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 2061.39,
+     "monthly_usd_ppp": 1069.72,
+     "occ_id": "occ:8",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 1261.04,
+     "monthly_usd_ppp": 654.39,
+     "occ_id": "occ:9",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    }
+   ],
+   "iso3": "PER",
+   "total": {
+    "monthly_lcu": 2008.01,
+    "monthly_usd_ppp": 1042.02,
+    "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+   },
+   "year": 2025
+  },
+  {
+   "by_occ": [
+    {
+     "monthly_lcu": 2260.48,
+     "monthly_usd_ppp": 3897.01,
+     "occ_id": "occ:0",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 3980.68,
+     "monthly_usd_ppp": 6862.6,
+     "occ_id": "occ:1",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 2276.11,
+     "monthly_usd_ppp": 3923.96,
+     "occ_id": "occ:2",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 2063.69,
+     "monthly_usd_ppp": 3557.74,
+     "occ_id": "occ:3",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 1806.09,
+     "monthly_usd_ppp": 3113.64,
+     "occ_id": "occ:4",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 1703.13,
+     "monthly_usd_ppp": 2936.15,
+     "occ_id": "occ:5",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 1379.03,
+     "monthly_usd_ppp": 2377.41,
+     "occ_id": "occ:6",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 1925.64,
+     "monthly_usd_ppp": 3319.76,
+     "occ_id": "occ:7",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 1905.76,
+     "monthly_usd_ppp": 3285.49,
+     "occ_id": "occ:8",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 1557.52,
+     "monthly_usd_ppp": 2685.12,
+     "occ_id": "occ:9",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    }
+   ],
+   "iso3": "GRC",
+   "total": {
+    "monthly_lcu": 1933.67,
+    "monthly_usd_ppp": 3333.6,
+    "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+   },
+   "year": 2025
+  },
+  {
+   "by_occ": [
+    {
+     "monthly_lcu": 1471.77,
+     "monthly_usd_ppp": 2871.35,
+     "occ_id": "occ:0",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 2013.75,
+     "monthly_usd_ppp": 3928.73,
+     "occ_id": "occ:1",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 1533.12,
+     "monthly_usd_ppp": 2991.03,
+     "occ_id": "occ:2",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 1204.11,
+     "monthly_usd_ppp": 2349.16,
+     "occ_id": "occ:3",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 950.75,
+     "monthly_usd_ppp": 1854.86,
+     "occ_id": "occ:4",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 851.71,
+     "monthly_usd_ppp": 1661.64,
+     "occ_id": "occ:5",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 755.73,
+     "monthly_usd_ppp": 1474.38,
+     "occ_id": "occ:6",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 974.43,
+     "monthly_usd_ppp": 1901.07,
+     "occ_id": "occ:7",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 1026.87,
+     "monthly_usd_ppp": 2003.37,
+     "occ_id": "occ:8",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    },
+    {
+     "monthly_lcu": 649.27,
+     "monthly_usd_ppp": 1266.69,
+     "occ_id": "occ:9",
+     "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+    }
+   ],
+   "iso3": "HUN",
+   "total": {
+    "monthly_lcu": 1141.87,
+    "monthly_usd_ppp": 2227.73,
+    "pid": "ilo:DF_EAR_EMTA_SEX_OCU_CUR_NB_A:2025:monthly-earnings"
+   },
+   "year": 2025
+  }
+ ],
+ "measure": "Average monthly earnings of employees (gross earnings concept), ILOSTAT EAR_EMTA; monthly, local currency and USD purchasing-power-parity",
+ "note": "Per-country year = latest published year for that country (may differ across countries); null = currency not published for that cell.",
+ "year": 2025
+}

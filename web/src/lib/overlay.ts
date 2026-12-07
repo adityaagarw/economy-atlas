@@ -10,7 +10,7 @@
 // the sigma camera via sigma.graphToViewport()/scaleSize() every redraw.
 
 import type Sigma from "sigma";
-import { sectionColor, THEME, regionColor } from "../palette";
+import { sectionColor, THEME, regionColor, occColor } from "../palette";
 import type { RegionCode } from "../types";
 import { clamp, hexToRgba } from "./format";
 import { graphY, WORLD } from "./geo";
@@ -248,6 +248,165 @@ function drawIOEdges(ctx: CanvasRenderingContext2D, sigma: Sigma, rs: RenderStat
   ctx.restore();
 }
 
+// ---------------------------------------------------------------------------
+// Occupation overlay (phase 2 labor contract v1.0)
+// ---------------------------------------------------------------------------
+
+interface OccArc {
+  code: string;
+  start: number;
+  span: number;
+  is_estimate: boolean;
+}
+
+/** ISCO-major arcs for one country, ordered by numeric code from -90°. */
+export function occArcsOf(entry: {
+  by_occ: { occ_id: string; persons: number; is_estimate?: boolean }[];
+  total_persons: number;
+}): OccArc[] {
+  const sorted = [...entry.by_occ].sort((a, b) =>
+    a.occ_id.localeCompare(b.occ_id, "en", { numeric: true })
+  );
+  const arcs: OccArc[] = [];
+  let angle = -Math.PI / 2;
+  for (const o of sorted) {
+    const span = entry.total_persons > 0 ? (o.persons / entry.total_persons) * Math.PI * 2 : 0;
+    arcs.push({
+      code: o.occ_id.slice("occ:".length),
+      start: angle,
+      span,
+      is_estimate: !!o.is_estimate,
+    });
+    angle += span;
+  }
+  return arcs;
+}
+
+/** Occ ring sits outside the sector ring; geometry shared by draw + pick. */
+export function occRingGeom(rNode: number): { r0: number; th: number } {
+  const sectorTh = clamp(rNode * 0.42, 3.5, 9);
+  return { r0: rNode + 4 + sectorTh + 4, th: 4 };
+}
+
+function drawOccArcs(ctx: CanvasRenderingContext2D, sigma: Sigma, rs: RenderState): void {
+  if (!rs.showOcc || !rs.occ || rs.alpha1 <= 0.02 || !rs.l1) return;
+  ctx.save();
+  for (const entry of rs.occ.countries) {
+    const n = rs.l1.nodes.find((x) => x.iso3 === entry.iso3);
+    if (!n) continue;
+    const rNode = nodeScreenRadius(sigma, n.id);
+    if (rNode < 2.5) continue;
+    const c = sigma.graphToViewport({ x: n.x, y: graphY(n.y) });
+    if (offScreen(c, rs.width, rs.height, 80)) continue;
+    const alpha = rs.alpha1 * regionAlpha(rs, n.region);
+    if (alpha <= 0.03) continue;
+    const { r0, th } = occRingGeom(rNode);
+    ctx.lineWidth = th;
+    for (const a of occArcsOf(entry)) {
+      if (a.is_estimate && !rs.showEstimates) continue;
+      if (a.span <= 0.004) continue;
+      const gap = Math.min(0.02, a.span * 0.2);
+      ctx.beginPath();
+      ctx.setLineDash(a.is_estimate ? [3, 3] : []);
+      ctx.arc(c.x, c.y, r0 + th / 2, a.start + gap / 2, a.start + a.span - gap / 2);
+      ctx.strokeStyle = hexToRgba(occColor(a.code), 0.92 * alpha);
+      ctx.stroke();
+    }
+  }
+  ctx.restore();
+}
+
+/** L2: occupation stubs on the outer ring + labor_supply arcs to industries. */
+function drawOccSupply(ctx: CanvasRenderingContext2D, sigma: Sigma, rs: RenderState): void {
+  const layout = rs.l2Layout;
+  if (!rs.showOcc || !rs.occ || rs.alpha2 <= 0.02 || !layout || !rs.focusedIso3) return;
+  const entry = rs.occ.countries.find((c) => c.iso3 === rs.focusedIso3);
+  if (!entry) return;
+  const alpha = rs.alpha2;
+  const center = sigma.graphToViewport({ x: layout.center.x, y: graphY(layout.center.y) });
+  const edge = sigma.graphToViewport({
+    x: layout.center.x + layout.rOut,
+    y: graphY(layout.center.y),
+  });
+  const rOutPx = Math.hypot(edge.x - center.x, edge.y - center.y);
+  const r0 = rOutPx + 10;
+  const th = 4;
+  const arcs = occArcsOf(entry);
+  const vmax = Math.max(1, ...rs.occ.labor_supply.map((e) => e.persons));
+  ctx.save();
+  ctx.lineCap = "round";
+  for (const e of rs.occ.labor_supply) {
+    const arc = arcs.find((a) => `occ:${a.code}` === e.source);
+    const tPos = layout.positions.get(e.target);
+    if (!arc || !tPos || arc.span <= 0) continue;
+    if (e.is_estimate && !rs.showEstimates) continue;
+    const mid = arc.start + arc.span / 2;
+    const sx = center.x + Math.cos(mid) * (r0 + th / 2);
+    const sy = center.y + Math.sin(mid) * (r0 + th / 2);
+    const p2 = sigma.graphToViewport({ x: tPos.x, y: graphY(tPos.y) });
+    if (
+      offScreen({ x: sx, y: sy }, rs.width, rs.height, 60) &&
+      offScreen(p2, rs.width, rs.height, 60)
+    )
+      continue;
+    ctx.lineWidth = Math.max(0.8, 0.8 + 2.6 * Math.sqrt(e.persons / vmax));
+    ctx.setLineDash(e.is_estimate ? [5, 4] : []);
+    ctx.strokeStyle = hexToRgba(occColor(arc.code), 0.55 * alpha);
+    ctx.beginPath();
+    ribbonPath(ctx, { x: sx, y: sy }, p2, 0.18);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(sx, sy, 3, 0, Math.PI * 2);
+    ctx.fillStyle = hexToRgba(occColor(arc.code), 0.95 * alpha);
+    ctx.fill();
+  }
+  ctx.restore();
+}
+
+/** Hover pick for occupation arcs (L1 rings) and labor stubs (L2). */
+export function occPickAt(sigma: Sigma, rs: RenderState, vx: number, vy: number): string | null {
+  if (!rs.showOcc || !rs.occ) return null;
+  if (rs.alpha2 > 0.5 && rs.l2Layout && rs.focusedIso3) {
+    const layout = rs.l2Layout;
+    const entry = rs.occ.countries.find((c) => c.iso3 === rs.focusedIso3);
+    if (entry) {
+      const center = sigma.graphToViewport({ x: layout.center.x, y: graphY(layout.center.y) });
+      const edge = sigma.graphToViewport({
+        x: layout.center.x + layout.rOut,
+        y: graphY(layout.center.y),
+      });
+      const rOutPx = Math.hypot(edge.x - center.x, edge.y - center.y);
+      const r0 = rOutPx + 10;
+      for (const a of occArcsOf(entry)) {
+        const mid = a.start + a.span / 2;
+        const sx = center.x + Math.cos(mid) * (r0 + 2);
+        const sy = center.y + Math.sin(mid) * (r0 + 2);
+        if (Math.hypot(vx - sx, vy - sy) <= 7) return `occ:${entry.iso3}:${a.code}`;
+      }
+    }
+  }
+  if (rs.alpha1 > 0.5 && rs.l1) {
+    for (const entry of rs.occ.countries) {
+      const n = rs.l1.nodes.find((x) => x.iso3 === entry.iso3);
+      if (!n) continue;
+      const rNode = nodeScreenRadius(sigma, n.id);
+      if (rNode < 2.5) continue;
+      const c = sigma.graphToViewport({ x: n.x, y: graphY(n.y) });
+      const d = Math.hypot(vx - c.x, vy - c.y);
+      const { r0, th } = occRingGeom(rNode);
+      if (d < r0 - 2 || d > r0 + th + 2) continue;
+      const ang = Math.atan2(vy - c.y, vx - c.x);
+      for (const a of occArcsOf(entry)) {
+        let t = ang - a.start;
+        while (t < 0) t += Math.PI * 2;
+        while (t >= Math.PI * 2) t -= Math.PI * 2;
+        if (t <= a.span) return `occ:${entry.iso3}:${a.code}`;
+      }
+    }
+  }
+  return null;
+}
+
 export function drawUnder(ctx: CanvasRenderingContext2D, sigma: Sigma, rs: RenderState): void {
   ctx.clearRect(0, 0, rs.width, rs.height);
   drawGraticule(ctx, sigma);
@@ -275,8 +434,10 @@ export function drawUnder(ctx: CanvasRenderingContext2D, sigma: Sigma, rs: Rende
       minFrac: 0.02,
     });
     drawSectorRings(ctx, sigma, rs);
+    drawOccArcs(ctx, sigma, rs);
   }
   drawIOEdges(ctx, sigma, rs);
+  drawOccSupply(ctx, sigma, rs);
 }
 
 // ---------------------------------------------------------------------------

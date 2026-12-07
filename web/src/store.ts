@@ -10,6 +10,7 @@ export interface Filters {
   showEstimates: boolean;
   showTrade: boolean;
   showIO: boolean;
+  showOcc: boolean;
 }
 
 const allRegionsOn = (): Record<RegionCode, boolean> =>
@@ -42,7 +43,7 @@ export const useStore = create<AtlasStore>((set) => ({
   lod: 0,
   focusedIso3: null,
   selectedId: null,
-  filters: { regions: allRegionsOn(), showEstimates: true, showTrade: true, showIO: true },
+  filters: { regions: allRegionsOn(), showEstimates: true, showTrade: true, showIO: true, showOcc: false },
   reducedMotion: prefersReducedMotion(),
 
   setLod: (lod) => set({ lod }),
