@@ -42,6 +42,8 @@ export interface RenderState {
   showIO: boolean;
 
   reducedMotion: boolean;
+  // hover (Atlas mousemove pick; drives the hover ring + tooltip)
+  hoverId: string | null;
 
   // tile data (synced from query results by <Atlas/>)
   l0: L0Tile | null;
@@ -76,6 +78,7 @@ export const rs: RenderState = {
   showIO: true,
 
   reducedMotion: false,
+  hoverId: null,
 
   l0: null,
   l1: null,

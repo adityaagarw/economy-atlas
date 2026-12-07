@@ -32,17 +32,19 @@ function regionAlpha(rs: RenderState, region: RegionCode | string): number {
   return rs.regions[region as RegionCode] === false ? 0.12 : 1;
 }
 
+type CurveLike = Pick<CanvasRenderingContext2D, "moveTo" | "quadraticCurveTo">;
 /** Quadratic-curve ribbon path between two screen points (consistent bow side). */
-function ribbonPath(ctx: CanvasRenderingContext2D, p1: Pt, p2: Pt, bow: number): void {
+function ribbonPath(ctx: CurveLike, p1: Pt, p2: Pt, bow: number): boolean {
   const dx = p2.x - p1.x;
   const dy = p2.y - p1.y;
   const dist = Math.hypot(dx, dy);
-  if (dist < 1) return;
+  if (dist < 1) return false;
   const off = Math.min(56, dist * bow);
   const cx = (p1.x + p2.x) / 2 - (dy / dist) * off;
   const cy = (p1.y + p2.y) / 2 + (dx / dist) * off;
   ctx.moveTo(p1.x, p1.y);
   ctx.quadraticCurveTo(cx, cy, p2.x, p2.y);
+  return true;
 }
 
 function offScreen(p: Pt, w: number, h: number, margin: number): boolean {
@@ -56,31 +58,33 @@ function offScreen(p: Pt, w: number, h: number, margin: number): boolean {
 function drawGraticule(ctx: CanvasRenderingContext2D, sigma: Sigma): void {
   ctx.save();
   ctx.lineWidth = 1;
+  ctx.setLineDash([1, 4]);
   // meridians every 30° (12 across the world box), parallels every 30°.
   for (let i = 0; i <= 12; i++) {
-    const x = (WORLD.x0 + ((WORLD.x1 - WORLD.x0) * i) / 12);
+    const x = WORLD.x0 + ((WORLD.x1 - WORLD.x0) * i) / 12;
     const a = sigma.graphToViewport({ x, y: graphY(WORLD.y0) });
     const b = sigma.graphToViewport({ x, y: graphY(WORLD.y1) });
-    ctx.strokeStyle = hexToRgba(THEME.faint, i === 6 ? 0.4 : 0.22);
+    ctx.strokeStyle = hexToRgba(THEME.faint, i === 6 ? 0.3 : 0.15);
     ctx.beginPath();
     ctx.moveTo(a.x, a.y);
     ctx.lineTo(b.x, b.y);
     ctx.stroke();
   }
   for (let i = 0; i <= 6; i++) {
-    const y = (WORLD.y0 + ((WORLD.y1 - WORLD.y0) * i) / 6);
+    const y = WORLD.y0 + ((WORLD.y1 - WORLD.y0) * i) / 6;
     const a = sigma.graphToViewport({ x: WORLD.x0, y: graphY(y) });
     const b = sigma.graphToViewport({ x: WORLD.x1, y: graphY(y) });
-    ctx.strokeStyle = hexToRgba(THEME.faint, i === 3 ? 0.4 : 0.22);
+    ctx.strokeStyle = hexToRgba(THEME.faint, i === 3 ? 0.3 : 0.15);
     ctx.beginPath();
     ctx.moveTo(a.x, a.y);
     ctx.lineTo(b.x, b.y);
     ctx.stroke();
   }
   // world frame
+  ctx.setLineDash([]);
   const c1 = sigma.graphToViewport({ x: WORLD.x0, y: graphY(WORLD.y0) });
   const c2 = sigma.graphToViewport({ x: WORLD.x1, y: graphY(WORLD.y1) });
-  ctx.strokeStyle = hexToRgba(THEME.border, 0.9);
+  ctx.strokeStyle = hexToRgba(THEME.border, 0.65);
   ctx.strokeRect(c1.x, c1.y, c2.x - c1.x, c2.y - c1.y);
   ctx.restore();
 }
@@ -90,6 +94,9 @@ interface RibbonOpts {
   vmax: number;
   alpha: number;
   bow: number;
+  glow: boolean;
+  /** Drop measured edges below this fraction of vmax (visual LOD aggregation). */
+  minFrac: number;
 }
 
 interface RibbonTile {
@@ -121,20 +128,33 @@ function drawTradeRibbons(
       continue;
     const w = Math.max(0.6, opts.maxW * Math.sqrt(e.value_usd / opts.vmax));
     const alpha = opts.alpha * regionAlpha(rs, regionOf(s)) * regionAlpha(rs, regionOf(t));
-    ctx.lineWidth = w;
+    const path = new Path2D();
+    if (!ribbonPath(path, p1, p2, opts.bow)) continue;
+    if (!e.is_estimate && e.value_usd < opts.vmax * opts.minFrac) continue;
     if (e.is_estimate) {
+      ctx.lineWidth = w;
       ctx.setLineDash([7, 5]);
       ctx.strokeStyle = hexToRgba(THEME.muted, 0.62 * alpha);
-    } else {
-      ctx.setLineDash([]);
-      const g = ctx.createLinearGradient(p1.x, p1.y, p2.x, p2.y);
-      g.addColorStop(0, hexToRgba(regionColor(regionOf(s)), 0.55 * alpha));
-      g.addColorStop(1, hexToRgba(regionColor(regionOf(t)), 0.55 * alpha));
-      ctx.strokeStyle = g;
+      ctx.stroke(path);
+      continue;
     }
-    ctx.beginPath();
-    ribbonPath(ctx, p1, p2, opts.bow);
-    ctx.stroke();
+    const g = ctx.createLinearGradient(p1.x, p1.y, p2.x, p2.y);
+    g.addColorStop(0, hexToRgba(regionColor(regionOf(s)), 0.6 * alpha));
+    g.addColorStop(1, hexToRgba(regionColor(regionOf(t)), 0.6 * alpha));
+    if (opts.glow && w > 2) {
+      // additive halo pass: neon-on-dark presence for the few fat ribbons only
+      ctx.save();
+      ctx.globalCompositeOperation = "lighter";
+      ctx.globalAlpha = 0.16;
+      ctx.lineWidth = w * 2.8;
+      ctx.strokeStyle = g;
+      ctx.stroke(path);
+      ctx.restore();
+    }
+    ctx.lineWidth = w;
+    ctx.setLineDash([]);
+    ctx.strokeStyle = g;
+    ctx.stroke(path);
   }
   ctx.setLineDash([]);
   ctx.restore();
@@ -152,6 +172,11 @@ function drawSectorRings(ctx: CanvasRenderingContext2D, sigma: Sigma, rs: Render
     if (alpha <= 0.03) continue;
     const r0 = rNode + 4;
     const th = clamp(rNode * 0.42, 3.5, 9);
+    // faint full-circle track so the segments read as one object
+    ctx.beginPath();
+    ctx.arc(c.x, c.y, r0 + th / 2, 0, Math.PI * 2);
+    ctx.strokeStyle = hexToRgba("#ffffff", 0.05 * alpha);
+    ctx.stroke();
     let angle = -Math.PI / 2;
     ctx.lineWidth = th;
     for (const sec of n.sectors) {
@@ -160,7 +185,7 @@ function drawSectorRings(ctx: CanvasRenderingContext2D, sigma: Sigma, rs: Render
         const gap = Math.min(0.03, span * 0.18);
         ctx.beginPath();
         ctx.arc(c.x, c.y, r0 + th / 2, angle + gap / 2, angle + span - gap / 2);
-        ctx.strokeStyle = hexToRgba(sectionColor(sec.code), 0.92 * alpha);
+        ctx.strokeStyle = hexToRgba(sectionColor(sec.code), 0.96 * alpha);
         ctx.stroke();
       }
       angle += span;
@@ -211,12 +236,14 @@ function drawIOEdges(ctx: CanvasRenderingContext2D, sigma: Sigma, rs: RenderStat
     if (offScreen(c, rs.width, rs.height, 40)) continue;
     ctx.beginPath();
     ctx.setLineDash([]);
-    ctx.arc(c.x, c.y, 4.5, 0, Math.PI * 2);
-    ctx.fillStyle = hexToRgba(THEME.muted, 0.85 * alpha);
-    ctx.fill();
-    ctx.lineWidth = 1;
-    ctx.strokeStyle = hexToRgba(THEME.bg, alpha);
+    ctx.arc(c.x, c.y, 4, 0, Math.PI * 2);
+    ctx.lineWidth = 1.5;
+    ctx.strokeStyle = hexToRgba(THEME.faint, 0.9 * alpha);
     ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(c.x, c.y, 1.4, 0, Math.PI * 2);
+    ctx.fillStyle = hexToRgba(THEME.muted, 0.9 * alpha);
+    ctx.fill();
   }
   ctx.restore();
 }
@@ -224,6 +251,7 @@ function drawIOEdges(ctx: CanvasRenderingContext2D, sigma: Sigma, rs: RenderStat
 export function drawUnder(ctx: CanvasRenderingContext2D, sigma: Sigma, rs: RenderState): void {
   ctx.clearRect(0, 0, rs.width, rs.height);
   drawGraticule(ctx, sigma);
+  drawNodeHalos(ctx, sigma, rs);
 
   if (rs.l0 && rs.alpha0 > 0.02) {
     const vmax = Math.max(1, ...rs.l0.edges.map((e) => e.value_usd));
@@ -232,6 +260,8 @@ export function drawUnder(ctx: CanvasRenderingContext2D, sigma: Sigma, rs: Rende
       vmax,
       alpha: rs.alpha0,
       bow: 0.16,
+      glow: true,
+      minFrac: 0,
     });
   }
   if (rs.l1 && rs.alpha1 > 0.02) {
@@ -241,6 +271,8 @@ export function drawUnder(ctx: CanvasRenderingContext2D, sigma: Sigma, rs: Rende
       vmax,
       alpha: rs.alpha1,
       bow: 0.13,
+      glow: false,
+      minFrac: 0.02,
     });
     drawSectorRings(ctx, sigma, rs);
   }
@@ -366,7 +398,7 @@ function drawLabels(ctx: CanvasRenderingContext2D, sigma: Sigma, rs: RenderState
   ctx.textBaseline = "middle";
   ctx.lineJoin = "round";
   for (const s of specs) {
-    ctx.font = `${s.weight} ${s.size}px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif`;
+    ctx.font = `${s.weight} ${s.size}px "Inter Variable", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif`;
     const tw = ctx.measureText(s.text).width + 8;
     const th = s.size + 6;
     const candidates: Pt[] = [
@@ -405,9 +437,33 @@ function drawSelectionRing(ctx: CanvasRenderingContext2D, sigma: Sigma, rs: Rend
   const p = sigma.graphToViewport({ x: dd.x, y: dd.y });
   const r = sigma.scaleSize(dd.size) + 4;
   ctx.save();
+  ctx.shadowColor = hexToRgba(THEME.accent, 0.8);
+  ctx.shadowBlur = 14;
   ctx.beginPath();
   ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
-  ctx.strokeStyle = hexToRgba(THEME.text, 0.9);
+  ctx.strokeStyle = hexToRgba(THEME.text, 0.95);
+  ctx.lineWidth = 1.5;
+  ctx.stroke();
+  ctx.restore();
+  ctx.save();
+  ctx.beginPath();
+  ctx.arc(p.x, p.y, r - 2.5, 0, Math.PI * 2);
+  ctx.strokeStyle = hexToRgba(THEME.accent, 0.55);
+  ctx.lineWidth = 1;
+  ctx.stroke();
+  ctx.restore();
+}
+
+function drawHoverRing(ctx: CanvasRenderingContext2D, sigma: Sigma, rs: RenderState): void {
+  if (!rs.hoverId || rs.hoverId === rs.selectedId) return;
+  const dd = sigma.getNodeDisplayData(rs.hoverId);
+  if (!dd || dd.hidden) return;
+  const p = sigma.graphToViewport({ x: dd.x, y: dd.y });
+  const r = sigma.scaleSize(dd.size) + 3;
+  ctx.save();
+  ctx.beginPath();
+  ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
+  ctx.strokeStyle = hexToRgba(THEME.accent, 0.65);
   ctx.lineWidth = 1.5;
   ctx.stroke();
   ctx.restore();
@@ -416,5 +472,28 @@ function drawSelectionRing(ctx: CanvasRenderingContext2D, sigma: Sigma, rs: Rend
 export function drawOver(ctx: CanvasRenderingContext2D, sigma: Sigma, rs: RenderState): void {
   ctx.clearRect(0, 0, rs.width, rs.height);
   drawLabels(ctx, sigma, rs);
+  drawHoverRing(ctx, sigma, rs);
   drawSelectionRing(ctx, sigma, rs);
+}
+
+
+/** Soft radial halo behind each node (under-canvas, so it sits under ribbons+nodes). */
+function drawNodeHalos(ctx: CanvasRenderingContext2D, sigma: Sigma, rs: RenderState): void {
+  const halo = (id: string, wx: number, wy: number, color: string, alpha: number) => {
+    const dd = sigma.getNodeDisplayData(id);
+    if (!dd || dd.hidden || alpha <= 0.03) return;
+    const p = sigma.graphToViewport({ x: wx, y: graphY(wy) });
+    const core = sigma.scaleSize(dd.size);
+    const g = ctx.createRadialGradient(p.x, p.y, core * 0.6, p.x, p.y, core * 2.2);
+    g.addColorStop(0, hexToRgba(color, 0.28 * alpha));
+    g.addColorStop(1, hexToRgba(color, 0));
+    ctx.fillStyle = g;
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, core * 2.2, 0, Math.PI * 2);
+    ctx.fill();
+  };
+  if (rs.l0 && rs.alpha0 > 0.02)
+    for (const n of rs.l0.nodes) halo(n.id, n.x, n.y, regionColor(n.hue_key), rs.alpha0);
+  if (rs.l1 && rs.alpha1 > 0.02)
+    for (const n of rs.l1.nodes) halo(n.id, n.x, n.y, regionColor(n.region), rs.alpha1);
 }

@@ -3,8 +3,10 @@
 An interactive, zoomable map of the world economy: countries, industries, trade and
 input-output flows — every number traceable to a provenance record.
 
-**Status:** Phase 1 (MVP) deployed 2026-12-07 — https://adityaagarw.github.io/economy-atlas/
+**Status:** Phase 2 in progress — visual redesign deployed 2026-12-07 — https://adityaagarw.github.io/economy-atlas/
 (55 countries, 94.3% of world GDP; 6 continents; WDI + BACI + EXIOBASE v3.11.2, year 2023).
+Redesign: "atlas at night" theme, luminous ribbon halos, glass panels, Inter type,
+hover tooltips, GDP-proportional node areas. Labor layer (ISCO overlay) in progress.
 Phase 0 approved 2026-12-07 (visual language: Option A geo-anchored hybrid).
 
 ## Layout

@@ -16,7 +16,7 @@ import { regionColor, sectionColor, THEME } from "../palette";
 import { useStore } from "../store";
 import type { CountryNode, L2Tile, RegionCode } from "../types";
 import { cameraApi, registerCameraApi } from "../lib/cameraApi";
-import { clamp, easeInOutCubic, hexToRgba, lerp } from "../lib/format";
+import { clamp, easeInOutCubic, formatUsd, hexToRgba, lerp } from "../lib/format";
 import { framedFromWorld, graphY, pxPerWorldUnit, WORLD } from "../lib/geo";
 import { drawOver, drawUnder } from "../lib/overlay";
 import { LOD_ENTER_ZOOM, LOD_EXIT_ZOOM, L2_RATIO, rs, type L2Layout } from "../lib/renderState";
@@ -36,20 +36,20 @@ function nodeReducer(_node: string, data: Record<string, any>): Partial<NodeDisp
 
   if (kind === "continent") {
     color = regionColor(data.hueKey);
-    size = clamp(16, 46, 46 * Math.sqrt((data.gdp ?? 0) / rs.maxContinentGdp));
+    size = clamp(46 * Math.sqrt((data.gdp ?? 0) / rs.maxContinentGdp), 16, 46);
     alpha = rs.alpha0;
     if (rs.regions[data.hueKey as RegionCode] === false) alpha *= 0.15;
   } else if (kind === "country") {
     color = regionColor(data.region);
     const focused = rs.focusedIso3 !== null && rs.focusedIso3 === data.iso3;
     size =
-      clamp(5.5, 17, 17 * Math.sqrt((data.gdp ?? 0) / rs.maxCountryGdp)) *
+      clamp(17 * Math.sqrt((data.gdp ?? 0) / rs.maxCountryGdp), 5.5, 17) *
       (focused ? 0.45 : 1);
     alpha = Math.max(rs.alpha1, focused ? rs.alpha2 : 0);
     if (rs.regions[data.region as RegionCode] === false) alpha *= 0.15;
   } else if (kind === "industry") {
     color = sectionColor(data.section);
-    size = clamp(2.2, 6.6, 6.6 * Math.sqrt((data.va ?? 0) / rs.maxIndustryVa));
+    size = clamp(6.6 * Math.sqrt((data.va ?? 0) / rs.maxIndustryVa), 2.2, 6.6);
     alpha = rs.alpha2;
   }
 
@@ -119,6 +119,7 @@ export function Atlas() {
   const redrawRef = useRef<() => void>(() => {});
   const syncGraphRef = useRef<() => void>(() => {});
   const fadeFrameRef = useRef<number | null>(null);
+  const clearHoverRef = useRef<() => void>(() => {});
   const focusedIso3Ref = useRef<string | null>(null);
 
   const l0Query = useL0();
@@ -226,6 +227,7 @@ export function Atlas() {
         : lod === 1
           ? { a0: 0, a1: 1, a2: 0 }
           : { a0: 0, a1: 0, a2: 1 };
+    clearHoverRef.current(); // hovered node may be hidden by the LOD swap
     if (from.a0 === to.a0 && from.a1 === to.a1 && from.a2 === to.a2) return;
     const sigma = sigmaRef.current;
     if (!sigma || rs.reducedMotion) {
@@ -435,6 +437,70 @@ export function Atlas() {
     containerEl.addEventListener("mousedown", onDown);
     containerEl.addEventListener("mouseup", onUp);
 
+    // Hover: pick on mousemove, drive the DOM tooltip + hover ring (rs.hoverId).
+    const tip = document.createElement("div");
+    tip.className = "atlas-tooltip";
+    tip.setAttribute("aria-hidden", "true");
+    container.appendChild(tip);
+    const infoFor = (id: string): { label: string; sub: string } | null => {
+      if (id.startsWith("continent:") && rs.l0) {
+        const n = rs.l0.nodes.find((x) => x.id === id);
+        return n ? { label: n.label, sub: `${formatUsd(n.gdp_usd)} GDP` } : null;
+      }
+      if (id.startsWith("country:") && rs.l1) {
+        const n = rs.l1.nodes.find((x) => x.id === id);
+        return n ? { label: n.label, sub: `${formatUsd(n.gdp_usd)} GDP` } : null;
+      }
+      if (id.startsWith("industry:") && rs.l2) {
+        const n = rs.l2.nodes.find((x) => x.id === id);
+        return n ? { label: n.label, sub: `${formatUsd(n.va_usd)} value added` } : null;
+      }
+      return null;
+    };
+    let hoverLast: string | null = null;
+    let tipLast: string | null = null;
+    const setHover = (id: string | null, cx: number, cy: number) => {
+      if (id !== hoverLast) {
+        hoverLast = id;
+        rs.hoverId = id;
+        containerEl.style.cursor = id ? "pointer" : "";
+        if (id !== tipLast) {
+          tipLast = id;
+          const info = id ? infoFor(id) : null;
+          tip.textContent = "";
+          if (info) {
+            const a = document.createElement("div");
+            a.className = "tt-label";
+            a.textContent = info.label;
+            const b = document.createElement("div");
+            b.className = "tt-sub";
+            b.textContent = info.sub;
+            tip.append(a, b);
+          }
+        }
+        redrawRef.current();
+      }
+      // Cursor-following placement: no camera math, always where the pointer is.
+      if (!hoverLast || tip.childElementCount === 0) {
+        tip.classList.remove("on");
+        return;
+      }
+      tip.style.transform = `translate(${Math.round(Math.min(cx + 14, rs.width - 190))}px, ${Math.round(Math.max(cy - 44, 8))}px)`;
+      tip.classList.add("on");
+    };
+    const onMove = (e: MouseEvent) => {
+      const rect = containerEl.getBoundingClientRect();
+      const cx = e.clientX - rect.left;
+      const cy = e.clientY - rect.top;
+      setHover(pickAt(cx, cy), cx, cy);
+    };
+    const onLeave = () => setHover(null, 0, 0);
+    containerEl.addEventListener("mousemove", onMove);
+    containerEl.addEventListener("mouseleave", onLeave);
+    clearHoverRef.current = () => setHover(null, 0, 0);
+    // Redraw once the webfont is ready so canvas labels use Inter, not fallback.
+    document.fonts?.ready.then(() => redrawRef.current());
+
     const resizeOverlays = () => {
       const dims = sigma.getDimensions();
       rs.width = dims.width;
@@ -502,6 +568,8 @@ export function Atlas() {
       if (lodTimer !== null) window.clearTimeout(lodTimer);
       containerEl.removeEventListener("mousedown", onDown);
       containerEl.removeEventListener("mouseup", onUp);
+      containerEl.removeEventListener("mousemove", onMove);
+      containerEl.removeEventListener("mouseleave", onLeave);
       ro.disconnect();
       registerCameraApi(null);
       camera.removeListener("updated", onCameraUpdated);

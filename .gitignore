@@ -7,3 +7,5 @@ pipeline/warehouse/
 __pycache__/
 .venv/
 web/public/tiles/
+tmp-probe/
+shots/

@@ -4,12 +4,13 @@
 import type { RegionCode } from "./types";
 
 export const THEME = {
-  bg: "#0e1116",
-  panel: "#161b24",
-  border: "#2a3140",
-  text: "#e6e9ef",
-  muted: "#8b96a8",
-  faint: "#5c6675",
+  bg: "#070a12",
+  panel: "#101623",
+  border: "#232c3d",
+  text: "#eef2f8",
+  muted: "#93a0b4",
+  faint: "#5a6577",
+  accent: "#7aa2ff",
 } as const;
 
 export const REGION_CODES: RegionCode[] = ["NAM", "SAM", "EUR", "AFR", "ASN", "OCE"];
