@@ -7,6 +7,7 @@ import { useL1 } from "../lib/tiles";
 import { useStore } from "../store";
 import { SearchBar } from "./SearchBar";
 import { CoveragePanel } from "./CoveragePanel";
+import { exportCSV, exportGeoJSON, exportPNG, exportSVG } from "../lib/export";
 
 export function Header() {
   const focusedIso3 = useStore((s) => s.focusedIso3);
@@ -14,6 +15,7 @@ export function Header() {
   const reducedMotion = useStore((s) => s.reducedMotion);
   const setReducedMotion = useStore((s) => s.setReducedMotion);
   const [showCoverage, setShowCoverage] = useState(false);
+  const [showExport, setShowExport] = useState(false);
   const l1 = useL1().data;
 
   const focused = focusedIso3 ? l1?.nodes.find((n) => n.iso3 === focusedIso3) : undefined;
@@ -60,6 +62,34 @@ export function Header() {
       >
         Coverage
       </button>
+
+      <div className="export-wrap">
+        <button
+          type="button"
+          className="motion-toggle"
+          aria-haspopup="menu"
+          aria-expanded={showExport}
+          onClick={() => setShowExport(!showExport)}
+        >
+          Export
+        </button>
+        {showExport && (
+          <div className="menu" role="menu">
+            <button type="button" role="menuitem" onClick={() => { exportPNG(); setShowExport(false); }}>
+              PNG snapshot
+            </button>
+            <button type="button" role="menuitem" onClick={() => { exportSVG(); setShowExport(false); }}>
+              SVG snapshot
+            </button>
+            <button type="button" role="menuitem" onClick={() => { exportCSV(); setShowExport(false); }}>
+              CSV · visible subgraph
+            </button>
+            <button type="button" role="menuitem" onClick={() => { exportGeoJSON(); setShowExport(false); }}>
+              GeoJSON · visible subgraph
+            </button>
+          </div>
+        )}
+      </div>
 
       <button
         type="button"

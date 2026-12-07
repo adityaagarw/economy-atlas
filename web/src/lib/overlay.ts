@@ -55,7 +55,11 @@ function offScreen(p: Pt, w: number, h: number, margin: number): boolean {
 // UNDER layer: graticule, trade ribbons, sector rings, IO edges, stubs
 // ---------------------------------------------------------------------------
 
-function drawGraticule(ctx: CanvasRenderingContext2D, sigma: Sigma): void {
+function drawGraticule(ctx: CanvasRenderingContext2D, sigma: Sigma, rs: RenderState): void {
+  // Faint atlas texture at L0; slightly stronger once countries/industries
+  // carry the view so deep zooms never read as empty black space.
+  const gA = rs.alpha0 > 0.02 ? 1 : 0.6 * Math.max(rs.alpha1, rs.alpha2);
+  if (gA <= 0.02) return;
   ctx.save();
   ctx.lineWidth = 1;
   ctx.setLineDash([1, 4]);
@@ -64,7 +68,7 @@ function drawGraticule(ctx: CanvasRenderingContext2D, sigma: Sigma): void {
     const x = WORLD.x0 + ((WORLD.x1 - WORLD.x0) * i) / 12;
     const a = sigma.graphToViewport({ x, y: graphY(WORLD.y0) });
     const b = sigma.graphToViewport({ x, y: graphY(WORLD.y1) });
-    ctx.strokeStyle = hexToRgba(THEME.faint, i === 6 ? 0.3 : 0.15);
+    ctx.strokeStyle = hexToRgba(THEME.faint, (i === 6 ? 0.3 : 0.15) * gA);
     ctx.beginPath();
     ctx.moveTo(a.x, a.y);
     ctx.lineTo(b.x, b.y);
@@ -74,18 +78,12 @@ function drawGraticule(ctx: CanvasRenderingContext2D, sigma: Sigma): void {
     const y = WORLD.y0 + ((WORLD.y1 - WORLD.y0) * i) / 6;
     const a = sigma.graphToViewport({ x: WORLD.x0, y: graphY(y) });
     const b = sigma.graphToViewport({ x: WORLD.x1, y: graphY(y) });
-    ctx.strokeStyle = hexToRgba(THEME.faint, i === 3 ? 0.3 : 0.15);
+    ctx.strokeStyle = hexToRgba(THEME.faint, (i === 3 ? 0.3 : 0.15) * gA);
     ctx.beginPath();
     ctx.moveTo(a.x, a.y);
     ctx.lineTo(b.x, b.y);
     ctx.stroke();
   }
-  // world frame
-  ctx.setLineDash([]);
-  const c1 = sigma.graphToViewport({ x: WORLD.x0, y: graphY(WORLD.y0) });
-  const c2 = sigma.graphToViewport({ x: WORLD.x1, y: graphY(WORLD.y1) });
-  ctx.strokeStyle = hexToRgba(THEME.border, 0.65);
-  ctx.strokeRect(c1.x, c1.y, c2.x - c1.x, c2.y - c1.y);
   ctx.restore();
 }
 
@@ -97,6 +95,8 @@ interface RibbonOpts {
   glow: boolean;
   /** Drop measured edges below this fraction of vmax (visual LOD aggregation). */
   minFrac: number;
+  /** Fade chords longer than this many px (L1 spaghettification guard). */
+  lenFade?: number;
 }
 
 interface RibbonTile {
@@ -127,7 +127,11 @@ function drawTradeRibbons(
     if (offScreen(p1, rs.width, rs.height, 160) && offScreen(p2, rs.width, rs.height, 160))
       continue;
     const w = Math.max(0.6, opts.maxW * Math.sqrt(e.value_usd / opts.vmax));
-    const alpha = opts.alpha * regionAlpha(rs, regionOf(s)) * regionAlpha(rs, regionOf(t));
+    let alpha = opts.alpha * regionAlpha(rs, regionOf(s)) * regionAlpha(rs, regionOf(t));
+    if (opts.lenFade) {
+      const d = Math.hypot(p2.x - p1.x, p2.y - p1.y);
+      if (d > opts.lenFade) alpha *= clamp(1 - (d - opts.lenFade) / 1000, 0.1, 1);
+    }
     const path = new Path2D();
     if (!ribbonPath(path, p1, p2, opts.bow)) continue;
     if (!e.is_estimate && e.value_usd < opts.vmax * opts.minFrac) continue;
@@ -209,6 +213,9 @@ function drawIOEdges(ctx: CanvasRenderingContext2D, sigma: Sigma, rs: RenderStat
     const p2 = sigma.graphToViewport({ x: tPos.x, y: graphY(tPos.y) });
     if (offScreen(p1, rs.width, rs.height, 60) && offScreen(p2, rs.width, rs.height, 60))
       continue;
+    // long chords fade so the industry ring stays readable at L2
+    const len = Math.hypot(p2.x - p1.x, p2.y - p1.y);
+    const fade = len < 160 ? 1 : Math.max(0.15, 1 - (len - 160) / 380);
     const domestic = e.kind === "io_domestic";
     const w = domestic
       ? Math.max(0.8, 1 + 4 * Math.sqrt(e.value_usd / vmax))
@@ -216,33 +223,34 @@ function drawIOEdges(ctx: CanvasRenderingContext2D, sigma: Sigma, rs: RenderStat
     ctx.lineWidth = w;
     if (e.is_estimate) {
       ctx.setLineDash([5, 4]);
-      ctx.strokeStyle = hexToRgba(THEME.muted, 0.6 * alpha);
+      ctx.strokeStyle = hexToRgba(THEME.muted, 0.6 * alpha * fade);
     } else if (domestic) {
       ctx.setLineDash([]);
       const srcSection = e.source.split(":").pop() ?? "";
-      ctx.strokeStyle = hexToRgba(sectionColor(srcSection), 0.5 * alpha);
+      ctx.strokeStyle = hexToRgba(sectionColor(srcSection), 0.5 * alpha * fade);
     } else {
       // import flows: thin, desaturated, visually distinct from domestic IO
       ctx.setLineDash([]);
-      ctx.strokeStyle = hexToRgba(THEME.faint, 0.55 * alpha);
+      ctx.strokeStyle = hexToRgba(THEME.faint, 0.42 * alpha * fade);
     }
     ctx.beginPath();
     ribbonPath(ctx, p1, p2, domestic ? 0.14 : 0.1);
     ctx.stroke();
   }
   // import-source stubs (foreign sections are not sigma nodes; drawn here)
-  for (const [, p] of layout.stubs) {
+  for (const [src, p] of layout.stubs) {
     const c = sigma.graphToViewport({ x: p.x, y: graphY(p.y) });
     if (offScreen(c, rs.width, rs.height, 40)) continue;
+    const sec = src.split(":").pop() ?? "";
     ctx.beginPath();
     ctx.setLineDash([]);
-    ctx.arc(c.x, c.y, 4, 0, Math.PI * 2);
-    ctx.lineWidth = 1.5;
-    ctx.strokeStyle = hexToRgba(THEME.faint, 0.9 * alpha);
+    ctx.arc(c.x, c.y, 3.6, 0, Math.PI * 2);
+    ctx.lineWidth = 1;
+    ctx.strokeStyle = hexToRgba(sectionColor(sec), 0.55 * alpha);
     ctx.stroke();
     ctx.beginPath();
-    ctx.arc(c.x, c.y, 1.4, 0, Math.PI * 2);
-    ctx.fillStyle = hexToRgba(THEME.muted, 0.9 * alpha);
+    ctx.arc(c.x, c.y, 1.8, 0, Math.PI * 2);
+    ctx.fillStyle = hexToRgba(sectionColor(sec), 0.9 * alpha);
     ctx.fill();
   }
   ctx.restore();
@@ -409,7 +417,7 @@ export function occPickAt(sigma: Sigma, rs: RenderState, vx: number, vy: number)
 
 export function drawUnder(ctx: CanvasRenderingContext2D, sigma: Sigma, rs: RenderState): void {
   ctx.clearRect(0, 0, rs.width, rs.height);
-  drawGraticule(ctx, sigma);
+  drawGraticule(ctx, sigma, rs);
   drawNodeHalos(ctx, sigma, rs);
 
   if (rs.l0 && rs.alpha0 > 0.02) {
@@ -432,6 +440,7 @@ export function drawUnder(ctx: CanvasRenderingContext2D, sigma: Sigma, rs: Rende
       bow: 0.13,
       glow: false,
       minFrac: 0.02,
+      lenFade: 520,
     });
     drawSectorRings(ctx, sigma, rs);
     drawOccArcs(ctx, sigma, rs);

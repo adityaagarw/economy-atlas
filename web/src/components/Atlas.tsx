@@ -443,6 +443,27 @@ export function Atlas() {
       }
     };
     const containerEl = sigma.getContainer() as HTMLElement;
+    // Custom wheel zoom: sigma's built-in step is coarse (~1.7x per notch),
+    // which skips the semantic-zoom sweet spots. Gentler factor, anchored at
+    // the pointer. Window-capture so it pre-empts sigma's own wheel listener.
+    const onWheel = (e: WheelEvent) => {
+      if (!containerEl.contains(e.target as Node)) return;
+      e.preventDefault();
+      e.stopPropagation();
+      const dy = e.deltaMode === 1 ? e.deltaY * 33 : e.deltaY;
+      const factor = Math.exp(dy * 0.0012);
+      const st = camera.getState();
+      const newRatio = camera.getBoundedRatio(st.ratio * factor);
+      if (newRatio === st.ratio) return;
+      const rect = containerEl.getBoundingClientRect();
+      camera.setState(
+        sigma.getViewportZoomedState(
+          { x: e.clientX - rect.left, y: e.clientY - rect.top },
+          newRatio,
+        ),
+      );
+    };
+    window.addEventListener("wheel", onWheel, { capture: true, passive: false });
     let downX = 0;
     let downY = 0;
     const onDown = (e: MouseEvent) => {
@@ -602,6 +623,20 @@ export function Atlas() {
           sigma.getViewportZoomedState({ x: rs.width / 2, y: rs.height / 2 }, newRatio)
         );
       },
+      getViewportWorld: () => {
+        const tl = sigma.viewportToGraph({ x: 0, y: 0 });
+        const br = sigma.viewportToGraph({ x: rs.width, y: rs.height });
+        return { x0: tl.x, x1: br.x, y0: WORLD.y1 - br.y, y1: WORLD.y1 - tl.y };
+      },
+      project: (x, y) => {
+        const p = sigma.graphToViewport({ x, y: graphY(y) });
+        if (p.x < -40 || p.y < -40 || p.x > rs.width + 40 || p.y > rs.height + 40) return null;
+        return p;
+      },
+      subscribe: (cb) => {
+        camera.on("updated", cb);
+        return () => camera.removeListener("updated", cb);
+      },
     });
 
     return () => {
@@ -610,6 +645,7 @@ export function Atlas() {
       containerEl.removeEventListener("mouseup", onUp);
       containerEl.removeEventListener("mousemove", onMove);
       containerEl.removeEventListener("mouseleave", onLeave);
+      window.removeEventListener("wheel", onWheel, { capture: true });
       ro.disconnect();
       registerCameraApi(null);
       camera.removeListener("updated", onCameraUpdated);

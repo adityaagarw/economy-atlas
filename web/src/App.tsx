@@ -4,6 +4,7 @@ import { FilterBar } from "./components/FilterBar";
 import { Header } from "./components/Header";
 import { Inspector } from "./components/Inspector";
 import { Legend } from "./components/Legend";
+import { Minimap } from "./components/Minimap";
 import { useL0, useL1, useL2 } from "./lib/tiles";
 import { useStore } from "./store";
 
@@ -63,6 +64,7 @@ export function App() {
         {selectedId && <Inspector />}
         <Legend />
         {loading && <div className="canvas-status">Loading tiles…</div>}
+        <Minimap />
         {tilesMissing && (
           <div className="canvas-status canvas-status-error" role="alert">
             <h2>Tiles not found</h2>
