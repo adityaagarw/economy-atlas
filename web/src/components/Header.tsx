@@ -56,6 +56,16 @@ export function Header() {
 
       <button
         type="button"
+        className="motion-toggle tour-restart"
+        aria-label="Restart the guided tour"
+        title="Guided tour"
+        onClick={() => window.dispatchEvent(new CustomEvent("atlas:tour"))}
+      >
+        ?
+      </button>
+
+      <button
+        type="button"
         className="motion-toggle coverage-toggle"
         aria-pressed={showCoverage}
         aria-label="Open labor data coverage view"
