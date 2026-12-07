@@ -8,4 +8,4 @@ __pycache__/
 .venv/
 web/public/tiles/
 tmp-probe/
-shots/
+shots/shots/
