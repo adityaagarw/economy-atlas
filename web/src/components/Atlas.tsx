@@ -333,8 +333,30 @@ export function Atlas() {
         if (uctx) drawUnder(uctx, s, rs);
         const octx = overRef.current?.getContext("2d");
         if (octx) drawOver(octx, s, rs);
+        // motion re-enabled after a reduced-motion stretch: restart ambient
+        if (!rs.reducedMotion && ambientFrame === null) ambientFrame = requestAnimationFrame(ambientStep);
       });
     };
+
+    // Ambient loop: advances rs.time and repaints the UNDER canvas at ~30 fps
+    // so trade particles and the selection orbit keep moving. Labels stay
+    // event-driven — collision layout is too costly to run per frame.
+    let ambientFrame: number | null = null;
+    let lastAmbient = 0;
+    const ambientStep = (t: number) => {
+      if (rs.reducedMotion) {
+        ambientFrame = null;
+        return;
+      }
+      ambientFrame = requestAnimationFrame(ambientStep);
+      if (t - lastAmbient < 33) return;
+      lastAmbient = t;
+      rs.time = t / 1000;
+      const s = sigmaRef.current;
+      const uctx = underRef.current?.getContext("2d");
+      if (s && uctx) drawUnder(uctx, s, rs);
+    };
+    if (!rs.reducedMotion) ambientFrame = requestAnimationFrame(ambientStep);
 
     const animateCamera = (state: { x: number; y: number; ratio: number; angle: number }) => {
       if (rs.reducedMotion) {
@@ -605,6 +627,7 @@ export function Atlas() {
         const f = framedFromWorld(x, graphY(y));
         animateCamera({ x: f.x, y: f.y, ratio, angle: 0 });
       },
+      flyToIso3: (iso3, ratio) => flyToCountry(iso3, ratio),
       panBy: (dxPx, dyPx) => {
         const st = camera.getState();
         const a = sigma.viewportToGraph({ x: rs.width / 2, y: rs.height / 2 });
@@ -649,6 +672,7 @@ export function Atlas() {
       ro.disconnect();
       registerCameraApi(null);
       camera.removeListener("updated", onCameraUpdated);
+      if (ambientFrame !== null) cancelAnimationFrame(ambientFrame);
       sigma.kill(); // also clears the container DOM (overlay canvases included)
       sigmaRef.current = null;
       graphRef.current = null;

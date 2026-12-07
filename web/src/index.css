@@ -504,9 +504,19 @@ body {
 .sector-list li,
 .flow-list li {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 8px;
   font-size: 12.5px;
+  line-height: 1.35;
+}
+
+/* occupation rows: long value strings get their own indented line */
+.sector-list li.occ-row {
+  flex-wrap: wrap;
+}
+.sector-list li.occ-row .sector-value {
+  flex-basis: 100%;
+  padding-left: 17px;
 }
 
 .sector-dot {
@@ -519,10 +529,10 @@ body {
 
 .sector-label {
   flex: 1;
+  min-width: 0;
   color: var(--text);
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 
 .sector-value,
@@ -531,6 +541,7 @@ body {
   font-variant-numeric: tabular-nums;
   font-size: 12px;
   flex: none;
+  padding-top: 1px;
 }
 
 .flow-dir {
@@ -542,9 +553,9 @@ body {
 
 .flow-other {
   flex: 1;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 
 .flow-kind {
@@ -954,4 +965,80 @@ input:focus-visible,
 .menu button:focus-visible {
   background: rgba(122, 162, 255, 0.16);
   outline: none;
+}
+
+/* ---------------------------------------------------------------------------
+   Guided tour card
+   --------------------------------------------------------------------------- */
+.tour-card {
+  position: fixed;
+  left: 50%;
+  bottom: 18px;
+  transform: translateX(-50%);
+  width: min(560px, calc(100vw - 32px));
+  background: var(--glass);
+  backdrop-filter: blur(14px);
+  border: 1px solid var(--glass-border);
+  border-radius: 14px;
+  padding: 14px 16px 12px;
+  box-shadow: var(--shadow), 0 0 0 1px rgba(122, 162, 255, 0.08);
+  z-index: 40;
+}
+
+.tour-step {
+  font-size: 10px;
+  font-weight: 650;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.tour-card h2 {
+  margin: 4px 0 6px;
+  font-size: 16px;
+  font-weight: 650;
+}
+
+.tour-card p {
+  margin: 0 0 10px;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.tour-dots {
+  display: flex;
+  gap: 5px;
+  margin-bottom: 10px;
+}
+
+.tour-dots i {
+  width: 16px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--border);
+}
+
+.tour-dots i.on {
+  background: var(--accent);
+}
+
+.tour-actions {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.tour-next {
+  color: var(--text);
+  border-color: rgba(122, 162, 255, 0.45);
+  background: rgba(122, 162, 255, 0.16);
+}
+
+.tour-restart {
+  width: 30px;
+  padding: 6px 0;
+  text-align: center;
+  font-weight: 700;
 }

@@ -259,7 +259,7 @@ export function Inspector() {
           <h3>Top occupations · {occ?.year}</h3>
           <ul className="sector-list">
             {topOcc.map((r) => (
-              <li key={r.code}>
+              <li key={r.code} className="occ-row">
                 <span className="sector-label">{r.def!.label}</span>
                 <span className="sector-value">
                   {formatPeople(r.persons)}

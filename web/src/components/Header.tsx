@@ -7,6 +7,7 @@ import { useL1 } from "../lib/tiles";
 import { useStore } from "../store";
 import { SearchBar } from "./SearchBar";
 import { CoveragePanel } from "./CoveragePanel";
+import { Tour } from "./Tour";
 import { exportCSV, exportGeoJSON, exportPNG, exportSVG } from "../lib/export";
 
 export function Header() {
@@ -106,6 +107,7 @@ export function Header() {
       </button>
     </header>
     {showCoverage && <CoveragePanel onClose={() => setShowCoverage(false)} />}
+      <Tour />
     </>
   );
 }

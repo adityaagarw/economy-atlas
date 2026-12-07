@@ -25,6 +25,7 @@ export interface RenderState {
 
   // camera mirror
   ratio: number;
+  time: number; // seconds, drives ambient particles/pulse; frozen when reduced motion
   initialRatio: number;
   zoomFactor: number; // initialRatio / ratio (1 = world fit, >1 = zoomed in)
   width: number;
@@ -66,6 +67,7 @@ export const rs: RenderState = {
   alpha2: 0,
 
   ratio: 1,
+  time: 0,
   initialRatio: 1,
   zoomFactor: 1,
   width: 0,

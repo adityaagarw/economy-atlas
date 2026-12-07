@@ -416,8 +416,88 @@ export function occPickAt(sigma: Sigma, rs: RenderState, vx: number, vy: number)
   return null;
 }
 
+const fract = (n: number) => n - Math.floor(n);
+const hash01 = (n: number) => fract(Math.sin(n * 127.1) * 43758.5453);
+
+/** Static nebula glows + deterministic starfield. Cheap enough to redraw
+ *  every ambient frame; no state, so it never drifts between frames. */
+function drawBackdrop(ctx: CanvasRenderingContext2D, rs: RenderState): void {
+  ctx.save();
+  const g1 = ctx.createRadialGradient(
+    rs.width * 0.24, rs.height * 0.16, 0,
+    rs.width * 0.24, rs.height * 0.16, rs.width * 0.55
+  );
+  g1.addColorStop(0, "rgba(70, 92, 190, 0.10)");
+  g1.addColorStop(1, "rgba(0, 0, 0, 0)");
+  ctx.fillStyle = g1;
+  ctx.fillRect(0, 0, rs.width, rs.height);
+  const g2 = ctx.createRadialGradient(
+    rs.width * 0.82, rs.height * 0.9, 0,
+    rs.width * 0.82, rs.height * 0.9, rs.width * 0.5
+  );
+  g2.addColorStop(0, "rgba(34, 150, 152, 0.08)");
+  g2.addColorStop(1, "rgba(0, 0, 0, 0)");
+  ctx.fillStyle = g2;
+  ctx.fillRect(0, 0, rs.width, rs.height);
+  for (let i = 0; i < 130; i++) {
+    ctx.globalAlpha = 0.05 + hash01(i + 55) * 0.16;
+    ctx.fillStyle = hash01(i + 7) > 0.8 ? THEME.accent : THEME.muted;
+    const s = 0.4 + hash01(i + 17) * 0.9;
+    ctx.fillRect(hash01(i) * rs.width, hash01(i + 913) * rs.height, s, s);
+  }
+  ctx.restore();
+}
+
+/** Two particles per major trade ribbon, moving source→target along the
+ *  same quadratic the ribbon uses. Fades at the ends, scales with flow
+ *  volume; skipped entirely under reduced motion. */
+function drawFlowParticles(ctx: CanvasRenderingContext2D, sigma: Sigma, rs: RenderState): void {
+  if (rs.reducedMotion || !rs.showTrade) return;
+  const tile = rs.alpha1 > 0.02 ? rs.l1 : rs.alpha0 > 0.02 ? rs.l0 : null;
+  if (!tile) return;
+  const alpha = tile === rs.l1 ? rs.alpha1 : rs.alpha0;
+  const bow = tile === rs.l1 ? 0.13 : 0.16;
+  const vmax = Math.max(1, ...tile.edges.map((e) => e.value_usd));
+  const pos = new Map<string, { x: number; y: number }>();
+  const colorOf = new Map<string, string>();
+  for (const n of tile.nodes) {
+    pos.set(n.id, { x: n.x, y: n.y });
+    colorOf.set(n.id, "region" in n ? regionColor(n.region) : regionColor(n.hue_key));
+  }
+  const edges = [...tile.edges].sort((a, b) => b.value_usd - a.value_usd).slice(0, 48);
+  ctx.save();
+  for (const e of edges) {
+    const s = pos.get(e.source);
+    const t = pos.get(e.target);
+    if (!s || !t) continue;
+    const p1 = sigma.graphToViewport({ x: s.x, y: graphY(s.y) });
+    const p2 = sigma.graphToViewport({ x: t.x, y: graphY(t.y) });
+    if (offScreen(p1, rs.width, rs.height, 40) && offScreen(p2, rs.width, rs.height, 40)) continue;
+    const mx = (p1.x + p2.x) / 2;
+    const my = (p1.y + p2.y) / 2;
+    const cx = mx - (p2.y - p1.y) * bow;
+    const cy = my + (p2.x - p1.x) * bow;
+    const speed = 0.05 + 0.11 * Math.sqrt(e.value_usd / vmax);
+    const phase = hash01(e.value_usd % 977);
+    const col = colorOf.get(e.source) ?? THEME.accent;
+    for (let k = 0; k < 2; k++) {
+      const u = fract(rs.time * speed + phase + k * 0.5);
+      const iu = 1 - u;
+      const x = iu * iu * p1.x + 2 * iu * u * cx + u * u * p2.x;
+      const y = iu * iu * p1.y + 2 * iu * u * cy + u * u * p2.y;
+      if (offScreen({ x, y }, rs.width, rs.height, 20)) continue;
+      ctx.beginPath();
+      ctx.arc(x, y, 1.5, 0, Math.PI * 2);
+      ctx.fillStyle = hexToRgba(col, 0.7 * alpha * Math.sin(Math.PI * u));
+      ctx.fill();
+    }
+  }
+  ctx.restore();
+}
+
 export function drawUnder(ctx: CanvasRenderingContext2D, sigma: Sigma, rs: RenderState): void {
   ctx.clearRect(0, 0, rs.width, rs.height);
+  drawBackdrop(ctx, rs);
   drawGraticule(ctx, sigma, rs);
   drawNodeHalos(ctx, sigma, rs);
 
@@ -446,6 +526,7 @@ export function drawUnder(ctx: CanvasRenderingContext2D, sigma: Sigma, rs: Rende
     drawSectorRings(ctx, sigma, rs);
     drawOccArcs(ctx, sigma, rs);
   }
+  drawFlowParticles(ctx, sigma, rs);
   drawIOEdges(ctx, sigma, rs);
   drawOccSupply(ctx, sigma, rs);
 }
@@ -638,9 +719,13 @@ function drawSelectionRing(ctx: CanvasRenderingContext2D, sigma: Sigma, rs: Rend
   ctx.shadowBlur = 14;
   ctx.beginPath();
   ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
+  // slow counter-rotating dash = "target locked" orbit; static under reduced motion
+  ctx.setLineDash([5, 7]);
+  ctx.lineDashOffset = rs.time * -26;
   ctx.strokeStyle = hexToRgba(THEME.text, 0.95);
   ctx.lineWidth = 1.5;
   ctx.stroke();
+  ctx.setLineDash([]);
   ctx.restore();
   ctx.save();
   ctx.beginPath();

@@ -6,6 +6,8 @@ export interface CameraApi {
   resetWorld: () => void;
   /** Fly to a world-space point at a target camera ratio. */
   flyToWorld: (x: number, y: number, ratio: number) => void;
+  /** Fly to a country node (L1 tile) at the given view ratio. */
+  flyToIso3: (iso3: string, ratio: number) => void;
   /** Pan by a screen-pixel delta. */
   panBy: (dxPx: number, dyPx: number) => void;
   /** Zoom by a factor around the viewport center (>1 = zoom in). */
@@ -27,6 +29,7 @@ export function registerCameraApi(next: CameraApi | null): void {
 export const cameraApi = {
   resetWorld: () => api?.resetWorld(),
   flyToWorld: (x: number, y: number, ratio: number) => api?.flyToWorld(x, y, ratio),
+  flyToIso3: (iso3: string, ratio: number) => api?.flyToIso3(iso3, ratio),
   panBy: (dxPx: number, dyPx: number) => api?.panBy(dxPx, dyPx),
   zoomBy: (factor: number) => api?.zoomBy(factor),
   getViewportWorld: () => api?.getViewportWorld() ?? null,
